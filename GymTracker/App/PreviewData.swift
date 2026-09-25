@@ -19,12 +19,12 @@ enum PreviewData {
             let session = services.workouts.startSession(at: start)
             let benchEntry = services.workouts.addExercise(bench, to: session)
             let base = 75 + Double(4 - weekOffset) * 2.5
-            for reps in [8, 8, 7, 6] {
-                services.workouts.completeSet(in: benchEntry, reps: reps, weight: base, at: start)
+            for (reps, rir) in [(8, 3), (8, 2), (7, 1), (6, 0)] {
+                services.workouts.completeSet(in: benchEntry, reps: reps, weight: base, rir: rir, at: start)
             }
             let dipsEntry = services.workouts.addExercise(dips, to: session)
             for reps in [12, 10, 9] {
-                services.workouts.completeSet(in: dipsEntry, reps: reps, weight: 0, at: start)
+                services.workouts.completeSet(in: dipsEntry, reps: reps, weight: 0, rir: 2, at: start)
             }
             let plankEntry = services.workouts.addExercise(plank, to: session)
             services.workouts.completeSet(in: plankEntry, reps: 0, weight: 0, durationSeconds: 45 + weekOffset * 5, at: start)

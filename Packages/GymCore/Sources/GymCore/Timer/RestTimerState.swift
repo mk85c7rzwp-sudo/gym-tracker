@@ -27,6 +27,12 @@ public struct RestTimerState: Hashable, Sendable {
         return max(0, endsAt.timeIntervalSince(date))
     }
 
+    /// Temps écoulé depuis la fin du repos (0 tant que le repos n'est pas terminé ou s'il est en pause).
+    public func overtime(at date: Date = Date()) -> TimeInterval {
+        guard !isPaused else { return 0 }
+        return max(0, date.timeIntervalSince(endsAt))
+    }
+
     public func isFinished(at date: Date = Date()) -> Bool {
         remaining(at: date) <= 0
     }

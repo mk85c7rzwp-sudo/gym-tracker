@@ -78,6 +78,9 @@ struct ExercisePickerView: View {
                 }
             }
             .scrollContentBackground(.hidden)
+            .safeAreaInset(edge: .bottom) {
+                MiniRestTimer()
+            }
             .appBackground()
             .searchable(text: $filter.query, placement: .navigationBarDrawer(displayMode: .automatic), prompt: "Nom, alias anglais…")
             .navigationTitle("Ajouter un exercice")

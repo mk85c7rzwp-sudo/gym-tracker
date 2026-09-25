@@ -11,12 +11,15 @@ final class RestTimer {
     var endsAt: Date = Date()
     var pausedRemaining: Double?
     var exerciseName: String = ""
+    /// Durée du repos au lancement, sans les ajustements ±15 s (utilisée par « Recommencer »).
+    var baseDurationSeconds: Double = 0
 
     var session: WorkoutSession?
 
-    init(state: RestTimerState, exerciseName: String) {
+    init(state: RestTimerState, exerciseName: String, baseDuration: TimeInterval) {
         self.id = UUID()
         self.exerciseName = exerciseName
+        self.baseDurationSeconds = baseDuration
         apply(state)
     }
 

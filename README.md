@@ -10,6 +10,16 @@ une main, gros boutons, quasiment aucun clavier, chrono de repos automatique, ha
 - Logique métier isolée dans le package Swift **GymCore**, testable sans Xcode
 
 Architecture, modèle de données, bibliothèque, wireframes et plan : [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+Parcours de séance (référence UX) : [`docs/UX_SEANCE.md`](docs/UX_SEANCE.md).
+
+## En séance
+
+1. Les valeurs de la série suivante sont déjà préparées (charge, reps, RIR de la série précédente).
+2. Ajuster avec − / + et les pastilles RIR (re-toucher une pastille efface le RIR).
+3. **Valider** (bouton pleine largeur tout en bas) : la série est enregistrée, annulable 4 s.
+4. **Démarrer le repos** quand on le souhaite : le chrono n'est jamais lancé automatiquement.
+   Appui long sur le bandeau ou tap sur « Repos 3 min » dans l'en-tête : durée enregistrée sur l'exercice.
+5. L'écran reste allumé pendant la séance (désactivable dans Réglages, roue dentée de l'onglet Séance).
 
 ## Première compilation dans Xcode
 
@@ -33,7 +43,7 @@ Dans Xcode :
    (`PRODUCT_BUNDLE_IDENTIFIER`, puis `xcodegen generate`).
 3. Choisir le schéma **GymTracker** et un simulateur iPhone (ou votre iPhone), puis **⌘B** pour compiler.
 4. **⌘R** pour lancer l'app. Au premier lancement, la bibliothèque de 281 exercices est installée.
-5. **⌘U** pour lancer les tests de l'app (SwiftData réel, stockage en mémoire).
+5. **⌘U** pour lancer les 39 tests de l'app (SwiftData réel, stockage en mémoire).
 
 `GymTracker.xcodeproj` et `GymTracker/Info.plist` sont générés à partir de `project.yml` et ne sont pas
 versionnés : après un ajout ou une suppression de fichier, relancer `xcodegen generate`.
@@ -45,20 +55,20 @@ fichier, ligne et texte de l'erreur.
 
 | Commande | Ce qui est testé | Où |
 |---|---|---|
-| `cd Packages/GymCore && swift test` | logique pure + règles de qualité de la bibliothèque (53 tests) | macOS ou Linux |
-| ⌘U dans Xcode | services SwiftData, seed versionné, bibliothèque, déroulé d'une séance (27 tests) | simulateur iOS |
+| `cd Packages/GymCore && swift test` | logique pure, RIR, formats, règles de qualité de la bibliothèque (59 tests) | macOS ou Linux |
+| ⌘U dans Xcode | services SwiftData, seed versionné, bibliothèque, déroulé d'une séance, repos, répéter une séance (39 tests) | simulateur iOS |
 | `scripts/linux-check/run.sh` | vérification hors Xcode : voir ci-dessous | Linux ou macOS |
 
 `scripts/linux-check/run.sh` sert à travailler sans Xcode. Il compile GymCore et lance ses tests, type tout le
-code de l'app contre des stubs SwiftUI/SwiftData/Charts, puis exécute les 27 tests de l'app contre une
+code de l'app contre des stubs SwiftUI/SwiftData/Charts, puis exécute les 39 tests de l'app contre une
 émulation en mémoire de SwiftData. Ces deux dernières étapes ne remplacent pas un build Xcode.
 
 ## État du code
 
 | Partie | Niveau de vérification |
 |---|---|
-| GymCore (logique, bibliothèque) | **compilé et testé** avec Swift 6.1 : 53 tests réussis |
-| Modèles, services, ViewModels | typés contre des stubs SwiftData ; 27 tests exécutés contre une émulation de SwiftData, tous réussis |
+| GymCore (logique, bibliothèque) | **compilé et testé** avec Swift 6.1 : 59 tests réussis |
+| Modèles, services, ViewModels | typés contre des stubs SwiftData ; 39 tests exécutés contre une émulation de SwiftData, tous réussis |
 | Vues SwiftUI | typées contre un stub SwiftUI (cohérence avec nos propres types uniquement) ; syntaxe vérifiée |
 | Build iOS réel, SwiftData réel, rendu des écrans | **jamais exécutés** : nécessite Xcode |
 

@@ -7,6 +7,12 @@ public enum DurationFormatter {
         return String(format: "%d:%02d", total / 60, total % 60)
     }
 
+    /// Dépassement : « +0:42 ».
+    public static func overtime(_ interval: TimeInterval) -> String {
+        let total = max(0, Int(interval))
+        return String(format: "+%d:%02d", total / 60, total % 60)
+    }
+
     /// Durée écoulée d'une séance : « 05:12 », « 1:04:09 ».
     public static func elapsed(_ interval: TimeInterval) -> String {
         let total = max(0, Int(interval))

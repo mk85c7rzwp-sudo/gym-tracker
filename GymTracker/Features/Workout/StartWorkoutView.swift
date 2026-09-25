@@ -5,6 +5,7 @@ import GymCore
 struct StartWorkoutView: View {
     @Environment(AppServices.self) private var services
     @Query(StartWorkoutView.recentDescriptor) private var recentSessions: [WorkoutSession]
+    @State private var isShowingSettings = false
 
     static var recentDescriptor: FetchDescriptor<WorkoutSession> {
         var descriptor = FetchDescriptor<WorkoutSession>(
@@ -27,7 +28,9 @@ struct StartWorkoutView: View {
                             .font(.rounded(.headline))
                             .foregroundStyle(Theme.textSecondary)
                         ForEach(recentSessions) { session in
-                            RecentSessionCard(session: session)
+                            RecentSessionCard(session: session, isLatest: session.id == recentSessions.first?.id) {
+                                services.activeWorkout.repeatSession(session)
+                            }
                         }
                     }
                 }
@@ -48,6 +51,19 @@ struct StartWorkoutView: View {
             }
             .appBackground()
             .navigationTitle("Séance")
+            .toolbar {
+                ToolbarItem(placement: .primaryAction) {
+                    Button {
+                        isShowingSettings = true
+                    } label: {
+                        Image(systemName: "gearshape")
+                    }
+                    .accessibilityLabel("Réglages")
+                }
+            }
+            .sheet(isPresented: $isShowingSettings) {
+                SettingsView()
+            }
         }
     }
 
@@ -79,6 +95,8 @@ struct StartWorkoutView: View {
 
 private struct RecentSessionCard: View {
     let session: WorkoutSession
+    var isLatest = false
+    var onRepeat: () -> Void = {}
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -95,6 +113,13 @@ private struct RecentSessionCard: View {
             }
             .font(.rounded(.caption, weight: .medium))
             .foregroundStyle(Theme.textSecondary)
+            if isLatest {
+                Button(action: onRepeat) {
+                    Label("Répéter cette séance", systemImage: "arrow.clockwise")
+                }
+                .buttonStyle(SecondaryButtonStyle(height: 48, foreground: Theme.accentBright))
+                .padding(.top, 6)
+            }
         }
         .card()
     }

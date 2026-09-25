@@ -5,6 +5,7 @@ import GymCore
 struct SessionDetailView: View {
     @Bindable var session: WorkoutSession
     @Environment(\.modelContext) private var context
+    @Environment(AppServices.self) private var services
     @State private var isRenaming = false
     @State private var draftTitle = ""
 
@@ -62,6 +63,18 @@ struct SessionDetailView: View {
         .appBackground()
         .navigationTitle(session.title)
         .navigationBarTitleDisplayMode(.large)
+        .safeAreaInset(edge: .bottom) {
+            Button {
+                services.activeWorkout.repeatSession(session)
+            } label: {
+                Label(services.activeWorkout.isActive ? "Une séance est déjà en cours" : "Répéter cette séance",
+                      systemImage: "arrow.clockwise")
+            }
+            .buttonStyle(PrimaryButtonStyle(color: services.activeWorkout.isActive ? Theme.surfaceElevated : Theme.accent))
+            .disabled(services.activeWorkout.isActive)
+            .padding(.horizontal, Theme.Metrics.horizontalPadding)
+            .padding(.bottom, 8)
+        }
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Button {

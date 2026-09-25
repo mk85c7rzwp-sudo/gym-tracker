@@ -23,6 +23,7 @@ sans synchronisation cloud.
 │                              ├─ ExerciseLibrarySeeder   installation / MAJ biblio │
 │                              ├─ ExerciseLibraryService  masquer, dupliquer, …     │
 │                              ├─ RestTimerController     chrono de repos           │
+│                              ├─ ScreenAwakeService      écran allumé en séance    │
 │                              ├─ NotificationService     notification fin de repos │
 │                              └─ Haptics                 vibrations                │
 │                                      │                                            │
@@ -55,7 +56,8 @@ en quelques secondes, sans simulateur. On y trouve :
 | Offline-first | Toutes les données sont dans le store SwiftData local. Aucune requête réseau. |
 | Historique immuable | Une séance fige le nom, le muscle principal, la catégorie et le mode de suivi de chaque exercice au moment où il est ajouté. Renommer, modifier, masquer, archiver ou supprimer un exercice ne modifie jamais une séance passée. |
 | Records dérivés | Recalculés à partir des séries à chaque validation, modification ou suppression ; seuls les records pertinents pour le mode de suivi sont gardés. |
-| Chrono robuste | Basé sur une date de fin, persisté (`RestTimer`), notification locale planifiée à la fin. |
+| Chrono robuste | Démarrage manuel, basé sur une date de fin, persisté (`RestTimer`), notification locale planifiée à la fin, dépassement affiché. |
+| Écran allumé | `ScreenAwakeService` + `ScreenAwakePolicy` : séance active, réglage activé, app au premier plan. |
 | Reprise après fermeture | Chaque série validée est sauvegardée immédiatement. Au lancement, la séance sans `endedAt`, l'exercice affiché (`currentEntryID`) et le chrono en cours sont relus. |
 | Pas de série vide | Validation et ajout de série impossibles avec 0 répétition (ou 0 s pour un exercice en durée). Les séries prévues non faites et les exercices sans série sont supprimés à la fin de la séance. |
 
@@ -106,11 +108,12 @@ sans tenir compte du cardio et de la mobilité.
 `session`, `exercise` (peut devenir `nil`), `sets` (`.cascade`).
 
 ### ExerciseSet
-`id`, `order`, `reps`, `weight` (kg, lest pour le poids du corps), `durationSeconds`, `isCompleted`
+`id`, `order`, `reps`, `weight` (kg, lest pour le poids du corps), `durationSeconds`, `rir` (Int?, 0…5, nil = non renseigné), `isCompleted`
 (`false` = série planifiée), `completedAt`, `entry`.
 
 ### RestTimer
-`durationSeconds`, `startedAt`, `endsAt`, `pausedRemaining`, `exerciseName`, `session`.
+`durationSeconds` (avec ±15 s), `baseDurationSeconds` (durée au lancement, pour « Recommencer »), `startedAt`, `endsAt`, `pausedRemaining`, `exerciseName`, `session`.
+Créé uniquement par l'action « Démarrer le repos » ; conservé pendant le dépassement.
 
 ### PersonalRecord
 `kindRaw` (charge max, 1RM estimé, volume par série, reps max, durée max), `value`, `reps`, `weight`,
@@ -172,6 +175,7 @@ ne jamais retirer une définition, incrémenter `ExerciseCatalog.version` à cha
 ## 4. Wireframes
 
 ### Onglet Séance — séance en cours
+Spécification complète du parcours : [`UX_SEANCE.md`](UX_SEANCE.md).
 ```
 ┌─────────────────────────────┐
 │ ⏱ 00:34:12        Terminer  │
@@ -179,17 +183,19 @@ ne jamais retirer une définition, incrémenter `ExerciseCatalog.version` à cha
 ├─────────────────────────────┤
 │ Développé couché (barre)    │
 │ Pectoraux · Triceps, Épaules│
-│ ┌ Dernière séance · 22 sept ┐│
-│ │ 8 reps × 80 kg  7 × 80 kg ││
-│ └───────────────────────────┘│
-│ ✓ Série 1 │ 8 reps │ 80 kg  │
-│ ○ Série 2 │ 8 reps │ 80 kg  │
+│ (⏱ Repos 3 min ▾)           │  ← durée enregistrée sur l'exercice
+│ ↺ 22 sept. : 80×8 · 80×8 @2 │
+│ ✓ Série 1  80 kg | 8 | RIR 2│
+│   préc. 80 × 8 @2           │
+│ ◌ Série 2 · en préparation  │  ← ligne fantôme, valeurs en direct
+│ Exercice suivant : Dips  →  │
 ├─────────────────────────────┤
-│ REPOS 1:24 ▓▓▓░░  −15 +15 ⏭ │
-│  [−]    8 reps     [＋]      │   ← steppers adaptés au mode de suivi
-│  [−]    80 kg      [＋]      │     (reps / charge / lest / durée)
-│ [＋ Série] [✓ Valider série 3]│
-│ [    Exercice suivant  →    ]│
+│ [▶ Démarrer le repos · 3 min]│  ← manuel, après validation
+│  [−]    80 kg      [＋]      │
+│  [−]    8 reps     [＋]      │
+│ RIR [0][1][2●][3][4][5+]    │
+│ [ ✓ Valider série 2         ]│  ← pleine largeur, tout en bas
+│ [   80 kg × 8 · RIR 2       ]│
 └─────────────────────────────┘
 ```
 
@@ -273,9 +279,11 @@ gym-tracker/
 
 | Étape | Contenu | État |
 |---|---|---|
-| 1 | GymCore : domaine, calculs, chrono, formats, bibliothèque + 53 tests | fait, compilé et testé |
-| 2 | Modèles SwiftData, services, ViewModels + 27 tests | fait, testé contre une émulation de SwiftData |
+| 1 | GymCore : domaine, calculs, chrono, formats, bibliothèque, RIR + 59 tests | fait, compilé et testé |
+| 2 | Modèles SwiftData, services, ViewModels + 39 tests | fait, testé contre une émulation de SwiftData |
 | 3 | Design system, écrans séance, exercices, historique, statistiques | fait, typé contre un stub SwiftUI |
-| 4 | **Premier build Xcode, ⌘U, essais sur simulateur puis iPhone** | à faire |
-| 5 | Corrections issues du premier build et des essais réels | à faire |
-| 6 | Avant publication : schéma SwiftData versionné (`VersionedSchema`), icône définitive, capacité « Time Sensitive Notifications » (compte développeur payant) | à faire |
+| 4 | UX de séance, phase 1 (`UX_SEANCE.md`) : RIR, enchaînement des séries, ligne fantôme, « précédent », annulation, repos manuel, mini-chrono, écran allumé, répéter une séance | fait, typé et testé hors Xcode |
+| 5 | **Premier build Xcode, ⌘U, essais sur simulateur puis iPhone** | à faire |
+| 6 | UX phase 2 : balayage entre exercices, sélection multiple, roue de saisie, message avant autorisation des notifications, statistiques RIR | à faire |
+| 7 | Live Activity du repos (étape séparée, non bloquante) | à faire |
+| 8 | Avant publication : schéma SwiftData versionné (`VersionedSchema`), icône définitive, capacité « Time Sensitive Notifications » (compte développeur payant) | à faire |

@@ -7,12 +7,15 @@ public struct SetSnapshot: Hashable, Sendable {
     public var weight: Double
     /// Durée en secondes (exercices chronométrés).
     public var duration: TimeInterval
+    /// Répétitions en réserve (`nil` = non renseigné).
+    public var rir: Int?
     public var date: Date
 
-    public init(reps: Int, weight: Double, duration: TimeInterval = 0, date: Date = Date()) {
+    public init(reps: Int, weight: Double, duration: TimeInterval = 0, rir: Int? = nil, date: Date = Date()) {
         self.reps = reps
         self.weight = weight
         self.duration = duration
+        self.rir = rir
         self.date = date
     }
 

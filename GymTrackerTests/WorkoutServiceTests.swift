@@ -28,20 +28,45 @@ final class WorkoutServiceTests: XCTestCase {
         XCTAssertEqual(workouts.activeSession()?.id, first.id)
     }
 
-    func testCompleteSetFillsPlannedSetFirst() throws {
+    func testRIRIsStoredPerSetAndNilStaysNil() throws {
         let bench = try store.builtIn("barbell-bench-press")
         let entry = workouts.addExercise(bench, to: workouts.startSession())
 
-        workouts.addPlannedSet(to: entry, reps: 8, weight: 80)
-        workouts.addPlannedSet(to: entry, reps: 8, weight: 80)
-        workouts.completeSet(in: entry, reps: 7, weight: 82.5)
+        workouts.completeSet(in: entry, reps: 8, weight: 80, rir: 3)
+        workouts.completeSet(in: entry, reps: 8, weight: 80, rir: 1)
+        workouts.completeSet(in: entry, reps: 7, weight: 80)
+        workouts.completeSet(in: entry, reps: 6, weight: 80, rir: 9)
 
-        let sets = entry.orderedSets
-        XCTAssertEqual(sets.count, 2)
-        XCTAssertTrue(sets[0].isCompleted)
-        XCTAssertEqual(sets[0].reps, 7)
-        XCTAssertEqual(sets[0].weight, 82.5)
-        XCTAssertFalse(sets[1].isCompleted)
+        XCTAssertEqual(entry.completedSets.map(\.rir), [3, 1, nil, 5], "RIR par série, nil conservé, borné à 5")
+        XCTAssertEqual(entry.completedSets.map(\.snapshot.rir), [3, 1, nil, 5])
+        XCTAssertEqual(entry.completedSets[0].displayComponents, ["8 reps", "80 kg", "RIR 3"])
+        XCTAssertEqual(entry.completedSets[2].displayComponents, ["7 reps", "80 kg"])
+
+        workouts.updateSet(entry.completedSets[1], reps: 8, weight: 82.5, durationSeconds: 0, rir: nil)
+        XCTAssertNil(entry.completedSets[1].rir)
+    }
+
+    func testRepeatSessionCopiesExercisesNotSets() throws {
+        let bench = try store.builtIn("barbell-bench-press")
+        let row = try store.builtIn("barbell-row")
+        let source = workouts.startSession(at: Date(timeIntervalSinceNow: -86_400))
+        workouts.completeSet(in: workouts.addExercise(bench, to: source), reps: 5, weight: 100, rir: 1)
+        workouts.completeSet(in: workouts.addExercise(row, to: source), reps: 8, weight: 70)
+        workouts.finishSession(source)
+        let sourceEntryIDs = source.orderedEntries.map(\.id)
+
+        let copy = try XCTUnwrap(workouts.startSession(repeating: source))
+
+        XCTAssertNotEqual(copy.id, source.id)
+        XCTAssertNil(copy.endedAt)
+        XCTAssertEqual(copy.orderedEntries.map(\.displayName), ["Développé couché (barre)", "Rowing barre pronation"])
+        XCTAssertEqual(copy.completedSetCount, 0, "Aucune série recopiée")
+        XCTAssertTrue(copy.orderedEntries.allSatisfy { $0.sets.isEmpty })
+        XCTAssertEqual(copy.currentEntryID, copy.orderedEntries.first?.id)
+        XCTAssertEqual(source.orderedEntries.map(\.id), sourceEntryIDs, "Séance d'origine inchangée")
+        XCTAssertEqual(source.completedSetCount, 2)
+        XCTAssertNotNil(source.endedAt)
+        XCTAssertNil(workouts.startSession(repeating: source), "Impossible pendant une séance en cours")
     }
 
     func testDurationSets() throws {
@@ -81,7 +106,10 @@ final class WorkoutServiceTests: XCTestCase {
         workouts.completeSet(in: bikeEntry, reps: 0, weight: 0, durationSeconds: 600)
         for _ in 0..<3 { workouts.completeSet(in: benchEntry, reps: 8, weight: 80) }
         workouts.completeSet(in: dipsEntry, reps: 10, weight: 0)
-        workouts.addPlannedSet(to: dipsEntry, reps: 10, weight: 0)
+        // Série non réalisée (données antérieures) : doit être écartée à la fin.
+        let leftover = ExerciseSet(order: 99, reps: 10, weight: 0, durationSeconds: 0, isCompleted: false)
+        store.context.insert(leftover)
+        leftover.entry = dipsEntry
 
         XCTAssertTrue(workouts.finishSession(session))
         XCTAssertNotNil(session.endedAt)

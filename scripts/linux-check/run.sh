@@ -18,7 +18,7 @@ rm -rf "$W" && mkdir -p "$W"
 cp -r "$R/Packages/GymCore" "$W/GymCore"
 
 echo "▸ 1/3 GymCore : swift test"
-(cd "$W/GymCore" && swift test 2>&1 | grep -E "error:|warning:|Executed [0-9]+ tests" | tail -5)
+(cd "$W/GymCore" && swift test > "$W/core-tests.log" 2>&1 || true; grep -E "error:|warning:" "$W/core-tests.log" || true; grep -E "Executed [0-9]+ tests" "$W/core-tests.log" | tail -1)
 
 echo "▸ 2/3 Typage de l'app iOS contre les stubs"
 A="$W/App"; D="$A/Sources/AppCheck"; T="$A/Tests/AppCheckTests"
@@ -41,8 +41,8 @@ let package = Package(
     swiftLanguageModes: [.v5]
 )
 PKG
-# Fichiers exclus : point d'entrée @main, AppDelegate, UIKit / UserNotifications (remplacés par des stubs).
-EXCLUDE=" GymTrackerApp.swift AppDelegate.swift HapticsService.swift NotificationService.swift "
+# Fichiers exclus : point d'entrée @main, AppDelegate, UIKit / UserNotifications (remplacés par des stubs dans AppStubs.swift).
+EXCLUDE=" GymTrackerApp.swift AppDelegate.swift HapticsService.swift NotificationService.swift ScreenAwakeService.swift "
 find "$R/GymTracker" -name '*.swift' | while read -r f; do
   b=$(basename "$f"); case "$EXCLUDE" in *" $b "*) continue;; esac
   sed -E -e 's/^import SwiftData$//' -e 's/^@Model$/extension PersistentModel {}/' -e 's/^( *)@Relationship\(.*\)$//' "$f" > "$D/$b"
@@ -69,4 +69,4 @@ done
 echo "▸ 3/3 Tests SwiftData de l'app contre l'émulation"
 # Foundation Linux ne sait pas évaluer #Predicate sur des classes : closure équivalente.
 perl -pi -e 's/#Predicate(<[^>]+>)? \{/FakePredicate$1 {/g' "$D"/*.swift "$T"/*.swift
-(cd "$A" && swift test -Xswiftc -DFAKE_PREDICATE 2>&1 | grep -E "error:|Executed [0-9]+ tests" | tail -5)
+(cd "$A" && swift test -Xswiftc -DFAKE_PREDICATE > "$W/app-tests.log" 2>&1 || true; grep -E "error:" "$W/app-tests.log" || true; grep -E "Executed [0-9]+ tests" "$W/app-tests.log" | tail -1)

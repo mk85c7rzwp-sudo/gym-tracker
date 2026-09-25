@@ -114,6 +114,11 @@ public struct Font {
     public var wrappedValue: Value { get { fatalError() } nonmutating set {} }
     public var projectedValue: SwiftUI.Binding<Value> { fatalError() }
 }
+@propertyWrapper public struct AppStorage<Value> {
+    public init(wrappedValue: Value, _ key: String) {}
+    public var wrappedValue: Value { get { fatalError() } nonmutating set {} }
+    public var projectedValue: Binding<Value> { fatalError() }
+}
 public struct DismissAction { public func callAsFunction() {} }
 public struct EnvironmentValues {
     public var dismiss: DismissAction { DismissAction() }
@@ -206,6 +211,8 @@ extension ContentUnavailableView where L == EmptyView, D == EmptyView, A == Empt
 extension ShapeStyle where Self == Color { public static var white: Color { .white }; public static var black: Color { .black }; public static var clear: Color { .clear }; public static var orange: Color { .orange } }
 public struct TabView<Sel: Hashable, C: View>: View { public init(selection: Binding<Sel>, @ViewBuilder content: () -> C) {}; public var body: Never { fatalError() } }
 public struct ToolbarItem<C: View>: View { public init(placement: ToolbarItemPlacement, @ViewBuilder content: () -> C) {}; public var body: Never { fatalError() } }
+public struct Toggle: View { public init(_ title: String, isOn: Binding<Bool>) {}; public var body: Never { fatalError() } }
+public struct Form<C: View>: View { public init(@ViewBuilder content: () -> C) {}; public var body: Never { fatalError() } }
 public struct EditButton: View { public init() {}; public var body: Never { fatalError() } }
 
 // MARK: Formes
@@ -283,6 +290,8 @@ extension View {
     public func accessibilityAction(_ f: @escaping () -> Void) -> Self { self }
     public func accessibilityLabel(_ s: String) -> Self { self }
     public func accessibilityHint(_ s: String) -> Self { self }
+    public func accessibilityHidden(_ h: Bool) -> Self { self }
+    public func offset(x: CGFloat = 0, y: CGFloat = 0) -> Self { self }
     public func accessibilityElement(children: AccessibilityChildBehavior = .ignore) -> Self { self }
     public func lineLimit(_ n: Int?) -> Self { self }
     public func lineLimit(_ r: ClosedRange<Int>) -> Self { self }

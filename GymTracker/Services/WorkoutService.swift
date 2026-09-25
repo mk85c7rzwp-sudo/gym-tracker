@@ -37,7 +37,7 @@ final class WorkoutService {
         return session
     }
 
-    /// Termine la séance : supprime les séries planifiées non faites et les exercices vides.
+    /// Termine la séance : supprime les éventuelles séries non réalisées et les exercices vides.
     /// Retourne `false` (et supprime la séance) s'il n'y avait aucune série réalisée.
     @discardableResult
     func finishSession(_ session: WorkoutSession, at date: Date = Date()) -> Bool {
@@ -65,6 +65,23 @@ final class WorkoutService {
         }
         save()
         return true
+    }
+
+    /// Nouvelle séance avec les mêmes exercices, dans le même ordre, sans aucune série.
+    /// La séance d'origine n'est pas modifiée. Retourne `nil` si une séance est déjà en cours.
+    func startSession(repeating source: WorkoutSession, at date: Date = Date()) -> WorkoutSession? {
+        guard activeSession() == nil else { return nil }
+        let exercises = source.orderedEntries.compactMap { entry -> Exercise? in
+            guard let exercise = entry.exercise, !exercise.isDeleted else { return nil }
+            return exercise
+        }
+        let session = startSession(at: date)
+        for exercise in exercises {
+            addExercise(exercise, to: session)
+        }
+        session.currentEntryID = session.orderedEntries.first?.id
+        save()
+        return session
     }
 
     func deleteSession(_ session: WorkoutSession) -> [Exercise] {
@@ -109,29 +126,22 @@ final class WorkoutService {
 
     // MARK: Séries
 
-    /// Valide une série : complète la première série planifiée si elle existe, sinon en crée une.
+    /// Enregistre une série réalisée (sauvegarde immédiate).
     @discardableResult
     func completeSet(
         in entry: WorkoutExercise,
         reps: Int,
         weight: Double,
         durationSeconds: Int = 0,
+        rir: Int? = nil,
         at date: Date = Date()
     ) -> ExerciseSet {
-        if let planned = entry.orderedSets.first(where: { !$0.isCompleted }) {
-            planned.reps = reps
-            planned.weight = weight
-            planned.durationSeconds = durationSeconds
-            planned.isCompleted = true
-            planned.completedAt = date
-            save()
-            return planned
-        }
         let set = ExerciseSet(
             order: nextSetOrder(in: entry),
             reps: reps,
             weight: weight,
             durationSeconds: durationSeconds,
+            rir: RIR.clamped(rir),
             isCompleted: true,
             completedAt: date
         )
@@ -141,26 +151,11 @@ final class WorkoutService {
         return set
     }
 
-    /// Ajoute une série planifiée (non réalisée).
-    @discardableResult
-    func addPlannedSet(to entry: WorkoutExercise, reps: Int, weight: Double, durationSeconds: Int = 0) -> ExerciseSet {
-        let set = ExerciseSet(
-            order: nextSetOrder(in: entry),
-            reps: reps,
-            weight: weight,
-            durationSeconds: durationSeconds,
-            isCompleted: false
-        )
-        context.insert(set)
-        set.entry = entry
-        save()
-        return set
-    }
-
-    func updateSet(_ set: ExerciseSet, reps: Int, weight: Double, durationSeconds: Int) {
+    func updateSet(_ set: ExerciseSet, reps: Int, weight: Double, durationSeconds: Int, rir: Int?) {
         set.reps = reps
         set.weight = weight
         set.durationSeconds = durationSeconds
+        set.rir = RIR.clamped(rir)
         save()
     }
 

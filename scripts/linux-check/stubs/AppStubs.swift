@@ -99,6 +99,13 @@ struct ModelConfiguration { init(_ name: String?, schema: Schema?, isStoredInMem
     static func restFinished() {}
 }
 
+@MainActor final class ScreenAwakeService {
+    private(set) var isKeepingAwake = false
+    func update(sessionActive: Bool, settingEnabled: Bool, appActive: Bool) {
+        isKeepingAwake = sessionActive && settingEnabled && appActive
+    }
+}
+
 final class NotificationService {
     static let restEndIdentifier = "rest-timer-end"
     func requestAuthorizationIfNeeded() async {}
