@@ -5,38 +5,20 @@ import GymCore
 
 @MainActor
 final class WorkoutServiceTests: XCTestCase {
-    private var container: ModelContainer!
-    private var context: ModelContext!
+    private var store: TestStore!
     private var workouts: WorkoutService!
     private var records: PersonalRecordService!
 
     override func setUp() async throws {
-        container = try ModelSchema.makeContainer(inMemory: true)
-        context = container.mainContext
-        SeedData.seedIfNeeded(in: context)
-        workouts = WorkoutService(context: context)
-        records = PersonalRecordService(context: context)
+        store = try TestStore()
+        workouts = WorkoutService(context: store.context)
+        records = PersonalRecordService(context: store.context)
     }
 
     override func tearDown() async throws {
         workouts = nil
         records = nil
-        context = nil
-        container = nil
-    }
-
-    private func makeExercise(_ name: String, muscle: String) throws -> Exercise {
-        let exercise = Exercise(name: name, restDuration: .minutes2, weightIncrement: 2.5)
-        context.insert(exercise)
-        let muscles = try context.fetch(FetchDescriptor<MuscleGroup>())
-        exercise.primaryMuscle = muscles.first { $0.name == muscle }
-        try context.save()
-        return exercise
-    }
-
-    func testSeedIsIdempotent() throws {
-        SeedData.seedIfNeeded(in: context)
-        XCTAssertEqual(try context.fetchCount(FetchDescriptor<MuscleGroup>()), SeedData.muscleGroups.count)
+        store = nil
     }
 
     func testStartSessionReusesActiveSession() {
@@ -47,9 +29,8 @@ final class WorkoutServiceTests: XCTestCase {
     }
 
     func testCompleteSetFillsPlannedSetFirst() throws {
-        let bench = try makeExercise("Développé couché", muscle: "Pectoraux")
-        let session = workouts.startSession()
-        let entry = workouts.addExercise(bench, to: session)
+        let bench = try store.builtIn("barbell-bench-press")
+        let entry = workouts.addExercise(bench, to: workouts.startSession())
 
         workouts.addPlannedSet(to: entry, reps: 8, weight: 80)
         workouts.addPlannedSet(to: entry, reps: 8, weight: 80)
@@ -63,8 +44,17 @@ final class WorkoutServiceTests: XCTestCase {
         XCTAssertFalse(sets[1].isCompleted)
     }
 
+    func testDurationSets() throws {
+        let plank = try store.builtIn("plank")
+        let entry = workouts.addExercise(plank, to: workouts.startSession())
+        workouts.completeSet(in: entry, reps: 0, weight: 0, durationSeconds: 60)
+        XCTAssertEqual(entry.tracking, .duration)
+        XCTAssertEqual(entry.completedSets.first?.durationSeconds, 60)
+        XCTAssertEqual(entry.completedSets.first?.displayComponents, ["1:00"])
+    }
+
     func testDeleteAndMoveSetsRenumber() throws {
-        let bench = try makeExercise("Développé couché", muscle: "Pectoraux")
+        let bench = try store.builtIn("barbell-bench-press")
         let entry = workouts.addExercise(bench, to: workouts.startSession())
         for reps in [10, 9, 8] { workouts.completeSet(in: entry, reps: reps, weight: 60) }
 
@@ -77,22 +67,27 @@ final class WorkoutServiceTests: XCTestCase {
     }
 
     func testFinishSessionArchivesAndTitles() throws {
-        let bench = try makeExercise("Développé couché", muscle: "Pectoraux")
-        let dips = try makeExercise("Dips", muscle: "Triceps")
-        let curl = try makeExercise("Curl", muscle: "Biceps")
+        let bench = try store.builtIn("barbell-bench-press")
+        let dips = try store.builtIn("triceps-dips")
+        let curl = try store.builtIn("barbell-curl")
+        let bike = try store.builtIn("stationary-bike")
         let session = workouts.startSession()
+        let bikeEntry = workouts.addExercise(bike, to: session)
         let benchEntry = workouts.addExercise(bench, to: session)
         let dipsEntry = workouts.addExercise(dips, to: session)
-        _ = workouts.addExercise(curl, to: session) // aucun set : doit disparaître
+        _ = workouts.addExercise(curl, to: session) // aucune série : doit disparaître
+        workouts.completeSet(in: bikeEntry, reps: 0, weight: 0, durationSeconds: 600)
+        workouts.completeSet(in: bikeEntry, reps: 0, weight: 0, durationSeconds: 600)
+        workouts.completeSet(in: bikeEntry, reps: 0, weight: 0, durationSeconds: 600)
         for _ in 0..<3 { workouts.completeSet(in: benchEntry, reps: 8, weight: 80) }
         workouts.completeSet(in: dipsEntry, reps: 10, weight: 0)
         workouts.addPlannedSet(to: dipsEntry, reps: 10, weight: 0)
 
         XCTAssertTrue(workouts.finishSession(session))
         XCTAssertNotNil(session.endedAt)
-        XCTAssertEqual(session.title, "Pectoraux & Triceps")
-        XCTAssertEqual(session.entries.filter { !$0.isDeleted }.count, 2)
-        XCTAssertEqual(session.completedSetCount, 4)
+        XCTAssertEqual(session.title, "Pectoraux & Triceps", "Le cardio ne compte pas dans le titre")
+        XCTAssertEqual(session.orderedEntries.count, 3)
+        XCTAssertEqual(session.completedSetCount, 7)
         XCTAssertEqual(session.totalVolume, 1_920)
         XCTAssertNil(workouts.activeSession())
     }
@@ -100,11 +95,11 @@ final class WorkoutServiceTests: XCTestCase {
     func testFinishingEmptySessionDeletesIt() throws {
         let session = workouts.startSession()
         XCTAssertFalse(workouts.finishSession(session))
-        XCTAssertEqual(try context.fetchCount(FetchDescriptor<WorkoutSession>()), 0)
+        XCTAssertEqual(try store.count(WorkoutSession.self), 0)
     }
 
     func testLastPerformanceIgnoresCurrentSession() throws {
-        let bench = try makeExercise("Développé couché", muscle: "Pectoraux")
+        let bench = try store.builtIn("barbell-bench-press")
         let past = workouts.startSession(at: Date(timeIntervalSinceNow: -86_400 * 3))
         let pastEntry = workouts.addExercise(bench, to: past)
         for reps in [8, 8, 7, 6] { workouts.completeSet(in: pastEntry, reps: reps, weight: 80) }
@@ -121,13 +116,13 @@ final class WorkoutServiceTests: XCTestCase {
     }
 
     func testPersonalRecordsDetectImprovementAndRecompute() throws {
-        let bench = try makeExercise("Développé couché", muscle: "Pectoraux")
-        let session = workouts.startSession()
-        let entry = workouts.addExercise(bench, to: session)
+        let bench = try store.builtIn("barbell-bench-press")
+        let entry = workouts.addExercise(bench, to: workouts.startSession())
 
         workouts.completeSet(in: entry, reps: 8, weight: 80)
         XCTAssertTrue(records.refresh(for: bench).isEmpty, "Pas de célébration sans historique")
         XCTAssertEqual(bench.record(.maxWeight)?.value, 80)
+        XCTAssertNil(bench.record(.maxReps), "Records non pertinents pour charge × reps")
 
         let heavier = workouts.completeSet(in: entry, reps: 6, weight: 85)
         XCTAssertTrue(records.refresh(for: bench).contains(.maxWeight))
@@ -136,5 +131,20 @@ final class WorkoutServiceTests: XCTestCase {
         workouts.deleteSet(heavier)
         records.refresh(for: bench)
         XCTAssertEqual(bench.record(.maxWeight)?.value, 80)
+    }
+
+    func testRenamingExerciseDoesNotAlterHistory() throws {
+        let bench = try store.builtIn("barbell-bench-press")
+        let session = workouts.startSession()
+        let entry = workouts.addExercise(bench, to: session)
+        workouts.completeSet(in: entry, reps: 5, weight: 100)
+        workouts.finishSession(session)
+
+        bench.name = "Mon développé"
+        bench.tracking = .reps
+        try store.context.save()
+
+        XCTAssertEqual(entry.displayName, "Développé couché (barre)")
+        XCTAssertEqual(entry.tracking, .weightReps)
     }
 }

@@ -4,13 +4,27 @@ import Foundation
 public struct SetSuggestion: Hashable, Sendable {
     public var reps: Int
     public var weight: Double
+    public var durationSeconds: Int
 
-    public init(reps: Int, weight: Double) {
+    public init(reps: Int, weight: Double, durationSeconds: Int = 0) {
         self.reps = reps
         self.weight = weight
+        self.durationSeconds = durationSeconds
     }
 
-    public static let fallback = SetSuggestion(reps: 10, weight: 20)
+    public init(_ set: SetSnapshot) {
+        self.init(reps: set.reps, weight: set.weight, durationSeconds: Int(set.duration))
+    }
+
+    /// Valeurs de départ quand l'exercice n'a jamais été réalisé.
+    public static func fallback(for tracking: TrackingMode, movement: MovementPattern) -> SetSuggestion {
+        switch tracking {
+        case .weightReps: return SetSuggestion(reps: 10, weight: 20)
+        case .bodyweightReps, .reps: return SetSuggestion(reps: 10, weight: 0)
+        case .duration: return SetSuggestion(reps: 0, weight: 0, durationSeconds: movement == .cardio ? 600 : 30)
+        case .weightDuration: return SetSuggestion(reps: 0, weight: 20, durationSeconds: 30)
+        }
+    }
 }
 
 public enum SetPrefill {
@@ -21,15 +35,14 @@ public enum SetPrefill {
     public static func suggestion(
         currentSets: [SetSnapshot],
         lastSessionSets: [SetSnapshot],
-        fallback: SetSuggestion = .fallback
+        fallback: SetSuggestion
     ) -> SetSuggestion {
         if let last = currentSets.last {
-            return SetSuggestion(reps: last.reps, weight: last.weight)
+            return SetSuggestion(last)
         }
         if !lastSessionSets.isEmpty {
             let index = min(currentSets.count, lastSessionSets.count - 1)
-            let reference = lastSessionSets[index]
-            return SetSuggestion(reps: reference.reps, weight: reference.weight)
+            return SetSuggestion(lastSessionSets[index])
         }
         return fallback
     }

@@ -1,14 +1,18 @@
 import Foundation
 
 /// Représentation immuable d'une série réalisée, indépendante de la persistance.
-public struct SetSnapshot: Hashable, Codable, Sendable {
+public struct SetSnapshot: Hashable, Sendable {
     public var reps: Int
+    /// Charge en kg (lest pour un exercice au poids du corps).
     public var weight: Double
+    /// Durée en secondes (exercices chronométrés).
+    public var duration: TimeInterval
     public var date: Date
 
-    public init(reps: Int, weight: Double, date: Date = Date()) {
+    public init(reps: Int, weight: Double, duration: TimeInterval = 0, date: Date = Date()) {
         self.reps = reps
         self.weight = weight
+        self.duration = duration
         self.date = date
     }
 

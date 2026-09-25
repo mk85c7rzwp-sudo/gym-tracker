@@ -3,7 +3,6 @@ import SwiftData
 
 enum ModelSchema {
     static let models: [any PersistentModel.Type] = [
-        MuscleGroup.self,
         Exercise.self,
         WorkoutSession.self,
         WorkoutExercise.self,

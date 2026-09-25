@@ -27,12 +27,13 @@ final class LogicTests: XCTestCase {
     }
 
     func testImprovedKinds() {
+        let weightReps = RecordKind.applicable(to: .weightReps)
         let previous: [RecordKind: Double] = [.maxWeight: 80, .estimatedOneRepMax: 102, .maxSetVolume: 640]
-        XCTAssertEqual(PersonalRecordCalculator.improvedKinds(previous: previous, candidate: SetSnapshot(reps: 8, weight: 82.5)),
+        XCTAssertEqual(PersonalRecordCalculator.improvedKinds(previous: previous, candidate: SetSnapshot(reps: 8, weight: 82.5), kinds: weightReps),
                        [.maxWeight, .estimatedOneRepMax, .maxSetVolume])
-        XCTAssertEqual(PersonalRecordCalculator.improvedKinds(previous: previous, candidate: SetSnapshot(reps: 12, weight: 60)),
+        XCTAssertEqual(PersonalRecordCalculator.improvedKinds(previous: previous, candidate: SetSnapshot(reps: 12, weight: 60), kinds: weightReps),
                        [.maxSetVolume])
-        XCTAssertTrue(PersonalRecordCalculator.improvedKinds(previous: previous, candidate: SetSnapshot(reps: 8, weight: 80)).isEmpty)
+        XCTAssertTrue(PersonalRecordCalculator.improvedKinds(previous: previous, candidate: SetSnapshot(reps: 8, weight: 80), kinds: weightReps).isEmpty)
         XCTAssertTrue(PersonalRecordCalculator.improvedKinds(previous: [:], candidate: SetSnapshot(reps: 8, weight: 200)).isEmpty)
     }
 
@@ -41,18 +42,24 @@ final class LogicTests: XCTestCase {
     func testPrefillUsesLastCurrentSet() {
         let suggestion = SetPrefill.suggestion(
             currentSets: [SetSnapshot(reps: 8, weight: 80), SetSnapshot(reps: 7, weight: 82.5)],
-            lastSessionSets: [SetSnapshot(reps: 10, weight: 60)]
+            lastSessionSets: [SetSnapshot(reps: 10, weight: 60)],
+            fallback: SetSuggestion(reps: 1, weight: 1)
         )
         XCTAssertEqual(suggestion, SetSuggestion(reps: 7, weight: 82.5))
     }
 
+    private var fallback: SetSuggestion { .fallback(for: .weightReps, movement: .horizontalPush) }
+
     func testPrefillUsesFirstSetOfLastSession() {
         let last = [SetSnapshot(reps: 8, weight: 80), SetSnapshot(reps: 6, weight: 80)]
-        XCTAssertEqual(SetPrefill.suggestion(currentSets: [], lastSessionSets: last), SetSuggestion(reps: 8, weight: 80))
+        XCTAssertEqual(SetPrefill.suggestion(currentSets: [], lastSessionSets: last, fallback: fallback), SetSuggestion(reps: 8, weight: 80))
     }
 
     func testPrefillFallback() {
-        XCTAssertEqual(SetPrefill.suggestion(currentSets: [], lastSessionSets: []), .fallback)
+        XCTAssertEqual(SetPrefill.suggestion(currentSets: [], lastSessionSets: [], fallback: fallback), SetSuggestion(reps: 10, weight: 20))
+        XCTAssertEqual(SetSuggestion.fallback(for: .duration, movement: .cardio).durationSeconds, 600)
+        XCTAssertEqual(SetSuggestion.fallback(for: .duration, movement: .core).durationSeconds, 30)
+        XCTAssertEqual(SetSuggestion.fallback(for: .bodyweightReps, movement: .verticalPull).weight, 0)
     }
 
     // MARK: Titre

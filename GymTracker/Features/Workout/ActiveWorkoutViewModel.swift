@@ -9,41 +9,35 @@ struct RecordCelebration: Identifiable, Equatable {
     let kinds: [RecordKind]
 }
 
-/// ViewModel de la séance en cours. Instance unique (partagée avec la montre) :
-/// il détient la séance active, l'exercice affiché et les valeurs des steppers.
+/// ViewModel de la séance en cours (instance unique, détenue par `AppServices`) :
+/// séance active, exercice affiché et valeurs des steppers.
 @MainActor
 @Observable
 final class ActiveWorkoutViewModel {
     private(set) var session: WorkoutSession?
-    private(set) var draftReps: Int = SetSuggestion.fallback.reps
-    private(set) var draftWeight: Double = SetSuggestion.fallback.weight
+    private(set) var draftReps: Int = 10
+    private(set) var draftWeight: Double = 20
+    private(set) var draftDuration: Int = 30
     private(set) var lastPerformance: LastPerformance?
     private(set) var celebration: RecordCelebration?
     var isPickerPresented = false
 
+    let restTimer: RestTimerController
     private let workouts: WorkoutService
     private let records: PersonalRecordService
     private let notifications: NotificationService
-    private let connectivity: PhoneConnectivityService
-    let restTimer: RestTimerController
     @ObservationIgnored private var celebrationTask: Task<Void, Never>?
 
     init(
         workouts: WorkoutService,
         records: PersonalRecordService,
         restTimer: RestTimerController,
-        notifications: NotificationService,
-        connectivity: PhoneConnectivityService
+        notifications: NotificationService
     ) {
         self.workouts = workouts
         self.records = records
         self.restTimer = restTimer
         self.notifications = notifications
-        self.connectivity = connectivity
-
-        connectivity.snapshotProvider = { [weak self] in self?.watchSnapshot() ?? .idle }
-        connectivity.commandHandler = { [weak self] command in self?.handle(command) }
-        restTimer.onChange = { [weak self] in self?.publishToWatch() }
     }
 
     // MARK: État dérivé
@@ -57,6 +51,8 @@ final class ActiveWorkoutViewModel {
         guard let id = session?.currentEntryID else { return entries.last }
         return entries.first { $0.id == id } ?? entries.last
     }
+
+    var tracking: TrackingMode { currentEntry?.tracking ?? .weightReps }
 
     var hasNextExercise: Bool {
         guard let current = currentEntry, let index = entries.firstIndex(where: { $0.id == current.id }) else { return false }
@@ -72,6 +68,18 @@ final class ActiveWorkoutViewModel {
         currentEntry?.exercise?.weightIncrement ?? WeightIncrement.default
     }
 
+    var durationStep: Int {
+        SetValueRules.durationStep(for: currentEntry?.movement ?? .isolation)
+    }
+
+    /// Une série sans répétition (ou sans durée) n'a pas de sens.
+    var canValidate: Bool {
+        guard currentEntry != nil else { return false }
+        if tracking.usesReps && draftReps == 0 { return false }
+        if tracking.usesDuration && draftDuration == 0 { return false }
+        return true
+    }
+
     // MARK: Cycle de vie
 
     func restore() {
@@ -84,7 +92,6 @@ final class ActiveWorkoutViewModel {
         session = workouts.startSession()
         Haptics.success()
         isPickerPresented = true
-        publishToWatch()
         Task { await notifications.requestAuthorizationIfNeeded() }
     }
 
@@ -98,8 +105,7 @@ final class ActiveWorkoutViewModel {
         records.refresh(for: exercises)
         self.session = nil
         lastPerformance = nil
-        archived ? Haptics.success() : Haptics.warning()
-        publishToWatch()
+        if archived { Haptics.success() } else { Haptics.warning() }
         return archived
     }
 
@@ -111,7 +117,6 @@ final class ActiveWorkoutViewModel {
         self.session = nil
         lastPerformance = nil
         Haptics.warning()
-        publishToWatch()
     }
 
     // MARK: Exercices
@@ -122,7 +127,6 @@ final class ActiveWorkoutViewModel {
         isPickerPresented = false
         refreshDraft()
         Haptics.tap()
-        publishToWatch()
     }
 
     func select(_ entry: WorkoutExercise) {
@@ -131,7 +135,6 @@ final class ActiveWorkoutViewModel {
         workouts.save()
         refreshDraft()
         Haptics.tick()
-        publishToWatch()
     }
 
     /// Passe à l'exercice suivant, ou ouvre le choix d'exercice s'il n'y en a pas.
@@ -150,7 +153,6 @@ final class ActiveWorkoutViewModel {
         workouts.removeEntry(entry)
         if let exercise { records.refresh(for: exercise) }
         refreshDraft()
-        publishToWatch()
     }
 
     func moveEntries(from source: IndexSet, to destination: Int) {
@@ -168,12 +170,22 @@ final class ActiveWorkoutViewModel {
         draftWeight = SetValueRules.steppingWeight(draftWeight, step: weightStep * Double(multiplier), direction: direction)
     }
 
+    func stepDuration(_ direction: Int, multiplier: Int = 1) {
+        draftDuration = SetValueRules.steppingDuration(draftDuration, step: durationStep * multiplier, direction: direction)
+    }
+
     // MARK: Séries
 
     /// Enregistre la série avec les valeurs des steppers et démarre le repos.
     func validateSet() {
-        guard let session, let entry = currentEntry else { return }
-        workouts.completeSet(in: entry, reps: draftReps, weight: draftWeight)
+        guard let session, let entry = currentEntry, canValidate else { return }
+        let mode = entry.tracking
+        workouts.completeSet(
+            in: entry,
+            reps: mode.usesReps ? draftReps : 0,
+            weight: mode.usesWeight ? draftWeight : 0,
+            durationSeconds: mode.usesDuration ? draftDuration : 0
+        )
 
         var improved: [RecordKind] = []
         if let exercise = entry.exercise {
@@ -189,24 +201,21 @@ final class ActiveWorkoutViewModel {
         let rest = entry.exercise?.restDuration ?? .default
         restTimer.start(duration: rest.timeInterval, exerciseName: entry.displayName, in: session)
         refreshDraft()
-        publishToWatch()
     }
 
     /// Ajoute une série planifiée avec les valeurs actuelles des steppers.
     func addPlannedSet() {
         guard let entry = currentEntry else { return }
-        workouts.addPlannedSet(to: entry, reps: draftReps, weight: draftWeight)
+        workouts.addPlannedSet(to: entry, reps: draftReps, weight: draftWeight, durationSeconds: draftDuration)
         Haptics.tap()
-        publishToWatch()
     }
 
-    func updateSet(_ set: ExerciseSet, reps: Int, weight: Double) {
-        workouts.updateSet(set, reps: reps, weight: weight)
+    func updateSet(_ set: ExerciseSet, reps: Int, weight: Double, durationSeconds: Int) {
+        workouts.updateSet(set, reps: reps, weight: weight, durationSeconds: durationSeconds)
         if set.isCompleted, let exercise = set.entry?.exercise {
             records.refresh(for: exercise)
         }
         refreshDraft()
-        publishToWatch()
     }
 
     func deleteSet(_ set: ExerciseSet) {
@@ -215,7 +224,6 @@ final class ActiveWorkoutViewModel {
         if let exercise { records.refresh(for: exercise) }
         Haptics.tap()
         refreshDraft()
-        publishToWatch()
     }
 
     func moveSets(in entry: WorkoutExercise, from source: IndexSet, to destination: Int) {
@@ -223,62 +231,38 @@ final class ActiveWorkoutViewModel {
         refreshDraft()
     }
 
-    // MARK: Montre
-
-    func watchSnapshot() -> WatchSnapshot {
-        guard isActive, let entry = currentEntry else {
-            return WatchSnapshot(isSessionActive: isActive, timer: restTimer.state)
-        }
-        return WatchSnapshot(
-            isSessionActive: true,
-            exerciseName: entry.displayName,
-            muscles: entry.exercise?.musclesDescription,
-            nextSetNumber: nextSetNumber,
-            completedSetCount: entry.completedSets.count,
-            suggestedReps: draftReps,
-            suggestedWeight: draftWeight,
-            timer: restTimer.state,
-            hasNextExercise: hasNextExercise
-        )
-    }
-
-    func handle(_ command: WatchCommand) {
-        switch command {
-        case let .completeSet(reps, weight):
-            draftReps = reps
-            draftWeight = weight
-            validateSet()
-        case .nextExercise:
-            if hasNextExercise { goToNextExercise() }
-        case .skipRest:
-            restTimer.skip()
-        case let .addRest(seconds):
-            restTimer.add(seconds: TimeInterval(seconds))
-        case .requestSnapshot:
-            publishToWatch()
-        }
+    func dismissCelebration() {
+        celebrationTask?.cancel()
+        celebration = nil
     }
 
     // MARK: Privé
 
     /// Recalcule la dernière performance et les valeurs proposées pour la prochaine série.
     private func refreshDraft() {
-        guard let entry = currentEntry, let exercise = entry.exercise else {
+        guard let entry = currentEntry else {
             lastPerformance = nil
             return
         }
-        lastPerformance = workouts.lastPerformance(for: exercise, excluding: session)
-        if let planned = entry.orderedSets.first(where: { !$0.isCompleted }) {
-            draftReps = planned.reps
-            draftWeight = planned.weight
-            return
+        if let exercise = entry.exercise {
+            lastPerformance = workouts.lastPerformance(for: exercise, excluding: session)
+        } else {
+            lastPerformance = nil
         }
-        let suggestion = SetPrefill.suggestion(
-            currentSets: entry.completedSets.map(\.snapshot),
-            lastSessionSets: lastPerformance?.sets ?? []
-        )
-        draftReps = suggestion.reps
+        let suggestion: SetSuggestion
+        if let planned = entry.orderedSets.first(where: { !$0.isCompleted }) {
+            suggestion = SetSuggestion(reps: planned.reps, weight: planned.weight, durationSeconds: planned.durationSeconds)
+        } else {
+            suggestion = SetPrefill.suggestion(
+                currentSets: entry.completedSets.map(\.snapshot),
+                lastSessionSets: lastPerformance?.sets ?? [],
+                fallback: .fallback(for: entry.tracking, movement: entry.movement)
+            )
+        }
+        let fallback = SetSuggestion.fallback(for: entry.tracking, movement: entry.movement)
+        draftReps = suggestion.reps > 0 ? suggestion.reps : fallback.reps
         draftWeight = suggestion.weight
+        draftDuration = suggestion.durationSeconds > 0 ? suggestion.durationSeconds : fallback.durationSeconds
     }
 
     private func celebrate(_ celebration: RecordCelebration) {
@@ -289,14 +273,5 @@ final class ActiveWorkoutViewModel {
             guard !Task.isCancelled else { return }
             self?.celebration = nil
         }
-    }
-
-    func dismissCelebration() {
-        celebrationTask?.cancel()
-        celebration = nil
-    }
-
-    private func publishToWatch() {
-        connectivity.send(watchSnapshot())
     }
 }

@@ -3,310 +3,242 @@
 Application iPhone native de suivi de musculation, pensée pour être utilisée **pendant la séance** :
 une main, gros boutons, quasiment aucun clavier, feedback haptique systématique.
 
+Périmètre V1 : iPhone uniquement, 100 % local (SwiftData sur l'appareil), sans compte, sans serveur,
+sans synchronisation cloud.
+
 ---
 
 ## 1. Architecture générale
 
 ```
-┌──────────────────────────────── iPhone (GymTracker) ────────────────────────────────┐
-│                                                                                      │
-│  Views (SwiftUI)  ──binding──▶  ViewModels (@Observable, @MainActor)                 │
-│       │                              │                                               │
-│       │ @Query (listes simples)      ▼                                               │
-│       │                       Services (logique applicative + persistance)           │
-│       │                       ├─ WorkoutService         (séances, exercices, séries) │
-│       │                       ├─ PersonalRecordService  (records)                    │
-│       │                       ├─ RestTimerController    (chrono de repos)            │
-│       │                       ├─ NotificationService    (notifications locales)      │
-│       │                       ├─ HapticsService         (vibrations)                 │
-│       │                       └─ PhoneConnectivityService (WatchConnectivity)        │
-│       ▼                              │                                               │
-│  SwiftData (ModelContainer local, offline)                                          │
-│                                                                                      │
-└──────────────────────────────────────┬───────────────────────────────────────────────┘
-                                       │ Swift Package partagé
-                              ┌────────▼─────────┐
-                              │     GymCore      │  Foundation uniquement, testé
-                              │ (logique pure)   │  (compile iOS / watchOS / macOS / Linux)
-                              └────────▲─────────┘
-                                       │
-┌──────────────────────────────────────┴─────────────── Apple Watch (GymTrackerWatch) ─┐
-│  WatchSessionStore (WCSession) ─▶ WorkoutWatchView (chrono, exercice, valider, suivant)│
-└───────────────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────── App iOS (GymTracker) ──────────────────────────────┐
+│                                                                                   │
+│  Views (SwiftUI) ──binding──▶ ViewModels (@Observable, @MainActor)                │
+│      │                          ActiveWorkoutViewModel, ExerciseEditorViewModel,  │
+│      │ @Query (listes)          StatsViewModel                                    │
+│      ▼                               │                                            │
+│  SwiftData ◀──────────────── Services                                             │
+│  (stockage local)            ├─ WorkoutService          séances, exercices, séries│
+│                              ├─ PersonalRecordService   records                   │
+│                              ├─ ExerciseLibrarySeeder   installation / MAJ biblio │
+│                              ├─ ExerciseLibraryService  masquer, dupliquer, …     │
+│                              ├─ RestTimerController     chrono de repos           │
+│                              ├─ NotificationService     notification fin de repos │
+│                              └─ Haptics                 vibrations                │
+│                                      │                                            │
+└──────────────────────────────────────┼────────────────────────────────────────────┘
+                                       ▼
+                         ┌──────────────────────────┐
+                         │  GymCore (Swift Package) │  Foundation uniquement,
+                         │  logique pure + catalogue│  testé avec `swift test`
+                         └──────────────────────────┘
 ```
+
+### Pourquoi garder GymCore
+
+GymCore ne contient que du code sans dépendance à SwiftUI ni SwiftData : il se compile et se teste
+en quelques secondes, sans simulateur. On y trouve :
+
+| Dossier | Contenu |
+|---|---|
+| `Domain/` | `MuscleGroup`, `Equipment`, `MovementPattern`, `TrackingMode`, `RestDuration`, `RecordKind`, `SetSnapshot`, règles des steppers |
+| `Library/` | `ExerciseDefinition`, `ExerciseCatalog` (bibliothèque intégrée), `CatalogSync` (plan de mise à jour versionné) |
+| `Logic/` | records, préremplissage, titre de séance, statistiques, regroupement de l'historique, recherche, réordonnancement |
+| `Timer/` | état du chrono de repos, accélération des boutons maintenus |
+| `Formatting/` | poids, durées, affichage d'une série selon le mode de suivi |
 
 ### Principes
 
 | Principe | Mise en œuvre |
 |---|---|
-| MVVM | Les vues ne contiennent pas de logique métier. `ActiveWorkoutViewModel` pilote la séance ; les autres écrans ont un VM léger ou lisent SwiftData via `@Query` pour les listes. |
-| Logique pure isolée | Tout ce qui est calcul (records, 1RM estimé, volume, préremplissage, accélération des boutons, chrono, formats, titres de séance, statistiques, messages montre) est dans le package **GymCore**, sans SwiftUI ni SwiftData → testable partout, réutilisable par la montre. |
-| Source de vérité unique | L'iPhone possède les données. La montre reçoit un instantané (`WatchSnapshot`) et renvoie des commandes (`WatchCommand`). Pas de base de données sur la montre en V1. |
-| Offline-first | 100 % local (SwiftData sur disque). Aucune dépendance réseau. Pas de `@Attribute(.unique)` pour garder la possibilité d'une synchro CloudKit ultérieure. |
-| Chrono robuste | Le chrono est basé sur des dates (`endsAt`), pas sur un compteur. Il est persisté (`RestTimer`) et survit à la mise en arrière-plan ou à la fermeture de l'app. Une notification locale est planifiée à `endsAt`. |
-| Rapidité | Préremplissage des séries (dernière série de la séance, sinon série équivalente de la dernière séance), contrôles en bas de l'écran (zone du pouce), appui long accéléré, validation en un tap. |
-
-### Flux « valider une série »
-
-```
-Tap "Valider"  → ActiveWorkoutViewModel.validateSet()
-                 ├─ WorkoutService.completeSet(entry, reps, weight)     (SwiftData, save)
-                 ├─ PersonalRecordService.refresh(exercise)             → nouveaux records ?
-                 ├─ RestTimerController.start(exercise.restDuration)    → persistance + notification
-                 ├─ HapticsService.success() / .record()
-                 └─ PhoneConnectivityService.send(snapshot)             → montre à jour
-```
+| MVVM | Les vues ne contiennent pas de logique métier. Les listes simples lisent SwiftData via `@Query`. |
+| Offline-first | Toutes les données sont dans le store SwiftData local. Aucune requête réseau. |
+| Historique immuable | Une séance fige le nom, le muscle principal, la catégorie et le mode de suivi de chaque exercice au moment où il est ajouté. Renommer, modifier, masquer, archiver ou supprimer un exercice ne modifie jamais une séance passée. |
+| Records dérivés | Recalculés à partir des séries à chaque validation, modification ou suppression ; seuls les records pertinents pour le mode de suivi sont gardés. |
+| Chrono robuste | Basé sur une date de fin, persisté (`RestTimer`), notification locale planifiée à la fin. |
 
 ---
 
 ## 2. Modèle de données (SwiftData)
 
 ```
-MuscleGroup 1 ───< Exercise.primaryMuscle
-MuscleGroup >───< Exercise.secondaryMuscles
-Exercise    1 ───< WorkoutExercise >─── 1 WorkoutSession
+Exercise 1 ───< WorkoutExercise >─── 1 WorkoutSession
 WorkoutExercise 1 ───< ExerciseSet
-Exercise    1 ───< PersonalRecord
+Exercise 1 ───< PersonalRecord
 WorkoutSession 1 ─── 0..1 RestTimer
 ```
 
-`WorkoutExercise` est ajouté à la liste demandée : c'est l'entité de jointure « tel exercice dans telle séance ».
-Elle porte l'ordre des exercices dans la séance, permet de faire deux fois le même exercice, et garde un
-instantané du nom pour que l'historique reste lisible même si l'exercice est renommé ou archivé.
-
-### MuscleGroup
-| Champ | Type | Note |
-|---|---|---|
-| id | UUID | |
-| name | String | « Pectoraux », « Dos »… (préchargés au 1er lancement) |
-| symbolName | String | SF Symbol |
-| sortOrder | Int | |
-| primaryExercises | [Exercise] | inverse de `Exercise.primaryMuscle`, `.nullify` |
-| secondaryExercises | [Exercise] | inverse de `Exercise.secondaryMuscles`, `.nullify` |
+Les groupes musculaires, équipements, catégories et modes de suivi sont des **énumérations** de GymCore,
+stockées sous forme d'identifiants texte stables (`"chest"`, `"dumbbell"`…). Il n'y a plus d'entité
+`MuscleGroup` : la liste est fixe, et une énumération évite les relations plusieurs-à-plusieurs.
 
 ### Exercise
 | Champ | Type | Note |
 |---|---|---|
 | id | UUID | |
+| builtInID | String? | identifiant stable de la bibliothèque (`"barbell-bench-press"`), `nil` = exercice personnalisé |
 | name | String | |
-| primaryMuscle | MuscleGroup? | |
-| secondaryMuscles | [MuscleGroup] | facultatif |
-| restSeconds | Int | 30, 60, 90, 120, 150, 180, 210, 240 (`RestDuration`) |
-| weightIncrement | Double | kg, 0.5 / 1 / 1.25 / 2 / 2.5 / 5 |
-| notes | String | facultatif |
-| createdAt | Date | |
-| isArchived | Bool | on archive plutôt que supprimer pour préserver l'historique |
+| aliases | [String] | noms anglais et variantes, pour la recherche |
+| primaryMuscleRaw / secondaryMusclesRaw | String / [String] | `MuscleGroup` |
+| equipmentRaw | String | `Equipment` |
+| movementRaw | String | `MovementPattern` |
+| trackingRaw | String | `TrackingMode` : charge × reps, poids du corps (+ lest), reps seules, durée, charge × durée |
+| isUnilateral | Bool | |
+| restSeconds | Int | 30 s → 4 min |
+| weightIncrement | Double | 0,5 / 1 / 1,25 / 2 / 2,5 / 4 / 5 kg |
+| instructions | String | consignes de la bibliothèque |
+| notes | String | notes personnelles (jamais écrasées par une mise à jour) |
+| isCustomized | Bool | exercice intégré modifié par l'utilisateur |
+| isHidden | Bool | masqué (réversible) |
+| isArchived | Bool | exercice personnalisé supprimé mais présent dans l'historique |
 | entries | [WorkoutExercise] | `.nullify` |
 | personalRecords | [PersonalRecord] | `.cascade` |
 
 ### WorkoutSession
-| Champ | Type | Note |
-|---|---|---|
-| id | UUID | |
-| title | String | généré automatiquement (« Pectoraux & Triceps ») sauf si personnalisé |
-| isTitleCustom | Bool | |
-| startedAt / endedAt | Date / Date? | `endedAt == nil` ⇒ séance en cours |
-| notes | String | |
-| currentEntryID | UUID? | exercice affiché (reprise après fermeture, montre) |
-| entries | [WorkoutExercise] | `.cascade` |
-| restTimer | RestTimer? | `.cascade` |
-| *calculés* | | `duration`, `totalVolume`, `completedSetCount`, `totalReps`, `orderedEntries` |
+`id`, `title`, `isTitleCustom`, `startedAt`, `endedAt` (`nil` = en cours), `notes`, `currentEntryID`,
+`entries` (`.cascade`), `restTimer` (`.cascade`). Le titre est généré à la fin (« Pectoraux & Triceps »),
+sans tenir compte du cardio et de la mobilité.
 
 ### WorkoutExercise
-| Champ | Type | Note |
-|---|---|---|
-| id | UUID | |
-| order | Int | |
-| exerciseName | String | instantané |
-| session | WorkoutSession? | |
-| exercise | Exercise? | |
-| sets | [ExerciseSet] | `.cascade` |
+`id`, `order`, instantanés `exerciseName`, `primaryMuscleRaw`, `movementRaw`, `trackingRaw`,
+`session`, `exercise` (peut devenir `nil`), `sets` (`.cascade`).
 
 ### ExerciseSet
-| Champ | Type | Note |
-|---|---|---|
-| id | UUID | |
-| order | Int | |
-| reps | Int | |
-| weight | Double | kg |
-| isCompleted | Bool | `false` = série planifiée via « Ajouter une série » |
-| completedAt | Date? | |
-| entry | WorkoutExercise? | |
+`id`, `order`, `reps`, `weight` (kg, lest pour le poids du corps), `durationSeconds`, `isCompleted`
+(`false` = série planifiée), `completedAt`, `entry`.
 
 ### RestTimer
-| Champ | Type | Note |
-|---|---|---|
-| id | UUID | |
-| durationSeconds | Double | durée totale (ajustable ±15 s) |
-| startedAt / endsAt | Date | |
-| pausedRemaining | Double? | non-nil ⇒ en pause |
-| exerciseName | String | pour la notification |
-| session | WorkoutSession? | |
+`durationSeconds`, `startedAt`, `endsAt`, `pausedRemaining`, `exerciseName`, `session`.
 
 ### PersonalRecord
-| Champ | Type | Note |
-|---|---|---|
-| id | UUID | |
-| kindRaw | String | `maxWeight`, `estimatedOneRepMax` (Epley), `maxSetVolume` |
-| value | Double | |
-| reps / weight | Int / Double | série ayant établi le record |
-| achievedAt | Date | |
-| exercise | Exercise? | |
-
-Les records sont **dérivés** : recalculés à partir des séries pour un exercice à chaque validation,
-modification ou suppression. Ils restent donc toujours cohérents.
+`kindRaw` (charge max, 1RM estimé, volume par série, reps max, durée max), `value`, `reps`, `weight`,
+`achievedAt`, `exercise`.
 
 ---
 
-## 3. Wireframes
+## 3. Bibliothèque d'exercices
 
-### Onglet Séance — aucune séance en cours
-```
-┌─────────────────────────────┐
-│ Séance                      │
-│                             │
-│  Dernière : Dos & Biceps    │
-│  22 sept. · 58 min · 8,4 t  │
-│                             │
-│                             │
-│ ┌─────────────────────────┐ │
-│ │   ▶  DÉMARRER UNE SÉANCE │ │  ← bouton géant, zone du pouce
-│ └─────────────────────────┘ │
-├─────────────────────────────┤
-│ Séance Historique Stats Exos│
-└─────────────────────────────┘
-```
+281 exercices intégrés, liste complète dans [`EXERCISE_LIBRARY.md`](EXERCISE_LIBRARY.md).
+Ils couvrent les 19 groupes (dont cou, corps entier et cardio), les 15 équipements et les 15 catégories
+de mouvement, avec les variantes d'inclinaison, de prise, de position et d'équipement.
 
-### Séance en cours — écran d'un exercice
+### Installation et mises à jour (`ExerciseLibrarySeeder` + `CatalogSync`)
+
+1. Au lancement, les exercices intégrés présents en base sont indexés par `builtInID`.
+2. Toute définition absente est insérée (premier lancement ou nouvel exercice d'une mise à jour).
+3. Si `ExerciseCatalog.version` est supérieure à la version enregistrée, les exercices **non personnalisés**
+   reçoivent les nouvelles valeurs d'origine. Les exercices personnalisés, les notes et les états
+   masqué/archivé ne sont jamais touchés.
+4. Rien n'est jamais supprimé. La reconnaissance par identifiant, jamais par nom, empêche les doublons,
+   même si la version enregistrée est perdue.
+
+Règles pour faire évoluer la bibliothèque : ne jamais changer ni réutiliser un identifiant publié,
+ne jamais retirer une définition, incrémenter `ExerciseCatalog.version` à chaque modification.
+
+### Actions possibles
+
+| | Exercice intégré | Exercice personnalisé |
+|---|---|---|
+| Modifier | oui, identifiant conservé, marqué « Modifié » | oui |
+| Restaurer les valeurs d'origine | oui | — |
+| Dupliquer | oui (la copie est personnalisée) | oui |
+| Masquer | oui | oui |
+| Supprimer | non : masqué à la place | supprimé s'il n'a jamais été utilisé, archivé sinon |
+
+---
+
+## 4. Wireframes
+
+### Onglet Séance — séance en cours
 ```
 ┌─────────────────────────────┐
 │ ⏱ 00:34:12        Terminer  │
-│ [Dév. couché]•[Dips]•[＋]    │  ← puces des exercices de la séance
+│ [Dév. couché]•[Dips]•[＋]    │
 ├─────────────────────────────┤
-│ Développé couché            │
+│ Développé couché (barre)    │
 │ Pectoraux · Triceps, Épaules│
 │ ┌ Dernière séance · 22 sept ┐│
-│ │ 8×80  8×80  7×80  6×80    ││
+│ │ 8 reps × 80 kg  7 × 80 kg ││
 │ └───────────────────────────┘│
-│ ✓ Série 1 │ 8 reps │ 80 kg  │  ← tap = modifier, swipe = supprimer
-│ ✓ Série 2 │ 8 reps │ 80 kg  │     Modifier = réordonner
-│ ○ Série 3 │ 8 reps │ 80 kg  │  ← planifiée
+│ ✓ Série 1 │ 8 reps │ 80 kg  │
+│ ○ Série 2 │ 8 reps │ 80 kg  │
 ├─────────────────────────────┤
-│ REPOS  1:24  ▓▓▓▓▓░░  -15 +15 ⏭│  ← chrono toujours visible
-│ ┌───┐  8 reps  ┌───┐        │
-│ │ − │          │ ＋ │        │  ← appui long = accélération
-│ └───┘          └───┘        │
-│ ┌───┐  80 kg   ┌───┐        │
-│ │ − │          │ ＋ │        │
-│ └───┘          └───┘        │
-│ [＋ Série]  [✓ VALIDER LA SÉRIE]│
-│ [      Exercice suivant  →   ]│
+│ REPOS 1:24 ▓▓▓░░  −15 +15 ⏭ │
+│  [−]    8 reps     [＋]      │   ← steppers adaptés au mode de suivi
+│  [−]    80 kg      [＋]      │     (reps / charge / lest / durée)
+│ [＋ Série] [✓ Valider série 3]│
+│ [    Exercice suivant  →    ]│
 └─────────────────────────────┘
 ```
 
-### Choix d'un exercice (sans clavier)
+### Onglet Exercices
 ```
 ┌─────────────────────────────┐
-│ Ajouter un exercice   Fermer│
-│ (Tous)(Pecs)(Dos)(Épaules)… │  ← filtres par muscle
-│ Récents                     │
-│  Développé couché    22/09  │
-│  Tractions           22/09  │
+│ Exercices          👁 masqués│
+│ [ 🔍 Nom, alias anglais… ]   │
+│ [      ＋ CRÉER UN EXERCICE ]│
+│ (⚙)(Tous)(Pecs)(Dos)(Épaules)│  ← ⚙ = équipement / catégorie
 │ Pectoraux                   │
-│  Développé incliné          │
-│ [ ＋ Nouvel exercice ]       │
+│  Développé couché (barre)   │
+│  Barre · Pectoraux          │
+│  Écarté poulie  [Perso]     │
+│  Pec deck       [Modifié]   │
 └─────────────────────────────┘
+swipe gauche : Masquer / Supprimer · swipe droite : Dupliquer
 ```
 
-### Création d'exercice
+### Fiche exercice
 ```
-Nom            [____________]   ← seul champ texte de l'app
-Muscle princ.  (Pecs)(Dos)(Épaules)(Biceps)…      puces
-Secondaires    (Triceps✓)(Épaules✓)…              puces multi
-Repos          (30s)(1')(1'30)(2'✓)(2'30)(3')…    puces
-Incrément      (0,5)(1)(1,25)(2)(2,5✓)(5) kg      puces
-Notes          [____________]   facultatif
-```
-
-### Historique
-```
-Septembre 2026
-  Pectoraux & Triceps          >
-  jeu. 25 septembre · 1 h 04 · 9,2 t
-  Dos & Biceps                 >
-  lun. 22 septembre · 58 min · 8,4 t
-```
-Détail : durée, volume total, nb séries, nb reps, puis chaque exercice avec ses séries.
-
-### Statistiques
-```
-[ Exercice | Séances ]
-Développé couché ▾
-Records : 90 kg · 1RM est. 102 kg · 800 kg/série
-Charge max          ── courbe
-Meilleure série (reps) ── courbe
-1RM estimé          ── courbe
-—
-Séances : volume par séance (barres), séances/mois, durée moyenne
+Nom            [____________]
+Muscle princ.  (Pecs)(Dos)(Épaules)…
+Secondaires    (Triceps✓)(Épaules✓)…
+Équipement     (Barre)(Haltères✓)(Poulie)…
+Catégorie      (Poussée horiz.✓)(Tirage vert.)…
+Exécution      (Bilatéral✓)(Unilatéral)
+Suivi          (Charge et reps✓)(Poids du corps)(Durée)…
+Repos          (1 min 30)(2 min✓)…
+Incrément      (2 kg✓)(2,5 kg)…
+Notes          [____________]
+[Restaurer les valeurs d'origine] [Dupliquer] [Masquer] [Supprimer]
 ```
 
-### Apple Watch
-```
-┌───────────────┐
-│ Dév. couché   │
-│ Série 3       │
-│ 8 × 80 kg     │
-│   ⏱ 1:24      │
-│ [✓ Valider]   │
-│ [→ Suivant]   │
-└───────────────┘
-```
+Historique et statistiques : voir les écrans existants (liste par mois, détail de séance, courbes par
+exercice selon le mode de suivi, volume par séance).
 
 ---
 
-## 4. Structure des dossiers
+## 5. Structure des dossiers
 
 ```
 gym-tracker/
-├── project.yml                     # XcodeGen → GymTracker.xcodeproj
-├── docs/ARCHITECTURE.md
-├── Packages/GymCore/               # logique pure partagée iPhone / montre
-│   ├── Package.swift
-│   ├── Sources/GymCore/
-│   │   ├── Domain/                 # RestDuration, WeightIncrement, RecordKind, SetSnapshot
-│   │   ├── Logic/                  # records, préremplissage, titres, statistiques, historique
-│   │   ├── Timer/                  # RestTimerState, RepeatAccelerator
-│   │   ├── Formatting/             # poids, durées
-│   │   └── Watch/                  # WatchSnapshot, WatchCommand, codec
+├── project.yml                    # XcodeGen → GymTracker.xcodeproj
+├── scripts/
+│   ├── bootstrap.sh               # tests GymCore + génération du projet
+│   └── generate_library_doc.py    # régénère docs/EXERCISE_LIBRARY.md
+├── docs/
+├── Packages/GymCore/
+│   ├── Sources/GymCore/{Domain,Library,Logic,Timer,Formatting}
 │   └── Tests/GymCoreTests/
-├── GymTracker/                     # app iOS
-│   ├── App/                        # point d'entrée, AppServices, AppDelegate
-│   ├── Models/                     # modèles SwiftData
-│   ├── Services/                   # persistance, chrono, notifications, haptics, connectivité
-│   ├── DesignSystem/               # thème + composants (ValueStepper, RepeatButton…)
-│   ├── Features/
-│   │   ├── Workout/                # séance en cours
-│   │   ├── Exercises/              # bibliothèque, création, sélection
-│   │   ├── History/
-│   │   └── Stats/
-│   └── Resources/                  # Assets, entitlements
-├── GymTrackerTests/                # tests des services SwiftData (conteneur en mémoire)
-└── GymTrackerWatch/                # app watchOS
+├── GymTracker/
+│   ├── App/                       # point d'entrée, AppServices, AppDelegate, aperçus
+│   ├── Models/                    # modèles SwiftData
+│   ├── Services/
+│   ├── DesignSystem/
+│   ├── Features/{Workout,Exercises,History,Stats}
+│   └── Resources/
+└── GymTrackerTests/               # tests SwiftData (store en mémoire)
 ```
 
 ---
 
-## 5. Plan de développement
+## 6. Plan de développement
 
 | Étape | Contenu | État |
 |---|---|---|
-| 1 | Package GymCore : domaine, calculs, chrono, accélération, formats, messages montre + tests unitaires | fait |
-| 2 | Modèles SwiftData + seed des groupes musculaires | fait |
-| 3 | Services : WorkoutService, PersonalRecordService, RestTimerController, notifications, haptics + tests | fait |
-| 4 | Design system : thème sombre, bleu électrique, ValueStepper à appui long accéléré, boutons, puces | fait |
-| 5 | Bibliothèque d'exercices : création / édition / archivage sans clavier (hors nom) | fait |
-| 6 | Séance en cours : ajout d'exercice, dernière performance, saisie rapide, chrono, séries (modifier / supprimer / réordonner), exercice suivant, terminer | fait |
-| 7 | Historique + détail de séance | fait |
-| 8 | Statistiques (Swift Charts) | fait |
-| 9 | Apple Watch V1 via WatchConnectivity | fait |
-| 10 | À faire ensuite : Live Activity / Dynamic Island pour le chrono, widgets, icône d'app, localisation EN, export CSV, synchro iCloud, HealthKit, tests UI | à faire |
+| 1 | GymCore : domaine, calculs, chrono, formats + tests | fait, tests exécutés |
+| 2 | Modèles SwiftData, services, ViewModels | fait, typés hors Xcode |
+| 3 | Design system, écrans séance, historique, statistiques | fait, non compilé |
+| 4 | Bibliothèque de 281 exercices, seed versionné, gestion des exercices | fait |
+| 5 | **Première compilation dans Xcode, tests SwiftData, essais sur iPhone** | à faire |
+| 6 | Icône, écran d'accueil, réglages (unité kg/lb, haptics), Live Activity du chrono | à faire |
+| 7 | Schéma SwiftData versionné (`VersionedSchema`) avant la première publication | à faire |

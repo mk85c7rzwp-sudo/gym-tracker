@@ -28,7 +28,7 @@ final class WorkoutSession {
     var isActive: Bool { endedAt == nil }
 
     var orderedEntries: [WorkoutExercise] {
-        entries.sorted { $0.order < $1.order }
+        entries.filter { !$0.isDeleted }.sorted { $0.order < $1.order }
     }
 
     var duration: TimeInterval {
@@ -36,7 +36,7 @@ final class WorkoutSession {
     }
 
     var completedSets: [ExerciseSet] {
-        entries.flatMap(\.completedSets)
+        entries.filter { !$0.isDeleted }.flatMap(\.completedSets)
     }
 
     var completedSetCount: Int { completedSets.count }
@@ -54,10 +54,13 @@ final class WorkoutSession {
     }
 
     /// Titre calculé à partir des muscles principaux des séries réalisées.
+    /// Le cardio et la mobilité ne comptent que si la séance ne contient rien d'autre.
     var generatedTitle: String {
-        let muscles = orderedEntries.flatMap { entry in
-            Array(repeating: entry.exercise?.primaryMuscle?.name ?? "", count: entry.completedSets.count)
+        func muscles(_ entries: [WorkoutExercise]) -> [String] {
+            entries.flatMap { Array(repeating: $0.primaryMuscle.name, count: $0.completedSets.count) }
         }
-        return SessionTitleBuilder.title(forMuscles: muscles)
+        let strength = orderedEntries.filter { $0.movement.countsTowardSessionTitle }
+        let names = muscles(strength)
+        return SessionTitleBuilder.title(forMuscles: names.isEmpty ? muscles(orderedEntries) : names)
     }
 }

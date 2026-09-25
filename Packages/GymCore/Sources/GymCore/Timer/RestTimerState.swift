@@ -1,8 +1,8 @@
 import Foundation
 
 /// État d'un chrono de repos, basé sur des dates : il reste exact en arrière-plan
-/// et peut être persisté ou envoyé à la montre tel quel.
-public struct RestTimerState: Hashable, Codable, Sendable {
+/// et peut être persisté tel quel.
+public struct RestTimerState: Hashable, Sendable {
     public var duration: TimeInterval
     public var startedAt: Date
     public var endsAt: Date

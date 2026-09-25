@@ -22,6 +22,8 @@ public struct ExerciseProgressPoint: Hashable, Identifiable, Sendable {
     public var totalReps: Int
     public var estimatedOneRepMax: Double
     public var volume: Double
+    /// Plus longue série chronométrée (secondes).
+    public var bestDuration: TimeInterval
 
     public var id: Date { date }
 }
@@ -48,7 +50,7 @@ public enum StatsCalculator {
     public static func progress(for sessions: [ExerciseSessionSets]) -> [ExerciseProgressPoint] {
         sessions
             .compactMap { session -> ExerciseProgressPoint? in
-                let sets = session.sets.filter { $0.reps > 0 }
+                let sets = session.sets.filter { $0.reps > 0 || $0.duration > 0 }
                 guard !sets.isEmpty else { return nil }
                 let maxWeight = sets.map(\.weight).max() ?? 0
                 let repsAtMax = sets.filter { $0.weight == maxWeight }.map(\.reps).max() ?? 0
@@ -59,7 +61,8 @@ public enum StatsCalculator {
                     bestReps: sets.map(\.reps).max() ?? 0,
                     totalReps: sets.reduce(0) { $0 + $1.reps },
                     estimatedOneRepMax: sets.map(\.estimatedOneRepMax).max() ?? 0,
-                    volume: volume(of: sets)
+                    volume: volume(of: sets),
+                    bestDuration: sets.map(\.duration).max() ?? 0
                 )
             }
             .sorted { $0.date < $1.date }

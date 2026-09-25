@@ -6,10 +6,7 @@ import GymCore
 struct LastPerformance: Equatable {
     var date: Date
     var sets: [SetSnapshot]
-
-    var summary: String {
-        sets.map { "\($0.reps)×\(WeightFormatter.string($0.weight))" }.joined(separator: "  ")
-    }
+    var tracking: TrackingMode
 }
 
 /// Opérations de persistance sur les séances. Aucune dépendance à l'UI.
@@ -82,7 +79,7 @@ final class WorkoutService {
     @discardableResult
     func addExercise(_ exercise: Exercise, to session: WorkoutSession) -> WorkoutExercise {
         let order = (session.entries.map(\.order).max() ?? -1) + 1
-        let entry = WorkoutExercise(exerciseName: exercise.name, order: order)
+        let entry = WorkoutExercise(snapshotOf: exercise, order: order)
         context.insert(entry)
         entry.exercise = exercise
         entry.session = session
@@ -105,7 +102,7 @@ final class WorkoutService {
 
     func moveEntries(in session: WorkoutSession, from source: IndexSet, to destination: Int) {
         var entries = session.orderedEntries
-        entries.move(fromOffsets: source, toOffset: destination)
+        entries.reorder(fromOffsets: source, toOffset: destination)
         renumber(entries)
         save()
     }
@@ -114,16 +111,30 @@ final class WorkoutService {
 
     /// Valide une série : complète la première série planifiée si elle existe, sinon en crée une.
     @discardableResult
-    func completeSet(in entry: WorkoutExercise, reps: Int, weight: Double, at date: Date = Date()) -> ExerciseSet {
+    func completeSet(
+        in entry: WorkoutExercise,
+        reps: Int,
+        weight: Double,
+        durationSeconds: Int = 0,
+        at date: Date = Date()
+    ) -> ExerciseSet {
         if let planned = entry.orderedSets.first(where: { !$0.isCompleted }) {
             planned.reps = reps
             planned.weight = weight
+            planned.durationSeconds = durationSeconds
             planned.isCompleted = true
             planned.completedAt = date
             save()
             return planned
         }
-        let set = ExerciseSet(order: nextSetOrder(in: entry), reps: reps, weight: weight, isCompleted: true, completedAt: date)
+        let set = ExerciseSet(
+            order: nextSetOrder(in: entry),
+            reps: reps,
+            weight: weight,
+            durationSeconds: durationSeconds,
+            isCompleted: true,
+            completedAt: date
+        )
         context.insert(set)
         set.entry = entry
         save()
@@ -132,17 +143,24 @@ final class WorkoutService {
 
     /// Ajoute une série planifiée (non réalisée).
     @discardableResult
-    func addPlannedSet(to entry: WorkoutExercise, reps: Int, weight: Double) -> ExerciseSet {
-        let set = ExerciseSet(order: nextSetOrder(in: entry), reps: reps, weight: weight, isCompleted: false)
+    func addPlannedSet(to entry: WorkoutExercise, reps: Int, weight: Double, durationSeconds: Int = 0) -> ExerciseSet {
+        let set = ExerciseSet(
+            order: nextSetOrder(in: entry),
+            reps: reps,
+            weight: weight,
+            durationSeconds: durationSeconds,
+            isCompleted: false
+        )
         context.insert(set)
         set.entry = entry
         save()
         return set
     }
 
-    func updateSet(_ set: ExerciseSet, reps: Int, weight: Double) {
+    func updateSet(_ set: ExerciseSet, reps: Int, weight: Double, durationSeconds: Int) {
         set.reps = reps
         set.weight = weight
+        set.durationSeconds = durationSeconds
         save()
     }
 
@@ -157,7 +175,7 @@ final class WorkoutService {
 
     func moveSets(in entry: WorkoutExercise, from source: IndexSet, to destination: Int) {
         var sets = entry.orderedSets
-        sets.move(fromOffsets: source, toOffset: destination)
+        sets.reorder(fromOffsets: source, toOffset: destination)
         renumber(sets)
         save()
     }
@@ -172,7 +190,7 @@ final class WorkoutService {
         }
         guard let latest = candidates.max(by: { ($0.session?.startedAt ?? .distantPast) < ($1.session?.startedAt ?? .distantPast) }),
               let date = latest.session?.startedAt else { return nil }
-        return LastPerformance(date: date, sets: latest.completedSets.map(\.snapshot))
+        return LastPerformance(date: date, sets: latest.completedSets.map(\.snapshot), tracking: latest.tracking)
     }
 
     /// Séries réalisées par séance terminée, pour les statistiques.
@@ -189,7 +207,7 @@ final class WorkoutService {
     // MARK: Privé
 
     private func nextSetOrder(in entry: WorkoutExercise) -> Int {
-        (entry.sets.map(\.order).max() ?? -1) + 1
+        (entry.orderedSets.map(\.order).max() ?? -1) + 1
     }
 
     private func renumber(_ sets: [ExerciseSet]) {

@@ -1,20 +1,21 @@
-# Génération du projet Xcode : `brew install xcodegen && xcodegen generate`
+# Génération du projet Xcode : ./scripts/bootstrap.sh (ou `xcodegen generate`)
 name: GymTracker
 
 options:
   bundleIdPrefix: com.gymtracker
   deploymentTarget:
     iOS: "18.0"
-    watchOS: "11.0"
   createIntermediateGroups: true
   developmentLanguage: fr
 
 settings:
   base:
     SWIFT_VERSION: "5.0"
+    SWIFT_STRICT_CONCURRENCY: minimal
     MARKETING_VERSION: "1.0.0"
     CURRENT_PROJECT_VERSION: "1"
-    DEVELOPMENT_TEAM: ""          # à renseigner (Signing & Capabilities)
+    DEVELOPMENT_TEAM: ""          # à renseigner, ou choisir l'équipe dans Signing & Capabilities
+    CODE_SIGN_STYLE: Automatic
     ENABLE_USER_SCRIPT_SANDBOXING: YES
 
 packages:
@@ -29,7 +30,6 @@ targets:
       - path: GymTracker
     dependencies:
       - package: GymCore
-      - target: GymTrackerWatch
     entitlements:
       path: GymTracker/Resources/GymTracker.entitlements
     info:
@@ -48,26 +48,6 @@ targets:
         TARGETED_DEVICE_FAMILY: "1"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
-
-  GymTrackerWatch:
-    type: application
-    platform: watchOS
-    sources:
-      - path: GymTrackerWatch
-    dependencies:
-      - package: GymCore
-    info:
-      path: GymTrackerWatch/Info.plist
-      properties:
-        CFBundleDisplayName: GymTracker
-        WKApplication: true
-        WKCompanionAppBundleIdentifier: com.gymtracker.app
-    settings:
-      base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.gymtracker.app.watchkitapp
-        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
-        SKIP_INSTALL: YES
 
   GymTrackerTests:
     type: bundle.unit-test
@@ -93,9 +73,3 @@ schemes:
       config: Debug
       targets:
         - GymTrackerTests
-  GymTrackerWatch:
-    build:
-      targets:
-        GymTrackerWatch: all
-    run:
-      config: Debug

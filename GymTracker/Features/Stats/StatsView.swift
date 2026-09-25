@@ -76,10 +76,9 @@ private struct ExerciseStatsSection: View {
                         .foregroundStyle(Theme.textSecondary)
                         .card()
                 }
-                ProgressChart(title: "Charge max", unit: "kg", points: viewModel.points, value: \.maxWeight, badge: viewModel.weightProgress)
-                ProgressChart(title: "Meilleure série (reps)", unit: "reps", points: viewModel.points, value: { Double($0.bestReps) })
-                ProgressChart(title: "1RM estimé", unit: "kg", points: viewModel.points, value: \.estimatedOneRepMax)
-                ProgressChart(title: "Volume sur l'exercice", unit: "kg", points: viewModel.points, value: \.volume, style: .bar)
+                if let tracking = selected?.tracking {
+                    charts(for: tracking)
+                }
             }
         }
         .onAppear { viewModel.load(exercises: exercises) }
@@ -108,12 +107,38 @@ private struct ExerciseStatsSection: View {
         }
     }
 
+    /// Courbes pertinentes selon ce que l'exercice enregistre.
+    @ViewBuilder
+    private func charts(for tracking: TrackingMode) -> some View {
+        let points = viewModel.points
+        if tracking == .weightReps {
+            ProgressChart(title: "Charge max", unit: "kg", points: points, value: \.maxWeight, badge: viewModel.weightProgress)
+        }
+        if tracking.usesReps {
+            ProgressChart(title: "Meilleure série (reps)", unit: "reps", points: points, value: { Double($0.bestReps) })
+        }
+        if tracking == .weightReps {
+            ProgressChart(title: "1RM estimé", unit: "kg", points: points, value: \.estimatedOneRepMax)
+            ProgressChart(title: "Volume sur l'exercice", unit: "kg", points: points, value: \.volume, style: .bar)
+        }
+        if tracking == .bodyweightReps || tracking == .reps {
+            ProgressChart(title: "Répétitions totales", unit: "reps", points: points, value: { Double($0.totalReps) }, style: .bar)
+        }
+        if tracking == .weightDuration {
+            ProgressChart(title: "Charge max", unit: "kg", points: points, value: \.maxWeight, badge: viewModel.weightProgress)
+        }
+        if tracking.usesDuration {
+            ProgressChart(title: "Meilleure durée", unit: "s", points: points, value: \.bestDuration)
+        }
+    }
+
     private func recordTiles(for exercise: Exercise) -> some View {
-        LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10), GridItem(.flexible())], spacing: 10) {
-            ForEach(RecordKind.allCases) { kind in
+        let kinds = RecordKind.applicable(to: exercise.tracking)
+        return LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: kinds.count), spacing: 10) {
+            ForEach(kinds) { kind in
                 StatTile(
                     title: kind.title,
-                    value: exercise.record(kind).map { WeightFormatter.volume($0.value.rounded()) } ?? "—",
+                    value: exercise.record(kind).map { kind.formatted($0.value) } ?? "—",
                     systemImage: kind.symbolName,
                     tint: Theme.record
                 )

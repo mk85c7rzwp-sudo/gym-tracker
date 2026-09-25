@@ -18,8 +18,9 @@ final class PersonalRecordService {
         let snapshots = exercise.entries
             .filter { !$0.isDeleted && $0.session != nil }
             .flatMap { $0.completedSets.filter { !$0.isDeleted }.map(\.snapshot) }
-        let bests = PersonalRecordCalculator.bests(from: snapshots)
-        let hadRecords = !exercise.personalRecords.isEmpty
+        let kinds = RecordKind.applicable(to: exercise.tracking)
+        let bests = PersonalRecordCalculator.bests(from: snapshots, kinds: kinds)
+        let hadRecords = exercise.personalRecords.contains { !$0.isDeleted && kinds.contains($0.kind) }
         var improved: [RecordKind] = []
 
         for kind in RecordKind.allCases {

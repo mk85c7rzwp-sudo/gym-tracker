@@ -10,51 +10,49 @@ final class AppServices {
     let container: ModelContainer
     let workouts: WorkoutService
     let records: PersonalRecordService
+    let library: ExerciseLibraryService
     let notifications: NotificationService
     let restTimer: RestTimerController
-    let connectivity: PhoneConnectivityService
     let activeWorkout: ActiveWorkoutViewModel
 
-    init(container: ModelContainer) {
+    init(container: ModelContainer, defaults: UserDefaults = .standard) {
         self.container = container
         let context = container.mainContext
-        SeedData.seedIfNeeded(in: context)
+        ExerciseLibrarySeeder.sync(context: context, defaults: defaults)
 
         let notifications = NotificationService()
         let workouts = WorkoutService(context: context)
         let records = PersonalRecordService(context: context)
         let restTimer = RestTimerController(context: context, notifications: notifications)
-        let connectivity = PhoneConnectivityService()
 
         self.notifications = notifications
         self.workouts = workouts
         self.records = records
+        self.library = ExerciseLibraryService(context: context)
         self.restTimer = restTimer
-        self.connectivity = connectivity
         self.activeWorkout = ActiveWorkoutViewModel(
             workouts: workouts,
             records: records,
             restTimer: restTimer,
-            notifications: notifications,
-            connectivity: connectivity
+            notifications: notifications
         )
 
         activeWorkout.restore()
-        connectivity.activate()
     }
 
     func handleScenePhase(_ phase: ScenePhase) {
         if phase == .active {
             restTimer.handleBecameActive()
-            connectivity.sendCurrentSnapshot()
         }
     }
 
-    /// Instance pour les aperçus SwiftUI, avec quelques données de démonstration.
+    /// Instance pour les aperçus SwiftUI, avec quelques séances de démonstration.
     static func preview() -> AppServices {
         // swiftlint:disable:next force_try
         let container = try! ModelSchema.makeContainer(inMemory: true)
-        let services = AppServices(container: container)
+        let defaults = UserDefaults(suiteName: "preview") ?? .standard
+        defaults.removeObject(forKey: ExerciseLibrarySeeder.versionKey)
+        let services = AppServices(container: container, defaults: defaults)
         PreviewData.populate(services: services)
         return services
     }

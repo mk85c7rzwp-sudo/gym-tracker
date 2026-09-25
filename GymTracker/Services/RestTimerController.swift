@@ -12,9 +12,6 @@ final class RestTimerController {
     /// Vrai quelques secondes après la fin du repos (affichage « C'est reparti »).
     private(set) var justFinished = false
 
-    /// Appelé à chaque changement (synchronisation montre).
-    @ObservationIgnored var onChange: (() -> Void)?
-
     private let context: ModelContext
     private let notifications: NotificationService
     @ObservationIgnored private var session: WorkoutSession?
@@ -111,11 +108,9 @@ final class RestTimerController {
         guard let state else { return }
         if state.isPaused {
             notifications.cancelRestEnd()
-            onChange?()
             return
         }
         notifications.scheduleRestEnd(at: state.endsAt, exerciseName: exerciseName)
-        onChange?()
         let delay = state.remaining()
         completionTask = Task { [weak self] in
             try? await Task.sleep(for: .seconds(delay))
@@ -147,7 +142,6 @@ final class RestTimerController {
             context.delete(timer)
             try? context.save()
         }
-        onChange?()
     }
 
     private func persist(_ state: RestTimerState) {

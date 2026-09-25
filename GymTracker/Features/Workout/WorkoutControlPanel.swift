@@ -12,18 +12,14 @@ struct WorkoutControlPanel: View {
                 restDuration: viewModel.currentEntry?.exercise?.restDuration ?? .default
             )
 
-            ValueStepper(
-                value: "\(viewModel.draftReps)",
-                unit: "reps",
-                onDecrement: { viewModel.stepReps(-1, multiplier: $0) },
-                onIncrement: { viewModel.stepReps(1, multiplier: $0) }
-            )
-
-            ValueStepper(
-                value: WeightFormatter.string(viewModel.draftWeight),
-                unit: "kg",
-                onDecrement: { viewModel.stepWeight(-1, multiplier: $0) },
-                onIncrement: { viewModel.stepWeight(1, multiplier: $0) }
+            SetValueSteppers(
+                tracking: viewModel.tracking,
+                reps: viewModel.draftReps,
+                weight: viewModel.draftWeight,
+                durationSeconds: viewModel.draftDuration,
+                onReps: { delta in viewModel.stepReps(delta > 0 ? 1 : -1, multiplier: abs(delta)) },
+                onWeight: { direction, multiplier in viewModel.stepWeight(direction, multiplier: multiplier) },
+                onDuration: { direction, multiplier in viewModel.stepDuration(direction, multiplier: multiplier) }
             )
 
             HStack(spacing: 10) {
@@ -43,7 +39,8 @@ struct WorkoutControlPanel: View {
                         .lineLimit(1)
                         .minimumScaleFactor(0.8)
                 }
-                .buttonStyle(PrimaryButtonStyle())
+                .buttonStyle(PrimaryButtonStyle(color: viewModel.canValidate ? Theme.accent : Theme.surfaceElevated))
+                .disabled(!viewModel.canValidate)
             }
 
             Button {

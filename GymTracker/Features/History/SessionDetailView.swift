@@ -41,12 +41,8 @@ struct SessionDetailView: View {
                                 Text("Série \(index + 1)")
                                     .foregroundStyle(Theme.textSecondary)
                                 Spacer()
-                                Text("\(set.reps) reps")
+                                Text(set.displayComponents.joined(separator: "  |  "))
                                     .font(.number(16, weight: .semibold))
-                                Text("|").foregroundStyle(Theme.textTertiary)
-                                Text(WeightFormatter.withUnit(set.weight))
-                                    .font(.number(16, weight: .semibold))
-                                    .frame(minWidth: 70, alignment: .trailing)
                             }
                             .font(.rounded(.subheadline))
                         }

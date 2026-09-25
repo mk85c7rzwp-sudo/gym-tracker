@@ -28,7 +28,7 @@ struct ExerciseLogView: View {
             }
 
             Section {
-                if entry.sets.isEmpty {
+                if entry.orderedSets.isEmpty {
                     Text("Aucune série pour l'instant.")
                         .font(.subheadline)
                         .foregroundStyle(Theme.textTertiary)
@@ -57,7 +57,7 @@ struct ExerciseLogView: View {
                         .font(.rounded(.subheadline, weight: .bold))
                         .foregroundStyle(Theme.textSecondary)
                     Spacer()
-                    if entry.sets.count > 1 {
+                    if entry.orderedSets.count > 1 {
                         Button(editMode.isEditing ? "OK" : "Réordonner") {
                             Haptics.tap()
                             withAnimation { editMode = editMode.isEditing ? .inactive : .active }
@@ -78,10 +78,15 @@ struct ExerciseLogView: View {
         .sheet(item: $editingSet) { set in
             SetEditorSheet(
                 title: "Série \((entry.orderedSets.firstIndex { $0.id == set.id } ?? 0) + 1)",
+                tracking: entry.tracking,
                 reps: set.reps,
                 weight: set.weight,
+                durationSeconds: set.durationSeconds,
                 weightStep: entry.exercise?.weightIncrement ?? WeightIncrement.default,
-                onSave: { reps, weight in viewModel.updateSet(set, reps: reps, weight: weight) },
+                durationStep: SetValueRules.durationStep(for: entry.movement),
+                onSave: { reps, weight, duration in
+                    viewModel.updateSet(set, reps: reps, weight: weight, durationSeconds: duration)
+                },
                 onDelete: { viewModel.deleteSet(set) }
             )
         }
@@ -94,10 +99,13 @@ struct ExerciseLogView: View {
                 .foregroundStyle(Theme.textPrimary)
                 .lineLimit(2)
                 .minimumScaleFactor(0.7)
-            if let muscles = entry.exercise?.musclesDescription, !muscles.isEmpty {
-                Text(muscles)
-                    .font(.rounded(.subheadline, weight: .medium))
-                    .foregroundStyle(Theme.accentBright)
+            Text(entry.exercise?.musclesDescription ?? entry.primaryMuscle.name)
+                .font(.rounded(.subheadline, weight: .medium))
+                .foregroundStyle(Theme.accentBright)
+            if entry.exercise?.isUnilateral == true {
+                Label("Unilatéral : reps par côté", systemImage: "arrow.left.and.right")
+                    .font(.caption)
+                    .foregroundStyle(Theme.textSecondary)
             }
             if let notes = entry.exercise?.notes, !notes.isEmpty {
                 Label(notes, systemImage: "note.text")
@@ -117,6 +125,7 @@ struct SetRow: View {
     var isNext: Bool = false
 
     var body: some View {
+        let components = set.displayComponents
         HStack(spacing: 12) {
             Image(systemName: set.isCompleted ? "checkmark.circle.fill" : (isNext ? "circle.dotted.circle" : "circle.dashed"))
                 .font(.title3)
@@ -126,19 +135,19 @@ struct SetRow: View {
                 .font(.rounded(.body, weight: .semibold))
                 .foregroundStyle(set.isCompleted ? Theme.textPrimary : Theme.textSecondary)
             Spacer()
-            Text("\(set.reps) reps")
-                .font(.number(17, weight: .semibold))
-                .frame(minWidth: 70, alignment: .trailing)
-            Text("|")
-                .foregroundStyle(Theme.textTertiary)
-            Text(WeightFormatter.withUnit(set.weight))
-                .font(.number(17, weight: .semibold))
-                .frame(minWidth: 76, alignment: .trailing)
+            ForEach(Array(components.enumerated()), id: \.offset) { index, component in
+                if index > 0 {
+                    Text("|").foregroundStyle(Theme.textTertiary)
+                }
+                Text(component)
+                    .font(.number(17, weight: .semibold))
+                    .frame(minWidth: 64, alignment: .trailing)
+            }
         }
         .foregroundStyle(set.isCompleted ? Theme.textPrimary : Theme.textSecondary)
         .frame(minHeight: 48)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Série \(number), \(set.reps) répétitions, \(WeightFormatter.withUnit(set.weight))\(set.isCompleted ? "" : ", à faire")")
+        .accessibilityLabel("Série \(number), \(components.joined(separator: ", "))\(set.isCompleted ? "" : ", à faire")")
         .accessibilityHint("Touchez pour modifier")
     }
 }
@@ -165,7 +174,7 @@ struct LastPerformanceCard: View {
                 .foregroundStyle(Theme.textTertiary)
             LazyVGrid(columns: columns, spacing: 6) {
                 ForEach(Array(performance.sets.enumerated()), id: \.offset) { _, set in
-                    Text("\(set.reps) reps × \(WeightFormatter.withUnit(set.weight))")
+                    Text(SetFormatter.summary(set, tracking: performance.tracking))
                         .font(.number(15, weight: .semibold))
                         .foregroundStyle(Theme.textPrimary)
                 }
@@ -178,10 +187,13 @@ struct LastPerformanceCard: View {
 /// Modification d'une série existante, sans clavier.
 struct SetEditorSheet: View {
     let title: String
+    let tracking: TrackingMode
     @State var reps: Int
     @State var weight: Double
+    @State var durationSeconds: Int
     let weightStep: Double
-    let onSave: (Int, Double) -> Void
+    let durationStep: Int
+    let onSave: (Int, Double, Int) -> Void
     let onDelete: () -> Void
 
     @Environment(\.dismiss) private var dismiss
@@ -191,17 +203,18 @@ struct SetEditorSheet: View {
             Text(title)
                 .font(.rounded(.headline, weight: .bold))
                 .padding(.top, 20)
-            ValueStepper(
-                value: "\(reps)",
-                unit: "reps",
-                onDecrement: { reps = SetValueRules.steppingReps(reps, by: -$0) },
-                onIncrement: { reps = SetValueRules.steppingReps(reps, by: $0) }
-            )
-            ValueStepper(
-                value: WeightFormatter.string(weight),
-                unit: "kg",
-                onDecrement: { weight = SetValueRules.steppingWeight(weight, step: weightStep * Double($0), direction: -1) },
-                onIncrement: { weight = SetValueRules.steppingWeight(weight, step: weightStep * Double($0), direction: 1) }
+            SetValueSteppers(
+                tracking: tracking,
+                reps: reps,
+                weight: weight,
+                durationSeconds: durationSeconds,
+                onReps: { reps = SetValueRules.steppingReps(reps, by: $0) },
+                onWeight: { direction, multiplier in
+                    weight = SetValueRules.steppingWeight(weight, step: weightStep * Double(multiplier), direction: direction)
+                },
+                onDuration: { direction, multiplier in
+                    durationSeconds = SetValueRules.steppingDuration(durationSeconds, step: durationStep * multiplier, direction: direction)
+                }
             )
             HStack(spacing: 10) {
                 Button(role: .destructive) {
@@ -215,7 +228,7 @@ struct SetEditorSheet: View {
                 .accessibilityLabel("Supprimer la série")
 
                 Button {
-                    onSave(reps, weight)
+                    onSave(reps, weight, durationSeconds)
                     Haptics.success()
                     dismiss()
                 } label: {
@@ -226,8 +239,51 @@ struct SetEditorSheet: View {
             Spacer(minLength: 0)
         }
         .padding(.horizontal, Theme.Metrics.horizontalPadding)
-        .presentationDetents([.height(380)])
+        .presentationDetents([.height(tracking == .weightReps || tracking == .bodyweightReps || tracking == .weightDuration ? 380 : 300)])
         .presentationDragIndicator(.visible)
         .presentationBackground(Theme.background)
+    }
+}
+
+/// Steppers adaptés à ce que l'exercice enregistre (reps, charge, durée).
+struct SetValueSteppers: View {
+    let tracking: TrackingMode
+    let reps: Int
+    let weight: Double
+    let durationSeconds: Int
+    /// Delta signé de répétitions (direction × multiplicateur).
+    let onReps: (Int) -> Void
+    /// (direction, multiplicateur)
+    let onWeight: (Int, Int) -> Void
+    /// (direction, multiplicateur)
+    let onDuration: (Int, Int) -> Void
+
+    var body: some View {
+        VStack(spacing: 10) {
+            if tracking.usesReps {
+                ValueStepper(
+                    value: "\(reps)",
+                    unit: "reps",
+                    onDecrement: { onReps(-$0) },
+                    onIncrement: { onReps($0) }
+                )
+            }
+            if tracking.usesWeight {
+                ValueStepper(
+                    value: WeightFormatter.string(weight),
+                    unit: tracking.weightIsAddedLoad ? "kg de lest" : "kg",
+                    onDecrement: { onWeight(-1, $0) },
+                    onIncrement: { onWeight(1, $0) }
+                )
+            }
+            if tracking.usesDuration {
+                ValueStepper(
+                    value: DurationFormatter.clock(TimeInterval(durationSeconds)),
+                    unit: "durée",
+                    onDecrement: { onDuration(-1, $0) },
+                    onIncrement: { onDuration(1, $0) }
+                )
+            }
+        }
     }
 }

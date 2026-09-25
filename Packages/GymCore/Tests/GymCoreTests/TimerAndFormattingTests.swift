@@ -64,23 +64,4 @@ final class TimerAndFormattingTests: XCTestCase {
         XCTAssertEqual(DurationFormatter.short(64 * 60), "1 h 04")
         XCTAssertEqual(DurationFormatter.short(120 * 60), "2 h")
     }
-
-    func testWatchPayloadRoundTrip() throws {
-        let snapshot = WatchSnapshot(
-            isSessionActive: true,
-            exerciseName: "Développé couché",
-            nextSetNumber: 3,
-            completedSetCount: 2,
-            suggestedReps: 8,
-            suggestedWeight: 80,
-            timer: .started(duration: 120, at: t0),
-            hasNextExercise: true,
-            sentAt: t0
-        )
-        XCTAssertEqual(WatchPayloadCodec.snapshot(from: try WatchPayloadCodec.encode(snapshot)), snapshot)
-
-        let command = WatchCommand.completeSet(reps: 8, weight: 82.5)
-        XCTAssertEqual(WatchPayloadCodec.command(from: try WatchPayloadCodec.encode(command)), command)
-        XCTAssertNil(WatchPayloadCodec.command(from: [:]))
-    }
 }
