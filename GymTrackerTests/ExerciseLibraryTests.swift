@@ -53,6 +53,28 @@ final class ExerciseLibraryTests: XCTestCase {
         XCTAssertEqual(b.notes, "Siège cran 4")
     }
 
+    func testLibraryUpdateKeepsCustomExercisesAndHistory() throws {
+        let store = try TestStore(seed: false)
+        let v1 = [ExerciseDefinition(id: "a", name: "A", primaryMuscle: .chest, equipment: .barbell, movement: .horizontalPush)]
+        ExerciseLibrarySeeder.sync(context: store.context, defaults: store.defaults, definitions: v1, version: 1)
+
+        let custom = Exercise(name: "Perso", primaryMuscle: .biceps, equipment: .cable, movement: .elbowFlexion, tracking: .weightReps)
+        store.context.insert(custom)
+        let workouts = WorkoutService(context: store.context)
+        let session = workouts.startSession()
+        workouts.completeSet(in: workouts.addExercise(try store.builtIn("a"), to: session), reps: 5, weight: 100)
+        workouts.completeSet(in: workouts.addExercise(custom, to: session), reps: 12, weight: 20)
+        workouts.finishSession(session)
+
+        let v2 = v1 + [ExerciseDefinition(id: "b", name: "B", primaryMuscle: .back, equipment: .cable, movement: .verticalPull)]
+        ExerciseLibrarySeeder.sync(context: store.context, defaults: store.defaults, definitions: v2, version: 2)
+
+        XCTAssertEqual(try store.count(Exercise.self), 3)
+        XCTAssertEqual(custom.name, "Perso")
+        XCTAssertEqual(try store.count(WorkoutSession.self), 1)
+        XCTAssertEqual(session.completedSetCount, 2)
+    }
+
     // MARK: Personnalisation
 
     func testEditingBuiltInMarksCustomizedAndRestoreResets() throws {

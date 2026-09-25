@@ -205,7 +205,7 @@ final class ActiveWorkoutViewModel {
 
     /// Ajoute une série planifiée avec les valeurs actuelles des steppers.
     func addPlannedSet() {
-        guard let entry = currentEntry else { return }
+        guard let entry = currentEntry, canValidate else { return }
         workouts.addPlannedSet(to: entry, reps: draftReps, weight: draftWeight, durationSeconds: draftDuration)
         Haptics.tap()
     }

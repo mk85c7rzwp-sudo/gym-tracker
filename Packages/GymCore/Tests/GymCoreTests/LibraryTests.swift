@@ -75,6 +75,81 @@ final class LibraryTests: XCTestCase {
         XCTAssertEqual(lateralRaise.weightIncrement, 2)
     }
 
+    /// Équipements qui constituent une charge : l'exercice doit enregistrer un poids.
+    private let loadEquipment: Set<Equipment> = [.barbell, .ezBar, .dumbbell, .kettlebell, .cable, .smithMachine, .medicineBall]
+
+    func testLoadedExercisesRecordAWeight() {
+        for definition in catalog where loadEquipment.contains(definition.equipment) {
+            XCTAssertTrue(definition.tracking.usesWeight, "\(definition.id) utilise une charge mais ne l'enregistre pas")
+        }
+    }
+
+    func testDurationOnlyExercisesNeedNoLoad() {
+        for definition in catalog where definition.tracking == .duration {
+            XCTAssertFalse(loadEquipment.contains(definition.equipment), "\(definition.id) : durée seule avec un équipement de charge")
+            XCTAssertNotEqual(definition.equipment, .machine, definition.id)
+        }
+    }
+
+    func testCardioAndMobilityAreNotForcedIntoWeightAndReps() {
+        for definition in catalog where definition.movement == .cardio || definition.movement == .mobility {
+            if definition.tracking == .weightReps {
+                XCTAssertTrue(loadEquipment.contains(definition.equipment), "\(definition.id) : charge × reps sans matériel de charge")
+            }
+            XCTAssertNotEqual(definition.tracking, .weightDuration, definition.id)
+        }
+        for definition in catalog where definition.equipment == .cardioMachine {
+            XCTAssertEqual(definition.tracking, .duration, definition.id)
+        }
+    }
+
+    func testUnloadedEquipmentIsNeverTrackedAsWeightTimesReps() {
+        for definition in catalog where [.bodyweight, .band, .suspension, .pullUpBar, .bench].contains(definition.equipment) {
+            XCTAssertNotEqual(definition.tracking, .weightReps, definition.id)
+        }
+    }
+
+    func testRestDurationsAreReasonable() {
+        for definition in catalog {
+            switch definition.movement {
+            case .mobility:
+                XCTAssertLessThanOrEqual(definition.restDuration.seconds, 60, definition.id)
+            case .cardio, .core:
+                XCTAssertLessThanOrEqual(definition.restDuration.seconds, 90, definition.id)
+            case .isolation, .elbowFlexion, .elbowExtension, .shoulderRaise:
+                XCTAssertLessThanOrEqual(definition.restDuration.seconds, 120, definition.id)
+            default:
+                XCTAssertGreaterThanOrEqual(definition.restDuration.seconds, 60, definition.id)
+            }
+        }
+    }
+
+    func testWeightIncrementsMatchEquipment() {
+        for definition in catalog where definition.tracking.usesWeight && !definition.tracking.weightIsAddedLoad {
+            switch definition.equipment {
+            case .machine: XCTAssertEqual(definition.weightIncrement, 5, definition.id)
+            case .dumbbell: XCTAssertEqual(definition.weightIncrement, 2, definition.id)
+            case .kettlebell: XCTAssertEqual(definition.weightIncrement, 4, definition.id)
+            case .medicineBall: XCTAssertEqual(definition.weightIncrement, 1, definition.id)
+            case .barbell, .ezBar, .smithMachine, .cable: XCTAssertEqual(definition.weightIncrement, 2.5, definition.id)
+            default: break
+            }
+        }
+        for definition in catalog where definition.tracking.weightIsAddedLoad {
+            XCTAssertEqual(definition.weightIncrement, 2.5, "\(definition.id) : incrément de lest")
+        }
+    }
+
+    func testEveryDefinitionHasAnEnglishAlias() {
+        for definition in catalog {
+            XCTAssertFalse(definition.aliases.isEmpty, definition.id)
+        }
+    }
+
+    func testCatalogAndDocumentedCountStayInSync() {
+        XCTAssertEqual(catalog.count, 281)
+    }
+
     // MARK: Synchronisation
 
     private func defs(_ ids: String...) -> [ExerciseDefinition] {

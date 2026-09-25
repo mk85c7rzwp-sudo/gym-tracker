@@ -30,6 +30,7 @@ struct WorkoutControlPanel: View {
                 }
                 .buttonStyle(SecondaryButtonStyle())
                 .frame(width: 118)
+                .disabled(!viewModel.canValidate)
                 .accessibilityLabel("Ajouter une série")
 
                 Button {

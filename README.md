@@ -3,53 +3,73 @@
 Application iPhone native de suivi de musculation, conçue pour être utilisée **pendant la séance** :
 une main, gros boutons, quasiment aucun clavier, chrono de repos automatique, haptics.
 
-- iPhone uniquement · iOS 18+
+- iPhone uniquement · iOS 18 minimum
 - SwiftUI · SwiftData · MVVM
 - 100 % local : pas de compte, pas de serveur, pas de synchronisation cloud
-- Bibliothèque intégrée de 281 exercices ([liste](docs/EXERCISE_LIBRARY.md)) + exercices personnalisés
+- Bibliothèque intégrée de **281 exercices** ([liste complète](docs/EXERCISE_LIBRARY.md)) + exercices personnalisés
 - Logique métier isolée dans le package Swift **GymCore**, testable sans Xcode
 
 Architecture, modèle de données, bibliothèque, wireframes et plan : [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
-## Première compilation
+## Première compilation dans Xcode
 
-Prérequis : un Mac avec Xcode 16 ou plus récent, et [XcodeGen](https://github.com/yonaskolb/XcodeGen)
-(`brew install xcodegen`).
+Prérequis : un Mac avec **Xcode 16 ou plus récent** (Swift 6, SDK iOS 18) et
+[XcodeGen](https://github.com/yonaskolb/XcodeGen).
 
 ```bash
-./scripts/bootstrap.sh     # lance les tests de GymCore puis génère GymTracker.xcodeproj
+brew install xcodegen
+git clone <dépôt> && cd gym-tracker
+git checkout claude/lucid-ramanujan-5ppr16
+./scripts/bootstrap.sh          # 1. tests GymCore  2. génération de GymTracker.xcodeproj
 open GymTracker.xcodeproj
 ```
 
 Dans Xcode :
 
-1. Cible `GymTracker` → *Signing & Capabilities* → choisir votre équipe. Changer le bundle identifier
-   (`com.gymtracker.app`) s'il est déjà pris.
-2. Choisir un simulateur iPhone ou votre iPhone, puis *Run* (⌘R).
-3. *Product → Test* (⌘U) lance les tests SwiftData de l'app.
+1. Sélectionner le projet → cible **GymTracker** → onglet *Signing & Capabilities* → cocher
+   *Automatically manage signing* et choisir votre **Team** (un compte Apple gratuit suffit).
+2. Si Xcode signale que l'identifiant `com.gymtracker.app` est indisponible, le remplacer par un identifiant
+   personnel (ex. `com.votrenom.gymtracker`), dans *Signing & Capabilities* ou dans `project.yml`
+   (`PRODUCT_BUNDLE_IDENTIFIER`, puis `xcodegen generate`).
+3. Choisir le schéma **GymTracker** et un simulateur iPhone (ou votre iPhone), puis **⌘B** pour compiler.
+4. **⌘R** pour lancer l'app. Au premier lancement, la bibliothèque de 281 exercices est installée.
+5. **⌘U** pour lancer les tests de l'app (SwiftData réel, stockage en mémoire).
 
-`GymTracker.xcodeproj` est généré à partir de `project.yml` et n'est pas versionné : après un ajout ou
-une suppression de fichier, relancer `xcodegen generate`.
+`GymTracker.xcodeproj` et `GymTracker/Info.plist` sont générés à partir de `project.yml` et ne sont pas
+versionnés : après un ajout ou une suppression de fichier, relancer `xcodegen generate`.
+
+En cas d'erreur de compilation, copier le message complet d'Xcode (onglet *Issue navigator*, ⌘5) :
+fichier, ligne et texte de l'erreur.
 
 ## Tests
 
-| Commande | Portée | Où |
+| Commande | Ce qui est testé | Où |
 |---|---|---|
-| `cd Packages/GymCore && swift test` | logique pure et bibliothèque d'exercices | macOS ou Linux |
-| ⌘U dans Xcode | services SwiftData, seed versionné, gestion de la bibliothèque | simulateur iOS |
+| `cd Packages/GymCore && swift test` | logique pure + règles de qualité de la bibliothèque (53 tests) | macOS ou Linux |
+| ⌘U dans Xcode | services SwiftData, seed versionné, bibliothèque, déroulé d'une séance (27 tests) | simulateur iOS |
+| `scripts/linux-check/run.sh` | vérification hors Xcode : voir ci-dessous | Linux ou macOS |
+
+`scripts/linux-check/run.sh` sert à travailler sans Xcode. Il compile GymCore et lance ses tests, type tout le
+code de l'app contre des stubs SwiftUI/SwiftData/Charts, puis exécute les 27 tests de l'app contre une
+émulation en mémoire de SwiftData. Ces deux dernières étapes ne remplacent pas un build Xcode.
 
 ## État du code
 
-- **GymCore** compile et ses 45 tests passent (Swift 6.1, Linux).
-- **Modèles, services, ViewModels et tests de l'app** : typés sans erreur avec des stubs SwiftData
-  hors d'Xcode. Ils n'ont pas encore tourné avec le vrai SwiftData.
-- **Vues SwiftUI** : syntaxe vérifiée, jamais compilées (impossible sans Xcode). Il faut s'attendre à
-  quelques corrections au premier build.
+| Partie | Niveau de vérification |
+|---|---|
+| GymCore (logique, bibliothèque) | **compilé et testé** avec Swift 6.1 : 53 tests réussis |
+| Modèles, services, ViewModels | typés contre des stubs SwiftData ; 27 tests exécutés contre une émulation de SwiftData, tous réussis |
+| Vues SwiftUI | typées contre un stub SwiftUI (cohérence avec nos propres types uniquement) ; syntaxe vérifiée |
+| Build iOS réel, SwiftData réel, rendu des écrans | **jamais exécutés** : nécessite Xcode |
 
 ## Bibliothèque d'exercices
 
-- Ajouter ou corriger un exercice intégré : modifier `Packages/GymCore/Sources/GymCore/Library/ExerciseCatalog+*.swift`,
-  incrémenter `ExerciseCatalog.version`, puis lancer `python3 scripts/generate_library_doc.py`.
+- Définitions : `Packages/GymCore/Sources/GymCore/Library/ExerciseCatalog+*.swift`.
+- Après une modification : incrémenter `ExerciseCatalog.version`, relancer `swift test`, puis régénérer
+  la documentation :
+  `cd Packages/GymCore && swift run ExerciseLibraryDoc > ../../docs/EXERCISE_LIBRARY.md`.
 - Ne jamais changer ni réutiliser un identifiant publié, ne jamais retirer une définition.
-- Les tests de GymCore vérifient l'unicité des identifiants et des noms, la couverture de chaque muscle,
-  équipement et catégorie, et la cohérence des valeurs par défaut.
+- Les tests de GymCore imposent : identifiants et noms uniques ; chaque muscle, équipement et catégorie
+  couverts ; un exercice avec matériel de charge enregistre toujours une charge ; aucun exercice en
+  durée seule avec du matériel de charge ; cardio et mobilité jamais forcés en « charge × reps » sans
+  matériel ; temps de repos et incréments cohérents avec la catégorie et l'équipement ; un alias par exercice.

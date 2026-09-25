@@ -48,8 +48,12 @@ final class AppServices {
 
     /// Instance pour les aperçus SwiftUI, avec quelques séances de démonstration.
     static func preview() -> AppServices {
-        // swiftlint:disable:next force_try
-        let container = try! ModelSchema.makeContainer(inMemory: true)
+        let container: ModelContainer
+        do {
+            container = try ModelSchema.makeContainer(inMemory: true)
+        } catch {
+            fatalError("Aperçu : stockage en mémoire indisponible : \(error)")
+        }
         let defaults = UserDefaults(suiteName: "preview") ?? .standard
         defaults.removeObject(forKey: ExerciseLibrarySeeder.versionKey)
         let services = AppServices(container: container, defaults: defaults)

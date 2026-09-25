@@ -22,6 +22,7 @@ final class NotificationService {
         content.title = "Repos terminé"
         content.body = exerciseName.isEmpty ? "C'est reparti !" : "\(exerciseName) — c'est reparti !"
         content.sound = .default
+        // `.timeSensitive` nécessite la capacité « Time Sensitive Notifications » ; sans elle, iOS applique `.active`.
         content.interruptionLevel = .timeSensitive
 
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: interval, repeats: false)

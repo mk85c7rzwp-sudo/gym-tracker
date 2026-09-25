@@ -195,8 +195,10 @@ final class WorkoutService {
 
     /// Séries réalisées par séance terminée, pour les statistiques.
     func history(for exercise: Exercise) -> [ExerciseSessionSets] {
-        let bySession = Dictionary(grouping: exercise.entries.filter { $0.session?.endedAt != nil && !$0.isDeleted }) {
-            $0.session!.id
+        var bySession: [UUID: [WorkoutExercise]] = [:]
+        for entry in exercise.entries where !entry.isDeleted {
+            guard let session = entry.session, session.endedAt != nil else { continue }
+            bySession[session.id, default: []].append(entry)
         }
         return bySession.values.compactMap { entries in
             guard let date = entries.first?.session?.startedAt else { return nil }

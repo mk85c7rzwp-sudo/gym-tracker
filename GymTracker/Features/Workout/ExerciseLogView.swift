@@ -198,6 +198,11 @@ struct SetEditorSheet: View {
 
     @Environment(\.dismiss) private var dismiss
 
+    /// Une série sans répétition (ou sans durée) ne peut pas être enregistrée.
+    private var isValid: Bool {
+        !(tracking.usesReps && reps == 0) && !(tracking.usesDuration && durationSeconds == 0)
+    }
+
     var body: some View {
         VStack(spacing: 16) {
             Text(title)
@@ -234,7 +239,8 @@ struct SetEditorSheet: View {
                 } label: {
                     Label("Enregistrer", systemImage: "checkmark")
                 }
-                .buttonStyle(PrimaryButtonStyle())
+                .buttonStyle(PrimaryButtonStyle(color: isValid ? Theme.accent : Theme.surfaceElevated))
+                .disabled(!isValid)
             }
             Spacer(minLength: 0)
         }

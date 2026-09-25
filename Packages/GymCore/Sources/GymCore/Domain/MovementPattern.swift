@@ -57,7 +57,11 @@ public enum MovementPattern: String, CaseIterable, Codable, Identifiable, Sendab
     public func defaultRest(for equipment: Equipment) -> RestDuration {
         switch self {
         case .squat, .hinge, .horizontalPush, .verticalPush, .horizontalPull, .verticalPull:
-            return [.barbell, .smithMachine].contains(equipment) ? .minutes2_30 : .minutes2
+            switch equipment {
+            case .barbell, .smithMachine: return .minutes2_30
+            case .bodyweight, .band, .suspension, .bench: return .minute1_30
+            default: return .minutes2
+            }
         case .lunge, .locomotion: return .minute1_30
         case .elbowFlexion, .elbowExtension, .shoulderRaise, .isolation: return .minute1_30
         case .core, .cardio: return .minute1

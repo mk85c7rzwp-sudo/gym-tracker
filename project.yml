@@ -16,6 +16,10 @@ settings:
     CURRENT_PROJECT_VERSION: "1"
     DEVELOPMENT_TEAM: ""          # à renseigner, ou choisir l'équipe dans Signing & Capabilities
     CODE_SIGN_STYLE: Automatic
+    SUPPORTED_PLATFORMS: "iphoneos iphonesimulator"
+    SUPPORTS_MACCATALYST: NO
+    SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+    SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
     ENABLE_USER_SCRIPT_SANDBOXING: YES
 
 packages:
@@ -30,8 +34,6 @@ targets:
       - path: GymTracker
     dependencies:
       - package: GymCore
-    entitlements:
-      path: GymTracker/Resources/GymTracker.entitlements
     info:
       path: GymTracker/Info.plist
       properties:
@@ -39,7 +41,6 @@ targets:
         CFBundleDevelopmentRegion: fr
         UILaunchScreen: {}
         UIUserInterfaceStyle: Dark
-        UIRequiresFullScreen: true
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         ITSAppUsesNonExemptEncryption: false
     settings:

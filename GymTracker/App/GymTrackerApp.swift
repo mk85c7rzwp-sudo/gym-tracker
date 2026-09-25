@@ -16,8 +16,11 @@ struct GymTrackerApp: App {
         } catch {
             // Base illisible : l'app reste utilisable en mémoire et l'utilisateur est prévenu.
             storeError = error
-            // swiftlint:disable:next force_try
-            container = try! ModelSchema.makeContainer(inMemory: true)
+            do {
+                container = try ModelSchema.makeContainer(inMemory: true)
+            } catch {
+                fatalError("Impossible de créer le stockage SwiftData, même en mémoire : \(error)")
+            }
         }
         self.storeError = storeError
         _services = State(initialValue: AppServices(container: container))

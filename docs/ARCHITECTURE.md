@@ -56,6 +56,8 @@ en quelques secondes, sans simulateur. On y trouve :
 | Historique immuable | Une séance fige le nom, le muscle principal, la catégorie et le mode de suivi de chaque exercice au moment où il est ajouté. Renommer, modifier, masquer, archiver ou supprimer un exercice ne modifie jamais une séance passée. |
 | Records dérivés | Recalculés à partir des séries à chaque validation, modification ou suppression ; seuls les records pertinents pour le mode de suivi sont gardés. |
 | Chrono robuste | Basé sur une date de fin, persisté (`RestTimer`), notification locale planifiée à la fin. |
+| Reprise après fermeture | Chaque série validée est sauvegardée immédiatement. Au lancement, la séance sans `endedAt`, l'exercice affiché (`currentEntryID`) et le chrono en cours sont relus. |
+| Pas de série vide | Validation et ajout de série impossibles avec 0 répétition (ou 0 s pour un exercice en durée). Les séries prévues non faites et les exercices sans série sont supprimés à la fin de la séance. |
 
 ---
 
@@ -114,6 +116,24 @@ sans tenir compte du cardio et de la mobilité.
 `kindRaw` (charge max, 1RM estimé, volume par série, reps max, durée max), `value`, `reps`, `weight`,
 `achievedAt`, `exercise`.
 
+### Règles de suppression
+
+| Relation | Règle | Effet |
+|---|---|---|
+| Exercise → entries | `.nullify` | supprimer un exercice laisse les séances intactes (l'instantané garde le nom) |
+| Exercise → personalRecords | `.cascade` | les records sont un cache recalculable |
+| WorkoutSession → entries, restTimer | `.cascade` | uniquement lors d'une suppression explicite de séance |
+| WorkoutExercise → sets | `.cascade` | |
+
+Aucune relation ne supprime en cascade un `Exercise`. Un exercice ne peut être supprimé physiquement que
+s'il est personnalisé et jamais utilisé ; sinon il est archivé (personnalisé) ou masqué (intégré).
+
+Valeurs stockées pouvant sembler redondantes, et pourquoi elles restent cohérentes :
+- instantanés de `WorkoutExercise` : volontaires, ils figent l'historique ;
+- `PersonalRecord` : recalculé à chaque modification de série ;
+- `Exercise.isCustomized` : recalculé à chaque enregistrement par comparaison avec la définition d'origine ;
+- `WorkoutSession.currentEntryID` : si l'exercice visé n'existe plus, le dernier exercice de la séance est affiché.
+
 ---
 
 ## 3. Bibliothèque d'exercices
@@ -129,7 +149,9 @@ de mouvement, avec les variantes d'inclinaison, de prise, de position et d'équi
 3. Si `ExerciseCatalog.version` est supérieure à la version enregistrée, les exercices **non personnalisés**
    reçoivent les nouvelles valeurs d'origine. Les exercices personnalisés, les notes et les états
    masqué/archivé ne sont jamais touchés.
-4. Rien n'est jamais supprimé. La reconnaissance par identifiant, jamais par nom, empêche les doublons,
+4. Aux lancements suivants, les exercices intégrés sont relus pour vérification, mais rien n'est inséré
+   ni modifié tant que la version n'a pas changé.
+5. Rien n'est jamais supprimé. La reconnaissance par identifiant, jamais par nom, empêche les doublons,
    même si la version enregistrée est perdue.
 
 Règles pour faire évoluer la bibliothèque : ne jamais changer ni réutiliser un identifiant publié,
@@ -214,10 +236,11 @@ gym-tracker/
 ├── project.yml                    # XcodeGen → GymTracker.xcodeproj
 ├── scripts/
 │   ├── bootstrap.sh               # tests GymCore + génération du projet
-│   └── generate_library_doc.py    # régénère docs/EXERCISE_LIBRARY.md
+│   └── linux-check/               # vérification hors Xcode (stubs SwiftUI/SwiftData), non utilisée par l'app
 ├── docs/
 ├── Packages/GymCore/
 │   ├── Sources/GymCore/{Domain,Library,Logic,Timer,Formatting}
+│   ├── Sources/ExerciseLibraryDoc/   # outil : génère docs/EXERCISE_LIBRARY.md
 │   └── Tests/GymCoreTests/
 ├── GymTracker/
 │   ├── App/                       # point d'entrée, AppServices, AppDelegate, aperçus
@@ -225,20 +248,34 @@ gym-tracker/
 │   ├── Services/
 │   ├── DesignSystem/
 │   ├── Features/{Workout,Exercises,History,Stats}
-│   └── Resources/
+│   └── Resources/Assets.xcassets  # AppIcon (provisoire), AccentColor
 └── GymTrackerTests/               # tests SwiftData (store en mémoire)
 ```
 
 ---
 
-## 6. Plan de développement
+## 6. Configuration du projet (XcodeGen)
+
+| Élément | Valeur |
+|---|---|
+| Cibles | `GymTracker` (application iOS) et `GymTrackerTests` (tests unitaires hébergés) |
+| Appareils | iPhone uniquement (`TARGETED_DEVICE_FAMILY = 1`), portrait, thème sombre |
+| Déploiement | iOS 18.0 |
+| Swift | mode de langage 5, vérification de concurrence minimale |
+| GymCore | package local `Packages/GymCore`, produit `GymCore` lié à l'app et aux tests |
+| Ressources | `Assets.xcassets` : `AppIcon` (icône provisoire 1024 px), `AccentColor` |
+| Info.plist | généré par XcodeGen (`GymTracker/Info.plist`, non versionné) |
+| Entitlements | aucun : compilable avec un compte Apple gratuit |
+
+---
+
+## 7. Plan de développement
 
 | Étape | Contenu | État |
 |---|---|---|
-| 1 | GymCore : domaine, calculs, chrono, formats + tests | fait, tests exécutés |
-| 2 | Modèles SwiftData, services, ViewModels | fait, typés hors Xcode |
-| 3 | Design system, écrans séance, historique, statistiques | fait, non compilé |
-| 4 | Bibliothèque de 281 exercices, seed versionné, gestion des exercices | fait |
-| 5 | **Première compilation dans Xcode, tests SwiftData, essais sur iPhone** | à faire |
-| 6 | Icône, écran d'accueil, réglages (unité kg/lb, haptics), Live Activity du chrono | à faire |
-| 7 | Schéma SwiftData versionné (`VersionedSchema`) avant la première publication | à faire |
+| 1 | GymCore : domaine, calculs, chrono, formats, bibliothèque + 53 tests | fait, compilé et testé |
+| 2 | Modèles SwiftData, services, ViewModels + 27 tests | fait, testé contre une émulation de SwiftData |
+| 3 | Design system, écrans séance, exercices, historique, statistiques | fait, typé contre un stub SwiftUI |
+| 4 | **Premier build Xcode, ⌘U, essais sur simulateur puis iPhone** | à faire |
+| 5 | Corrections issues du premier build et des essais réels | à faire |
+| 6 | Avant publication : schéma SwiftData versionné (`VersionedSchema`), icône définitive, capacité « Time Sensitive Notifications » (compte développeur payant) | à faire |

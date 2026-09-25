@@ -14,8 +14,10 @@ public enum SessionTitleBuilder {
             if firstIndex[muscle] == nil { firstIndex[muscle] = index }
         }
         let ranked = counts.keys.sorted { lhs, rhs in
-            if counts[lhs] != counts[rhs] { return counts[lhs]! > counts[rhs]! }
-            return firstIndex[lhs]! < firstIndex[rhs]!
+            let lhsCount = counts[lhs, default: 0]
+            let rhsCount = counts[rhs, default: 0]
+            if lhsCount != rhsCount { return lhsCount > rhsCount }
+            return firstIndex[lhs, default: .max] < firstIndex[rhs, default: .max]
         }
         let selected = ranked.prefix(maxComponents)
         guard !selected.isEmpty else { return defaultTitle }
