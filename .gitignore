@@ -1,0 +1,19 @@
+# Xcode
+*.xcodeproj
+*.xcworkspace
+!Packages/**/*.xcworkspace
+xcuserdata/
+DerivedData/
+build/
+*.xcresult
+
+# SwiftPM
+.build/
+.swiftpm/
+Package.resolved
+
+# Info.plist générés par XcodeGen
+GymTracker/Info.plist
+GymTrackerWatch/Info.plist
+
+.DS_Store
