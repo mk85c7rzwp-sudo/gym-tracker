@@ -70,7 +70,7 @@ code de l'app contre des stubs SwiftUI/SwiftData/Charts, puis exécute les 39 te
 | GymCore (logique, bibliothèque) | **compilé et testé** avec Swift 6.1 : 59 tests réussis |
 | Modèles, services, ViewModels | typés contre des stubs SwiftData ; 39 tests exécutés contre une émulation de SwiftData, tous réussis |
 | Vues SwiftUI | typées contre un stub SwiftUI (cohérence avec nos propres types uniquement) ; syntaxe vérifiée |
-| Build iOS réel, SwiftData réel, rendu des écrans | **jamais exécutés** : nécessite Xcode |
+| Build iOS réel, SwiftData réel, rendu des écrans | **compilé dans Xcode et vérifié sur simulateur iOS 26** (26/09/2026) ; reste à tester sur iPhone réel |
 
 ## Bibliothèque d'exercices
 

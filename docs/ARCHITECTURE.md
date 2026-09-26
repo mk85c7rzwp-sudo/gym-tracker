@@ -283,7 +283,8 @@ gym-tracker/
 | 2 | Modèles SwiftData, services, ViewModels + 39 tests | fait, testé contre une émulation de SwiftData |
 | 3 | Design system, écrans séance, exercices, historique, statistiques | fait, typé contre un stub SwiftUI |
 | 4 | UX de séance, phase 1 (`UX_SEANCE.md`) : RIR, enchaînement des séries, ligne fantôme, « précédent », annulation, repos manuel, mini-chrono, écran allumé, répéter une séance | fait, typé et testé hors Xcode |
-| 5 | **Premier build Xcode, ⌘U, essais sur simulateur puis iPhone** | à faire |
+| 5 | Premier build Xcode, essais complets sur simulateur (iOS 26) | fait, validé le 26/09/2026 |
+| 5 bis | **Essais en séance réelle sur iPhone** (vibrations, écran allumé, notifications, usage à une main) | à faire |
 | 6 | UX phase 2 : balayage entre exercices, sélection multiple, roue de saisie, message avant autorisation des notifications, statistiques RIR | à faire |
 | 7 | Live Activity du repos (étape séparée, non bloquante) | à faire |
 | 8 | Avant publication : schéma SwiftData versionné (`VersionedSchema`), icône définitive, capacité « Time Sensitive Notifications » (compte développeur payant) | à faire |
