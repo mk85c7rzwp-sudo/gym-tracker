@@ -38,9 +38,9 @@ Dans Xcode :
 
 1. Sélectionner le projet → cible **GymTracker** → onglet *Signing & Capabilities* → cocher
    *Automatically manage signing* et choisir votre **Team** (un compte Apple gratuit suffit).
-2. Si Xcode signale que l'identifiant `com.gymtracker.app` est indisponible, le remplacer par un identifiant
-   personnel (ex. `com.votrenom.gymtracker`), dans *Signing & Capabilities* ou dans `project.yml`
-   (`PRODUCT_BUNDLE_IDENTIFIER`, puis `xcodegen generate`).
+2. L'identifiant de l'app est `com.teosuberbie.gymtracker` (défini dans `project.yml`). S'il fallait le
+   changer, modifier `PRODUCT_BUNDLE_IDENTIFIER` dans `project.yml`, puis relancer `xcodegen generate`.
+   Le choix de la Team est à refaire après chaque `xcodegen generate` (tant que `DEVELOPMENT_TEAM` est vide).
 3. Choisir le schéma **GymTracker** et un simulateur iPhone (ou votre iPhone), puis **⌘B** pour compiler.
 4. **⌘R** pour lancer l'app. Au premier lancement, la bibliothèque de 281 exercices est installée.
 5. **⌘U** pour lancer les 39 tests de l'app (SwiftData réel, stockage en mémoire).
