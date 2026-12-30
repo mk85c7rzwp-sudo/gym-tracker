@@ -1,7 +1,38 @@
 # GymTracker
 
-Application iPhone native de suivi de musculation, conçue pour être utilisée **pendant la séance** :
-une main, gros boutons, quasiment aucun clavier, chrono de repos automatique, haptics.
+Suivi de musculation conçu pour être utilisé **pendant la séance** : une main, gros boutons,
+quasiment aucun clavier.
+
+## App web — à utiliser sur iPhone (gratuite, sans entretien)
+
+**https://mk85c7rzwp-sudo.github.io/gym-tracker/**
+
+Installation : ouvrir l'adresse dans **Safari** sur l'iPhone → bouton **Partager** → **Sur l'écran d'accueil**.
+L'app s'ouvre ensuite en plein écran, fonctionne **hors ligne**, **n'expire jamais** et se met à jour toute
+seule. Aucun Mac, aucun Xcode, aucun compte.
+
+- Même parcours de séance que l'app iOS ([`docs/UX_SEANCE.md`](docs/UX_SEANCE.md)) : RIR, validation en un tap,
+  série en préparation, colonne « précédent », annulation 4 s, repos manuel, répéter une séance.
+- Mêmes 281 exercices (exportés de GymCore par `scripts/export_catalog_json.py`, vérifiés par un test).
+- Données stockées uniquement sur l'iPhone (IndexedDB). **Réglages > Exporter une sauvegarde** de temps en temps.
+- Différences avec l'app iOS : pas de notification de fin de repos quand l'iPhone est verrouillé (l'écran reste
+  allumé pendant la séance et un son retentit à la fin du repos, app ouverte) ; pas de vibrations sur iPhone.
+
+Développement (`web/`) :
+```bash
+cd web
+npm install
+npm run dev        # serveur local
+npm test           # tests logique + parcours de séance (Vitest)
+npm run e2e        # tests de bout en bout dans Chromium au format iPhone (Playwright)
+```
+Chaque modification poussée dans `web/` est testée puis publiée automatiquement par
+`.github/workflows/pages.yml`.
+
+## App iOS native (Xcode)
+
+Application iPhone native, SwiftUI et SwiftData. Avec un compte Apple gratuit, elle doit être réinstallée
+tous les 7 jours (voir plus bas) : l'app web ci-dessus évite cette contrainte.
 
 - iPhone uniquement · iOS 18 minimum
 - SwiftUI · SwiftData · MVVM

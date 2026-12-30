@@ -1,0 +1,3928 @@
+{
+ "version": 1,
+ "exercises": [
+  {
+   "id": "barbell-bench-press",
+   "name": "Développé couché (barre)",
+   "primaryMuscle": "chest",
+   "secondaryMuscles": [
+    "triceps",
+    "shoulders"
+   ],
+   "equipment": "barbell",
+   "movement": "horizontalPush",
+   "restSeconds": 180,
+   "aliases": [
+    "bench press",
+    "DC"
+   ],
+   "instructions": "Omoplates serrées, pieds ancrés. Descendre la barre au bas des pectoraux, pousser en gardant les coudes à ~45°."
+  },
+  {
+   "id": "dumbbell-bench-press",
+   "name": "Développé couché (haltères)",
+   "primaryMuscle": "chest",
+   "secondaryMuscles": [
+    "triceps",
+    "shoulders"
+   ],
+   "equipment": "dumbbell",
+   "movement": "horizontalPush",
+   "aliases": [
+    "dumbbell bench press"
+   ],
+   "instructions": "Descendre les haltères à hauteur de poitrine, coudes à ~45°, remonter en rapprochant légèrement les haltères."
+  },
+  {
+   "id": "smith-bench-press",
+   "name": "Développé couché (Smith machine)",
+   "primaryMuscle": "chest",
+   "secondaryMuscles": [
+    "triceps",
+    "shoulders"
+   ],
+   "equipment": "smithMachine",
+   "movement": "horizontalPush",
+   "aliases": [
+    "smith bench press"
+   ]
+  },
+  {
+   "id": "machine-chest-press",
+   "name": "Presse pectorale (machine)",
+   "primaryMuscle": "chest",
+   "secondaryMuscles": [
+    "triceps",
+    "shoulders"
+   ],
+   "equipment": "machine",
+   "movement": "horizontalPush",
+   "aliases": [
+    "chest press"
+   ]
+  },
+  {
+   "id": "barbell-incline-bench-press",
+   "name": "Développé incliné (barre)",
+   "primaryMuscle": "chest",
+   "secondaryMuscles": [
+    "shoulders",
+    "triceps"
+   ],
+   "equipment": "barbell",
+   "movement": "horizontalPush",
+   "aliases": [
+    "incline bench press"
+   ],
+   "instructions": "Banc à 30–45°. Descendre la barre sous les clavicules."
+  },
+  {
+   "id": "dumbbell-incline-bench-press",
+   "name": "Développé incliné (haltères)",
+   "primaryMuscle": "chest",
+   "secondaryMuscles": [
+    "shoulders",
+    "triceps"
+   ],
+   "equipment": "dumbbell",
+   "movement": "horizontalPush",
+   "aliases": [
+    "incline dumbbell press"
+   ]
+  },
+  {
+   "id": "smith-incline-bench-press",
+   "name": "Développé incliné (Smith machine)",
+   "primaryMuscle": "chest",
+   "secondaryMuscles": [
+    "shoulders",
+    "triceps"
+   ],
+   "equipment": "smithMachine",
+   "movement": "horizontalPush",
+   "aliases": [
+    "smith incline press"
+   ]
+  },
+  {
+   "id": "machine-incline-chest-press",
+   "name": "Presse pectorale inclinée (machine)",
+   "primaryMuscle": "chest",
+   "secondaryMuscles": [
+    "shoulders",
+    "triceps"
+   ],
+   "equipment": "machine",
+   "movement": "horizontalPush",
+   "aliases": [
+    "incline chest press"
+   ]
+  },
+  {
+   "id": "barbell-decline-bench-press",
+   "name": "Développé décliné (barre)",
+   "primaryMuscle": "chest",
+   "secondaryMuscles": [
+    "triceps"
+   ],
+   "equipment": "barbell",
+   "movement": "horizontalPush",
+   "aliases": [
+    "decline bench press"
+   ]
+  },
+  {
+   "id": "dumbbell-decline-bench-press",
+   "name": "Développé décliné (haltères)",
+   "primaryMuscle": "chest",
+   "secondaryMuscles": [
+    "triceps"
+   ],
+   "equipment": "dumbbell",
+   "movement": "horizontalPush",
+   "aliases": [
+    "decline dumbbell press"
+   ]
+  },
+  {
+   "id": "dumbbell-floor-press",
+   "name": "Floor press (haltères)",
+   "primaryMuscle": "chest",
+   "secondaryMuscles": [
+    "triceps"
+   ],
+   "equipment": "dumbbell",
+   "movement": "horizontalPush",
+   "aliases": [
+    "développé au sol"
+   ]
+  },
+  {
+   "id": "dumbbell-fly",
+   "name": "Écarté couché (haltères)",
+   "primaryMuscle": "chest",
+   "secondaryMuscles": [
+    "shoulders"
+   ],
+   "equipment": "dumbbell",
+   "movement": "isolation",
+   "aliases": [
+    "dumbbell fly",
+    "flyes"
+   ],
+   "instructions": "Coudes légèrement fléchis et fixes, ouvrir jusqu'à l'étirement des pectoraux."
+  },
+  {
+   "id": "dumbbell-incline-fly",
+   "name": "Écarté incliné (haltères)",
+   "primaryMuscle": "chest",
+   "secondaryMuscles": [
+    "shoulders"
+   ],
+   "equipment": "dumbbell",
+   "movement": "isolation",
+   "aliases": [
+    "incline fly"
+   ]
+  },
+  {
+   "id": "cable-crossover",
+   "name": "Écarté à la poulie vis-à-vis",
+   "primaryMuscle": "chest",
+   "secondaryMuscles": [
+    "shoulders"
+   ],
+   "equipment": "cable",
+   "movement": "isolation",
+   "aliases": [
+    "cable crossover",
+    "cable fly"
+   ]
+  },
+  {
+   "id": "cable-low-to-high-fly",
+   "name": "Écarté poulie basse vers haute",
+   "primaryMuscle": "chest",
+   "secondaryMuscles": [
+    "shoulders"
+   ],
+   "equipment": "cable",
+   "movement": "isolation",
+   "aliases": [
+    "low to high cable fly",
+    "pectoraux haut"
+   ]
+  },
+  {
+   "id": "cable-high-to-low-fly",
+   "name": "Écarté poulie haute vers basse",
+   "primaryMuscle": "chest",
+   "secondaryMuscles": [
+    "shoulders"
+   ],
+   "equipment": "cable",
+   "movement": "isolation",
+   "aliases": [
+    "high to low cable fly",
+    "pectoraux bas"
+   ]
+  },
+  {
+   "id": "pec-deck",
+   "name": "Pec deck (machine)",
+   "primaryMuscle": "chest",
+   "secondaryMuscles": [
+    "shoulders"
+   ],
+   "equipment": "machine",
+   "movement": "isolation",
+   "aliases": [
+    "butterfly",
+    "machine fly"
+   ]
+  },
+  {
+   "id": "dumbbell-pullover",
+   "name": "Pull-over (haltère)",
+   "primaryMuscle": "chest",
+   "secondaryMuscles": [
+    "back",
+    "triceps"
+   ],
+   "equipment": "dumbbell",
+   "movement": "isolation",
+   "aliases": [
+    "pullover"
+   ]
+  },
+  {
+   "id": "push-up",
+   "name": "Pompes",
+   "primaryMuscle": "chest",
+   "secondaryMuscles": [
+    "triceps",
+    "shoulders",
+    "abs"
+   ],
+   "equipment": "bodyweight",
+   "movement": "horizontalPush",
+   "aliases": [
+    "push-up",
+    "push up"
+   ],
+   "instructions": "Corps gainé et aligné, poitrine jusqu'au sol, coudes à ~45°."
+  },
+  {
+   "id": "incline-push-up",
+   "name": "Pompes inclinées (mains surélevées)",
+   "primaryMuscle": "chest",
+   "secondaryMuscles": [
+    "triceps",
+    "shoulders"
+   ],
+   "equipment": "bench",
+   "movement": "horizontalPush",
+   "aliases": [
+    "incline push-up"
+   ]
+  },
+  {
+   "id": "decline-push-up",
+   "name": "Pompes déclinées (pieds surélevés)",
+   "primaryMuscle": "chest",
+   "secondaryMuscles": [
+    "shoulders",
+    "triceps"
+   ],
+   "equipment": "bench",
+   "movement": "horizontalPush",
+   "aliases": [
+    "decline push-up"
+   ]
+  },
+  {
+   "id": "chest-dips",
+   "name": "Dips (pectoraux)",
+   "primaryMuscle": "chest",
+   "secondaryMuscles": [
+    "triceps",
+    "shoulders"
+   ],
+   "equipment": "bodyweight",
+   "movement": "verticalPush",
+   "restSeconds": 120,
+   "aliases": [
+    "chest dips",
+    "barres parallèles"
+   ],
+   "instructions": "Buste penché vers l'avant, coudes légèrement ouverts."
+  },
+  {
+   "id": "band-chest-press",
+   "name": "Développé pectoral (élastique)",
+   "primaryMuscle": "chest",
+   "secondaryMuscles": [
+    "triceps"
+   ],
+   "equipment": "band",
+   "movement": "horizontalPush",
+   "aliases": [
+    "band chest press"
+   ]
+  },
+  {
+   "id": "suspension-push-up",
+   "name": "Pompes (TRX)",
+   "primaryMuscle": "chest",
+   "secondaryMuscles": [
+    "triceps",
+    "shoulders",
+    "abs"
+   ],
+   "equipment": "suspension",
+   "movement": "horizontalPush",
+   "aliases": [
+    "trx push-up"
+   ]
+  },
+  {
+   "id": "medicine-ball-chest-pass",
+   "name": "Passe poitrine (medicine ball)",
+   "primaryMuscle": "chest",
+   "secondaryMuscles": [
+    "triceps",
+    "shoulders"
+   ],
+   "equipment": "medicineBall",
+   "movement": "horizontalPush",
+   "aliases": [
+    "chest pass"
+   ]
+  },
+  {
+   "id": "pull-up",
+   "name": "Tractions pronation",
+   "primaryMuscle": "back",
+   "secondaryMuscles": [
+    "biceps",
+    "forearms"
+   ],
+   "equipment": "pullUpBar",
+   "movement": "verticalPull",
+   "aliases": [
+    "pull-up",
+    "pull up"
+   ],
+   "instructions": "Partir bras tendus, tirer la poitrine vers la barre en abaissant les épaules."
+  },
+  {
+   "id": "chin-up",
+   "name": "Tractions supination",
+   "primaryMuscle": "back",
+   "secondaryMuscles": [
+    "biceps"
+   ],
+   "equipment": "pullUpBar",
+   "movement": "verticalPull",
+   "aliases": [
+    "chin-up",
+    "chin up"
+   ]
+  },
+  {
+   "id": "neutral-grip-pull-up",
+   "name": "Tractions prise neutre",
+   "primaryMuscle": "back",
+   "secondaryMuscles": [
+    "biceps",
+    "forearms"
+   ],
+   "equipment": "pullUpBar",
+   "movement": "verticalPull",
+   "aliases": [
+    "neutral grip pull-up",
+    "hammer pull-up"
+   ]
+  },
+  {
+   "id": "band-assisted-pull-up",
+   "name": "Tractions assistées (élastique)",
+   "primaryMuscle": "back",
+   "secondaryMuscles": [
+    "biceps"
+   ],
+   "equipment": "band",
+   "movement": "verticalPull",
+   "aliases": [
+    "assisted pull-up"
+   ]
+  },
+  {
+   "id": "lat-pulldown",
+   "name": "Tirage vertical prise large (poulie)",
+   "primaryMuscle": "back",
+   "secondaryMuscles": [
+    "biceps"
+   ],
+   "equipment": "cable",
+   "movement": "verticalPull",
+   "aliases": [
+    "lat pulldown",
+    "tirage poitrine"
+   ],
+   "instructions": "Tirer la barre vers le haut de la poitrine, buste légèrement incliné, sans balancer."
+  },
+  {
+   "id": "close-grip-lat-pulldown",
+   "name": "Tirage vertical prise serrée neutre (poulie)",
+   "primaryMuscle": "back",
+   "secondaryMuscles": [
+    "biceps"
+   ],
+   "equipment": "cable",
+   "movement": "verticalPull",
+   "aliases": [
+    "close grip pulldown",
+    "v-bar pulldown"
+   ]
+  },
+  {
+   "id": "reverse-grip-lat-pulldown",
+   "name": "Tirage vertical supination (poulie)",
+   "primaryMuscle": "back",
+   "secondaryMuscles": [
+    "biceps"
+   ],
+   "equipment": "cable",
+   "movement": "verticalPull",
+   "aliases": [
+    "reverse grip pulldown",
+    "underhand pulldown"
+   ]
+  },
+  {
+   "id": "single-arm-lat-pulldown",
+   "name": "Tirage vertical unilatéral (poulie)",
+   "primaryMuscle": "back",
+   "secondaryMuscles": [
+    "biceps"
+   ],
+   "equipment": "cable",
+   "movement": "verticalPull",
+   "isUnilateral": true,
+   "aliases": [
+    "single arm pulldown"
+   ]
+  },
+  {
+   "id": "machine-lat-pulldown",
+   "name": "Tirage vertical (machine)",
+   "primaryMuscle": "back",
+   "secondaryMuscles": [
+    "biceps"
+   ],
+   "equipment": "machine",
+   "movement": "verticalPull",
+   "aliases": [
+    "machine pulldown"
+   ]
+  },
+  {
+   "id": "straight-arm-pulldown",
+   "name": "Pull-over à la poulie (bras tendus)",
+   "primaryMuscle": "back",
+   "secondaryMuscles": [
+    "triceps"
+   ],
+   "equipment": "cable",
+   "movement": "isolation",
+   "aliases": [
+    "straight arm pulldown",
+    "cable pullover"
+   ]
+  },
+  {
+   "id": "barbell-row",
+   "name": "Rowing barre pronation",
+   "primaryMuscle": "back",
+   "secondaryMuscles": [
+    "biceps",
+    "lowerBack",
+    "traps"
+   ],
+   "equipment": "barbell",
+   "movement": "horizontalPull",
+   "aliases": [
+    "bent over row",
+    "barbell row"
+   ],
+   "instructions": "Buste penché à ~45°, dos neutre, tirer la barre vers le nombril."
+  },
+  {
+   "id": "barbell-row-underhand",
+   "name": "Rowing barre supination",
+   "primaryMuscle": "back",
+   "secondaryMuscles": [
+    "biceps",
+    "lowerBack"
+   ],
+   "equipment": "barbell",
+   "movement": "horizontalPull",
+   "aliases": [
+    "underhand row",
+    "yates row"
+   ]
+  },
+  {
+   "id": "pendlay-row",
+   "name": "Rowing Pendlay (barre)",
+   "primaryMuscle": "back",
+   "secondaryMuscles": [
+    "biceps",
+    "lowerBack",
+    "traps"
+   ],
+   "equipment": "barbell",
+   "movement": "horizontalPull",
+   "aliases": [
+    "pendlay row"
+   ]
+  },
+  {
+   "id": "t-bar-row",
+   "name": "Rowing T-bar",
+   "primaryMuscle": "back",
+   "secondaryMuscles": [
+    "biceps",
+    "traps"
+   ],
+   "equipment": "barbell",
+   "movement": "horizontalPull",
+   "aliases": [
+    "t-bar row",
+    "landmine row"
+   ]
+  },
+  {
+   "id": "dumbbell-row",
+   "name": "Rowing unilatéral (haltère)",
+   "primaryMuscle": "back",
+   "secondaryMuscles": [
+    "biceps"
+   ],
+   "equipment": "dumbbell",
+   "movement": "horizontalPull",
+   "isUnilateral": true,
+   "aliases": [
+    "one arm dumbbell row",
+    "rowing un bras"
+   ],
+   "instructions": "Genou et main en appui sur le banc, tirer l'haltère vers la hanche."
+  },
+  {
+   "id": "chest-supported-dumbbell-row",
+   "name": "Rowing buste appuyé (haltères)",
+   "primaryMuscle": "back",
+   "secondaryMuscles": [
+    "biceps",
+    "shoulders"
+   ],
+   "equipment": "dumbbell",
+   "movement": "horizontalPull",
+   "aliases": [
+    "chest supported row",
+    "seal row"
+   ]
+  },
+  {
+   "id": "seated-cable-row",
+   "name": "Tirage horizontal (poulie basse)",
+   "primaryMuscle": "back",
+   "secondaryMuscles": [
+    "biceps",
+    "traps"
+   ],
+   "equipment": "cable",
+   "movement": "horizontalPull",
+   "aliases": [
+    "seated cable row",
+    "tirage assis"
+   ],
+   "instructions": "Buste droit, tirer la poignée vers le ventre en serrant les omoplates."
+  },
+  {
+   "id": "wide-grip-cable-row",
+   "name": "Tirage horizontal prise large (poulie)",
+   "primaryMuscle": "back",
+   "secondaryMuscles": [
+    "shoulders",
+    "traps"
+   ],
+   "equipment": "cable",
+   "movement": "horizontalPull",
+   "aliases": [
+    "wide grip cable row"
+   ]
+  },
+  {
+   "id": "single-arm-cable-row",
+   "name": "Tirage horizontal unilatéral (poulie)",
+   "primaryMuscle": "back",
+   "secondaryMuscles": [
+    "biceps"
+   ],
+   "equipment": "cable",
+   "movement": "horizontalPull",
+   "isUnilateral": true,
+   "aliases": [
+    "single arm cable row"
+   ]
+  },
+  {
+   "id": "machine-row",
+   "name": "Rowing assis (machine)",
+   "primaryMuscle": "back",
+   "secondaryMuscles": [
+    "biceps",
+    "traps"
+   ],
+   "equipment": "machine",
+   "movement": "horizontalPull",
+   "aliases": [
+    "machine row",
+    "seated row machine"
+   ]
+  },
+  {
+   "id": "smith-row",
+   "name": "Rowing (Smith machine)",
+   "primaryMuscle": "back",
+   "secondaryMuscles": [
+    "biceps",
+    "lowerBack"
+   ],
+   "equipment": "smithMachine",
+   "movement": "horizontalPull",
+   "aliases": [
+    "smith row"
+   ]
+  },
+  {
+   "id": "kettlebell-row",
+   "name": "Rowing unilatéral (kettlebell)",
+   "primaryMuscle": "back",
+   "secondaryMuscles": [
+    "biceps"
+   ],
+   "equipment": "kettlebell",
+   "movement": "horizontalPull",
+   "isUnilateral": true,
+   "aliases": [
+    "kettlebell row"
+   ]
+  },
+  {
+   "id": "band-row",
+   "name": "Tirage horizontal (élastique)",
+   "primaryMuscle": "back",
+   "secondaryMuscles": [
+    "biceps"
+   ],
+   "equipment": "band",
+   "movement": "horizontalPull",
+   "aliases": [
+    "band row"
+   ]
+  },
+  {
+   "id": "inverted-row",
+   "name": "Rowing inversé (poids du corps)",
+   "primaryMuscle": "back",
+   "secondaryMuscles": [
+    "biceps",
+    "shoulders"
+   ],
+   "equipment": "bodyweight",
+   "movement": "horizontalPull",
+   "aliases": [
+    "inverted row",
+    "australian pull-up"
+   ]
+  },
+  {
+   "id": "suspension-row",
+   "name": "Rowing (TRX)",
+   "primaryMuscle": "back",
+   "secondaryMuscles": [
+    "biceps",
+    "shoulders"
+   ],
+   "equipment": "suspension",
+   "movement": "horizontalPull",
+   "aliases": [
+    "trx row"
+   ]
+  },
+  {
+   "id": "rack-pull",
+   "name": "Rack pull (barre)",
+   "primaryMuscle": "back",
+   "secondaryMuscles": [
+    "lowerBack",
+    "traps",
+    "glutes",
+    "forearms"
+   ],
+   "equipment": "barbell",
+   "movement": "hinge",
+   "restSeconds": 180,
+   "aliases": [
+    "rack pull",
+    "soulevé partiel"
+   ]
+  },
+  {
+   "id": "overhead-press",
+   "name": "Développé militaire (barre)",
+   "primaryMuscle": "shoulders",
+   "secondaryMuscles": [
+    "triceps",
+    "abs"
+   ],
+   "equipment": "barbell",
+   "movement": "verticalPush",
+   "aliases": [
+    "overhead press",
+    "OHP",
+    "military press"
+   ],
+   "instructions": "Debout, fessiers et abdos serrés. Pousser la barre au-dessus de la tête en passant la tête sous la barre."
+  },
+  {
+   "id": "seated-barbell-press",
+   "name": "Développé militaire assis (barre)",
+   "primaryMuscle": "shoulders",
+   "secondaryMuscles": [
+    "triceps"
+   ],
+   "equipment": "barbell",
+   "movement": "verticalPush",
+   "aliases": [
+    "seated overhead press"
+   ]
+  },
+  {
+   "id": "dumbbell-shoulder-press",
+   "name": "Développé épaules assis (haltères)",
+   "primaryMuscle": "shoulders",
+   "secondaryMuscles": [
+    "triceps"
+   ],
+   "equipment": "dumbbell",
+   "movement": "verticalPush",
+   "aliases": [
+    "dumbbell shoulder press",
+    "seated dumbbell press"
+   ]
+  },
+  {
+   "id": "standing-dumbbell-press",
+   "name": "Développé épaules debout (haltères)",
+   "primaryMuscle": "shoulders",
+   "secondaryMuscles": [
+    "triceps",
+    "abs"
+   ],
+   "equipment": "dumbbell",
+   "movement": "verticalPush",
+   "aliases": [
+    "standing dumbbell press"
+   ]
+  },
+  {
+   "id": "single-arm-dumbbell-press",
+   "name": "Développé épaule unilatéral (haltère)",
+   "primaryMuscle": "shoulders",
+   "secondaryMuscles": [
+    "triceps",
+    "obliques"
+   ],
+   "equipment": "dumbbell",
+   "movement": "verticalPush",
+   "isUnilateral": true,
+   "aliases": [
+    "single arm shoulder press"
+   ]
+  },
+  {
+   "id": "arnold-press",
+   "name": "Développé Arnold (haltères)",
+   "primaryMuscle": "shoulders",
+   "secondaryMuscles": [
+    "triceps"
+   ],
+   "equipment": "dumbbell",
+   "movement": "verticalPush",
+   "aliases": [
+    "arnold press"
+   ]
+  },
+  {
+   "id": "machine-shoulder-press",
+   "name": "Presse épaules (machine)",
+   "primaryMuscle": "shoulders",
+   "secondaryMuscles": [
+    "triceps"
+   ],
+   "equipment": "machine",
+   "movement": "verticalPush",
+   "aliases": [
+    "machine shoulder press"
+   ]
+  },
+  {
+   "id": "smith-shoulder-press",
+   "name": "Développé militaire (Smith machine)",
+   "primaryMuscle": "shoulders",
+   "secondaryMuscles": [
+    "triceps"
+   ],
+   "equipment": "smithMachine",
+   "movement": "verticalPush",
+   "aliases": [
+    "smith shoulder press"
+   ]
+  },
+  {
+   "id": "kettlebell-press",
+   "name": "Développé épaule (kettlebell)",
+   "primaryMuscle": "shoulders",
+   "secondaryMuscles": [
+    "triceps",
+    "obliques"
+   ],
+   "equipment": "kettlebell",
+   "movement": "verticalPush",
+   "isUnilateral": true,
+   "aliases": [
+    "kettlebell press"
+   ]
+  },
+  {
+   "id": "landmine-press",
+   "name": "Développé landmine (barre)",
+   "primaryMuscle": "shoulders",
+   "secondaryMuscles": [
+    "chest",
+    "triceps"
+   ],
+   "equipment": "barbell",
+   "movement": "verticalPush",
+   "isUnilateral": true,
+   "aliases": [
+    "landmine press"
+   ]
+  },
+  {
+   "id": "push-press",
+   "name": "Push press (barre)",
+   "primaryMuscle": "shoulders",
+   "secondaryMuscles": [
+    "triceps",
+    "quads"
+   ],
+   "equipment": "barbell",
+   "movement": "verticalPush",
+   "aliases": [
+    "push press"
+   ]
+  },
+  {
+   "id": "pike-push-up",
+   "name": "Pompes pike",
+   "primaryMuscle": "shoulders",
+   "secondaryMuscles": [
+    "triceps"
+   ],
+   "equipment": "bodyweight",
+   "movement": "verticalPush",
+   "aliases": [
+    "pike push-up"
+   ]
+  },
+  {
+   "id": "handstand-push-up",
+   "name": "Pompes en équilibre",
+   "primaryMuscle": "shoulders",
+   "secondaryMuscles": [
+    "triceps"
+   ],
+   "equipment": "bodyweight",
+   "movement": "verticalPush",
+   "aliases": [
+    "handstand push-up",
+    "HSPU"
+   ]
+  },
+  {
+   "id": "dumbbell-lateral-raise",
+   "name": "Élévations latérales (haltères)",
+   "primaryMuscle": "shoulders",
+   "secondaryMuscles": [
+    "traps"
+   ],
+   "equipment": "dumbbell",
+   "movement": "shoulderRaise",
+   "aliases": [
+    "lateral raise"
+   ],
+   "instructions": "Monter les haltères sur les côtés jusqu'à hauteur d'épaules, coudes légèrement fléchis, sans élan."
+  },
+  {
+   "id": "cable-lateral-raise",
+   "name": "Élévation latérale unilatérale (poulie)",
+   "primaryMuscle": "shoulders",
+   "secondaryMuscles": [
+    "traps"
+   ],
+   "equipment": "cable",
+   "movement": "shoulderRaise",
+   "isUnilateral": true,
+   "aliases": [
+    "cable lateral raise"
+   ]
+  },
+  {
+   "id": "machine-lateral-raise",
+   "name": "Élévations latérales (machine)",
+   "primaryMuscle": "shoulders",
+   "secondaryMuscles": [],
+   "equipment": "machine",
+   "movement": "shoulderRaise",
+   "aliases": [
+    "machine lateral raise"
+   ]
+  },
+  {
+   "id": "band-lateral-raise",
+   "name": "Élévations latérales (élastique)",
+   "primaryMuscle": "shoulders",
+   "secondaryMuscles": [],
+   "equipment": "band",
+   "movement": "shoulderRaise",
+   "aliases": [
+    "band lateral raise"
+   ]
+  },
+  {
+   "id": "dumbbell-front-raise",
+   "name": "Élévations frontales (haltères)",
+   "primaryMuscle": "shoulders",
+   "secondaryMuscles": [
+    "chest"
+   ],
+   "equipment": "dumbbell",
+   "movement": "shoulderRaise",
+   "aliases": [
+    "front raise"
+   ]
+  },
+  {
+   "id": "cable-front-raise",
+   "name": "Élévations frontales (poulie)",
+   "primaryMuscle": "shoulders",
+   "secondaryMuscles": [
+    "chest"
+   ],
+   "equipment": "cable",
+   "movement": "shoulderRaise",
+   "aliases": [
+    "cable front raise"
+   ]
+  },
+  {
+   "id": "dumbbell-rear-delt-fly",
+   "name": "Oiseau (haltères)",
+   "primaryMuscle": "shoulders",
+   "secondaryMuscles": [
+    "traps",
+    "back"
+   ],
+   "equipment": "dumbbell",
+   "movement": "isolation",
+   "aliases": [
+    "rear delt fly",
+    "reverse fly",
+    "deltoïdes postérieurs"
+   ]
+  },
+  {
+   "id": "reverse-pec-deck",
+   "name": "Oiseau (machine)",
+   "primaryMuscle": "shoulders",
+   "secondaryMuscles": [
+    "traps",
+    "back"
+   ],
+   "equipment": "machine",
+   "movement": "isolation",
+   "aliases": [
+    "reverse pec deck",
+    "rear delt machine"
+   ]
+  },
+  {
+   "id": "cable-rear-delt-fly",
+   "name": "Oiseau à la poulie vis-à-vis",
+   "primaryMuscle": "shoulders",
+   "secondaryMuscles": [
+    "traps"
+   ],
+   "equipment": "cable",
+   "movement": "isolation",
+   "aliases": [
+    "cable rear delt fly"
+   ]
+  },
+  {
+   "id": "face-pull",
+   "name": "Face pull (poulie)",
+   "primaryMuscle": "shoulders",
+   "secondaryMuscles": [
+    "traps",
+    "back"
+   ],
+   "equipment": "cable",
+   "movement": "horizontalPull",
+   "aliases": [
+    "face pull"
+   ],
+   "instructions": "Corde à hauteur des yeux, tirer vers le visage en écartant les mains, coudes hauts."
+  },
+  {
+   "id": "band-pull-apart",
+   "name": "Écartés arrière (élastique)",
+   "primaryMuscle": "shoulders",
+   "secondaryMuscles": [
+    "traps",
+    "back"
+   ],
+   "equipment": "band",
+   "movement": "isolation",
+   "aliases": [
+    "band pull apart"
+   ]
+  },
+  {
+   "id": "barbell-upright-row",
+   "name": "Rowing menton (barre)",
+   "primaryMuscle": "shoulders",
+   "secondaryMuscles": [
+    "traps"
+   ],
+   "equipment": "barbell",
+   "movement": "shoulderRaise",
+   "aliases": [
+    "upright row"
+   ]
+  },
+  {
+   "id": "cable-external-rotation",
+   "name": "Rotation externe (poulie)",
+   "primaryMuscle": "shoulders",
+   "secondaryMuscles": [],
+   "equipment": "cable",
+   "movement": "isolation",
+   "isUnilateral": true,
+   "aliases": [
+    "external rotation",
+    "coiffe des rotateurs",
+    "rotator cuff"
+   ]
+  },
+  {
+   "id": "band-external-rotation",
+   "name": "Rotation externe (élastique)",
+   "primaryMuscle": "shoulders",
+   "secondaryMuscles": [],
+   "equipment": "band",
+   "movement": "isolation",
+   "isUnilateral": true,
+   "aliases": [
+    "band external rotation",
+    "coiffe des rotateurs"
+   ]
+  },
+  {
+   "id": "suspension-y-raise",
+   "name": "Y raise (TRX)",
+   "primaryMuscle": "shoulders",
+   "secondaryMuscles": [
+    "traps"
+   ],
+   "equipment": "suspension",
+   "movement": "shoulderRaise",
+   "aliases": [
+    "trx y fly"
+   ]
+  },
+  {
+   "id": "barbell-shrug",
+   "name": "Shrugs (barre)",
+   "primaryMuscle": "traps",
+   "secondaryMuscles": [
+    "forearms"
+   ],
+   "equipment": "barbell",
+   "movement": "shoulderRaise",
+   "aliases": [
+    "shrug",
+    "haussements d'épaules"
+   ]
+  },
+  {
+   "id": "dumbbell-shrug",
+   "name": "Shrugs (haltères)",
+   "primaryMuscle": "traps",
+   "secondaryMuscles": [
+    "forearms"
+   ],
+   "equipment": "dumbbell",
+   "movement": "shoulderRaise",
+   "aliases": [
+    "dumbbell shrug"
+   ]
+  },
+  {
+   "id": "smith-shrug",
+   "name": "Shrugs (Smith machine)",
+   "primaryMuscle": "traps",
+   "secondaryMuscles": [],
+   "equipment": "smithMachine",
+   "movement": "shoulderRaise",
+   "aliases": [
+    "smith shrug"
+   ]
+  },
+  {
+   "id": "cable-shrug",
+   "name": "Shrugs (poulie)",
+   "primaryMuscle": "traps",
+   "secondaryMuscles": [],
+   "equipment": "cable",
+   "movement": "shoulderRaise",
+   "aliases": [
+    "cable shrug"
+   ]
+  },
+  {
+   "id": "neck-flexion-band",
+   "name": "Flexion du cou (élastique)",
+   "primaryMuscle": "neck",
+   "secondaryMuscles": [],
+   "equipment": "band",
+   "movement": "isolation",
+   "aliases": [
+    "neck flexion"
+   ]
+  },
+  {
+   "id": "neck-extension-band",
+   "name": "Extension du cou (élastique)",
+   "primaryMuscle": "neck",
+   "secondaryMuscles": [
+    "traps"
+   ],
+   "equipment": "band",
+   "movement": "isolation",
+   "aliases": [
+    "neck extension"
+   ]
+  },
+  {
+   "id": "neck-lateral-flexion-band",
+   "name": "Flexion latérale du cou (élastique)",
+   "primaryMuscle": "neck",
+   "secondaryMuscles": [],
+   "equipment": "band",
+   "movement": "isolation",
+   "isUnilateral": true,
+   "aliases": [
+    "neck side bend"
+   ]
+  },
+  {
+   "id": "machine-neck-extension",
+   "name": "Extension du cou (machine)",
+   "primaryMuscle": "neck",
+   "secondaryMuscles": [
+    "traps"
+   ],
+   "equipment": "machine",
+   "movement": "isolation",
+   "aliases": [
+    "neck machine"
+   ]
+  },
+  {
+   "id": "barbell-curl",
+   "name": "Curl (barre)",
+   "primaryMuscle": "biceps",
+   "secondaryMuscles": [
+    "forearms"
+   ],
+   "equipment": "barbell",
+   "movement": "elbowFlexion",
+   "aliases": [
+    "barbell curl"
+   ],
+   "instructions": "Coudes fixes le long du corps, monter sans balancer le buste."
+  },
+  {
+   "id": "ez-bar-curl",
+   "name": "Curl (barre EZ)",
+   "primaryMuscle": "biceps",
+   "secondaryMuscles": [
+    "forearms"
+   ],
+   "equipment": "ezBar",
+   "movement": "elbowFlexion",
+   "aliases": [
+    "ez bar curl"
+   ]
+  },
+  {
+   "id": "dumbbell-alternating-curl",
+   "name": "Curl alterné (haltères)",
+   "primaryMuscle": "biceps",
+   "secondaryMuscles": [
+    "forearms"
+   ],
+   "equipment": "dumbbell",
+   "movement": "elbowFlexion",
+   "isUnilateral": true,
+   "aliases": [
+    "alternating dumbbell curl"
+   ]
+  },
+  {
+   "id": "dumbbell-curl",
+   "name": "Curl simultané (haltères)",
+   "primaryMuscle": "biceps",
+   "secondaryMuscles": [
+    "forearms"
+   ],
+   "equipment": "dumbbell",
+   "movement": "elbowFlexion",
+   "aliases": [
+    "dumbbell curl"
+   ]
+  },
+  {
+   "id": "hammer-curl",
+   "name": "Curl marteau (haltères)",
+   "primaryMuscle": "biceps",
+   "secondaryMuscles": [
+    "forearms"
+   ],
+   "equipment": "dumbbell",
+   "movement": "elbowFlexion",
+   "aliases": [
+    "hammer curl"
+   ]
+  },
+  {
+   "id": "incline-dumbbell-curl",
+   "name": "Curl incliné (haltères)",
+   "primaryMuscle": "biceps",
+   "secondaryMuscles": [],
+   "equipment": "dumbbell",
+   "movement": "elbowFlexion",
+   "aliases": [
+    "incline curl"
+   ]
+  },
+  {
+   "id": "concentration-curl",
+   "name": "Curl concentré (haltère)",
+   "primaryMuscle": "biceps",
+   "secondaryMuscles": [],
+   "equipment": "dumbbell",
+   "movement": "elbowFlexion",
+   "isUnilateral": true,
+   "aliases": [
+    "concentration curl"
+   ]
+  },
+  {
+   "id": "ez-bar-preacher-curl",
+   "name": "Curl pupitre (barre EZ)",
+   "primaryMuscle": "biceps",
+   "secondaryMuscles": [],
+   "equipment": "ezBar",
+   "movement": "elbowFlexion",
+   "aliases": [
+    "preacher curl",
+    "larry scott"
+   ]
+  },
+  {
+   "id": "dumbbell-preacher-curl",
+   "name": "Curl pupitre unilatéral (haltère)",
+   "primaryMuscle": "biceps",
+   "secondaryMuscles": [],
+   "equipment": "dumbbell",
+   "movement": "elbowFlexion",
+   "isUnilateral": true,
+   "aliases": [
+    "single arm preacher curl"
+   ]
+  },
+  {
+   "id": "machine-preacher-curl",
+   "name": "Curl pupitre (machine)",
+   "primaryMuscle": "biceps",
+   "secondaryMuscles": [],
+   "equipment": "machine",
+   "movement": "elbowFlexion",
+   "aliases": [
+    "machine curl"
+   ]
+  },
+  {
+   "id": "cable-curl",
+   "name": "Curl (poulie basse)",
+   "primaryMuscle": "biceps",
+   "secondaryMuscles": [
+    "forearms"
+   ],
+   "equipment": "cable",
+   "movement": "elbowFlexion",
+   "aliases": [
+    "cable curl"
+   ]
+  },
+  {
+   "id": "cable-rope-hammer-curl",
+   "name": "Curl marteau à la corde (poulie)",
+   "primaryMuscle": "biceps",
+   "secondaryMuscles": [
+    "forearms"
+   ],
+   "equipment": "cable",
+   "movement": "elbowFlexion",
+   "aliases": [
+    "rope hammer curl"
+   ]
+  },
+  {
+   "id": "bayesian-curl",
+   "name": "Curl bayésien (poulie)",
+   "primaryMuscle": "biceps",
+   "secondaryMuscles": [],
+   "equipment": "cable",
+   "movement": "elbowFlexion",
+   "isUnilateral": true,
+   "aliases": [
+    "bayesian curl"
+   ]
+  },
+  {
+   "id": "spider-curl",
+   "name": "Spider curl (haltères)",
+   "primaryMuscle": "biceps",
+   "secondaryMuscles": [],
+   "equipment": "dumbbell",
+   "movement": "elbowFlexion",
+   "aliases": [
+    "spider curl"
+   ]
+  },
+  {
+   "id": "band-curl",
+   "name": "Curl (élastique)",
+   "primaryMuscle": "biceps",
+   "secondaryMuscles": [],
+   "equipment": "band",
+   "movement": "elbowFlexion",
+   "aliases": [
+    "band curl"
+   ]
+  },
+  {
+   "id": "suspension-curl",
+   "name": "Curl biceps (TRX)",
+   "primaryMuscle": "biceps",
+   "secondaryMuscles": [
+    "back"
+   ],
+   "equipment": "suspension",
+   "movement": "elbowFlexion",
+   "aliases": [
+    "trx curl"
+   ]
+  },
+  {
+   "id": "close-grip-bench-press",
+   "name": "Développé couché prise serrée (barre)",
+   "primaryMuscle": "triceps",
+   "secondaryMuscles": [
+    "chest",
+    "shoulders"
+   ],
+   "equipment": "barbell",
+   "movement": "horizontalPush",
+   "aliases": [
+    "close grip bench press",
+    "CGBP"
+   ]
+  },
+  {
+   "id": "triceps-dips",
+   "name": "Dips (triceps)",
+   "primaryMuscle": "triceps",
+   "secondaryMuscles": [
+    "chest",
+    "shoulders"
+   ],
+   "equipment": "bodyweight",
+   "movement": "verticalPush",
+   "restSeconds": 120,
+   "aliases": [
+    "triceps dips",
+    "barres parallèles"
+   ],
+   "instructions": "Buste droit, coudes serrés vers l'arrière."
+  },
+  {
+   "id": "bench-dips",
+   "name": "Dips entre deux bancs",
+   "primaryMuscle": "triceps",
+   "secondaryMuscles": [
+    "chest",
+    "shoulders"
+   ],
+   "equipment": "bench",
+   "movement": "elbowExtension",
+   "aliases": [
+    "bench dips"
+   ]
+  },
+  {
+   "id": "machine-dips",
+   "name": "Dips assis (machine)",
+   "primaryMuscle": "triceps",
+   "secondaryMuscles": [
+    "chest"
+   ],
+   "equipment": "machine",
+   "movement": "elbowExtension",
+   "aliases": [
+    "seated dip machine"
+   ]
+  },
+  {
+   "id": "ez-bar-skull-crusher",
+   "name": "Barre au front (barre EZ)",
+   "primaryMuscle": "triceps",
+   "secondaryMuscles": [],
+   "equipment": "ezBar",
+   "movement": "elbowExtension",
+   "aliases": [
+    "skull crusher",
+    "lying triceps extension"
+   ],
+   "instructions": "Coudes fixes pointés vers le plafond, descendre la barre vers le front."
+  },
+  {
+   "id": "dumbbell-skull-crusher",
+   "name": "Extension triceps allongé (haltères)",
+   "primaryMuscle": "triceps",
+   "secondaryMuscles": [],
+   "equipment": "dumbbell",
+   "movement": "elbowExtension",
+   "aliases": [
+    "dumbbell skull crusher"
+   ]
+  },
+  {
+   "id": "dumbbell-overhead-extension",
+   "name": "Extension triceps nuque (haltère)",
+   "primaryMuscle": "triceps",
+   "secondaryMuscles": [],
+   "equipment": "dumbbell",
+   "movement": "elbowExtension",
+   "aliases": [
+    "overhead triceps extension",
+    "french press"
+   ]
+  },
+  {
+   "id": "single-arm-overhead-extension",
+   "name": "Extension triceps nuque unilatérale (haltère)",
+   "primaryMuscle": "triceps",
+   "secondaryMuscles": [],
+   "equipment": "dumbbell",
+   "movement": "elbowExtension",
+   "isUnilateral": true,
+   "aliases": [
+    "single arm overhead extension"
+   ]
+  },
+  {
+   "id": "rope-pushdown",
+   "name": "Extension triceps à la corde (poulie haute)",
+   "primaryMuscle": "triceps",
+   "secondaryMuscles": [],
+   "equipment": "cable",
+   "movement": "elbowExtension",
+   "aliases": [
+    "rope pushdown",
+    "triceps pushdown"
+   ],
+   "instructions": "Coudes collés au corps, écarter la corde en bas du mouvement."
+  },
+  {
+   "id": "bar-pushdown",
+   "name": "Extension triceps barre (poulie haute)",
+   "primaryMuscle": "triceps",
+   "secondaryMuscles": [],
+   "equipment": "cable",
+   "movement": "elbowExtension",
+   "aliases": [
+    "bar pushdown"
+   ]
+  },
+  {
+   "id": "reverse-grip-pushdown",
+   "name": "Extension triceps supination (poulie haute)",
+   "primaryMuscle": "triceps",
+   "secondaryMuscles": [],
+   "equipment": "cable",
+   "movement": "elbowExtension",
+   "aliases": [
+    "reverse grip pushdown"
+   ]
+  },
+  {
+   "id": "single-arm-pushdown",
+   "name": "Extension triceps unilatérale (poulie)",
+   "primaryMuscle": "triceps",
+   "secondaryMuscles": [],
+   "equipment": "cable",
+   "movement": "elbowExtension",
+   "isUnilateral": true,
+   "aliases": [
+    "single arm pushdown"
+   ]
+  },
+  {
+   "id": "cable-overhead-extension",
+   "name": "Extension triceps nuque (poulie)",
+   "primaryMuscle": "triceps",
+   "secondaryMuscles": [],
+   "equipment": "cable",
+   "movement": "elbowExtension",
+   "aliases": [
+    "cable overhead extension"
+   ]
+  },
+  {
+   "id": "dumbbell-kickback",
+   "name": "Kickback (haltère)",
+   "primaryMuscle": "triceps",
+   "secondaryMuscles": [],
+   "equipment": "dumbbell",
+   "movement": "elbowExtension",
+   "isUnilateral": true,
+   "aliases": [
+    "triceps kickback"
+   ]
+  },
+  {
+   "id": "machine-triceps-extension",
+   "name": "Extension triceps (machine)",
+   "primaryMuscle": "triceps",
+   "secondaryMuscles": [],
+   "equipment": "machine",
+   "movement": "elbowExtension",
+   "aliases": [
+    "triceps machine"
+   ]
+  },
+  {
+   "id": "diamond-push-up",
+   "name": "Pompes diamant",
+   "primaryMuscle": "triceps",
+   "secondaryMuscles": [
+    "chest",
+    "shoulders"
+   ],
+   "equipment": "bodyweight",
+   "movement": "horizontalPush",
+   "aliases": [
+    "diamond push-up",
+    "pompes serrées"
+   ]
+  },
+  {
+   "id": "band-pushdown",
+   "name": "Extension triceps (élastique)",
+   "primaryMuscle": "triceps",
+   "secondaryMuscles": [],
+   "equipment": "band",
+   "movement": "elbowExtension",
+   "aliases": [
+    "band pushdown"
+   ]
+  },
+  {
+   "id": "suspension-triceps-extension",
+   "name": "Extension triceps (TRX)",
+   "primaryMuscle": "triceps",
+   "secondaryMuscles": [
+    "abs"
+   ],
+   "equipment": "suspension",
+   "movement": "elbowExtension",
+   "aliases": [
+    "trx triceps extension"
+   ]
+  },
+  {
+   "id": "barbell-wrist-curl",
+   "name": "Curl poignets (barre)",
+   "primaryMuscle": "forearms",
+   "secondaryMuscles": [],
+   "equipment": "barbell",
+   "movement": "isolation",
+   "aliases": [
+    "wrist curl"
+   ]
+  },
+  {
+   "id": "dumbbell-wrist-curl",
+   "name": "Curl poignets (haltères)",
+   "primaryMuscle": "forearms",
+   "secondaryMuscles": [],
+   "equipment": "dumbbell",
+   "movement": "isolation",
+   "aliases": [
+    "dumbbell wrist curl"
+   ]
+  },
+  {
+   "id": "dumbbell-wrist-extension",
+   "name": "Extension des poignets (haltères)",
+   "primaryMuscle": "forearms",
+   "secondaryMuscles": [],
+   "equipment": "dumbbell",
+   "movement": "isolation",
+   "aliases": [
+    "reverse wrist curl"
+   ]
+  },
+  {
+   "id": "ez-bar-reverse-curl",
+   "name": "Curl inversé (barre EZ)",
+   "primaryMuscle": "forearms",
+   "secondaryMuscles": [
+    "biceps"
+   ],
+   "equipment": "ezBar",
+   "movement": "elbowFlexion",
+   "aliases": [
+    "reverse curl",
+    "curl pronation"
+   ]
+  },
+  {
+   "id": "dumbbell-farmer-walk",
+   "name": "Marche du fermier (haltères)",
+   "primaryMuscle": "forearms",
+   "secondaryMuscles": [
+    "traps",
+    "abs"
+   ],
+   "equipment": "dumbbell",
+   "movement": "locomotion",
+   "tracking": "weightDuration",
+   "aliases": [
+    "farmer walk",
+    "farmer carry"
+   ]
+  },
+  {
+   "id": "dead-hang",
+   "name": "Suspension à la barre",
+   "primaryMuscle": "forearms",
+   "secondaryMuscles": [
+    "back",
+    "shoulders"
+   ],
+   "equipment": "pullUpBar",
+   "movement": "isolation",
+   "tracking": "duration",
+   "restSeconds": 60,
+   "aliases": [
+    "dead hang",
+    "suspension passive"
+   ]
+  },
+  {
+   "id": "barbell-back-squat",
+   "name": "Squat (barre)",
+   "primaryMuscle": "quads",
+   "secondaryMuscles": [
+    "glutes",
+    "hamstrings",
+    "lowerBack"
+   ],
+   "equipment": "barbell",
+   "movement": "squat",
+   "restSeconds": 180,
+   "aliases": [
+    "back squat",
+    "squat arrière"
+   ],
+   "instructions": "Pieds largeur d'épaules, dos neutre. Descendre hanches sous les genoux si la mobilité le permet, genoux dans l'axe des pieds."
+  },
+  {
+   "id": "barbell-front-squat",
+   "name": "Front squat (barre)",
+   "primaryMuscle": "quads",
+   "secondaryMuscles": [
+    "glutes",
+    "abs"
+   ],
+   "equipment": "barbell",
+   "movement": "squat",
+   "restSeconds": 180,
+   "aliases": [
+    "front squat",
+    "squat avant"
+   ]
+  },
+  {
+   "id": "smith-squat",
+   "name": "Squat (Smith machine)",
+   "primaryMuscle": "quads",
+   "secondaryMuscles": [
+    "glutes"
+   ],
+   "equipment": "smithMachine",
+   "movement": "squat",
+   "aliases": [
+    "smith squat"
+   ]
+  },
+  {
+   "id": "dumbbell-goblet-squat",
+   "name": "Goblet squat (haltère)",
+   "primaryMuscle": "quads",
+   "secondaryMuscles": [
+    "glutes",
+    "abs"
+   ],
+   "equipment": "dumbbell",
+   "movement": "squat",
+   "aliases": [
+    "goblet squat"
+   ]
+  },
+  {
+   "id": "kettlebell-goblet-squat",
+   "name": "Goblet squat (kettlebell)",
+   "primaryMuscle": "quads",
+   "secondaryMuscles": [
+    "glutes",
+    "abs"
+   ],
+   "equipment": "kettlebell",
+   "movement": "squat",
+   "aliases": [
+    "kettlebell goblet squat"
+   ]
+  },
+  {
+   "id": "dumbbell-squat",
+   "name": "Squat (haltères)",
+   "primaryMuscle": "quads",
+   "secondaryMuscles": [
+    "glutes"
+   ],
+   "equipment": "dumbbell",
+   "movement": "squat",
+   "aliases": [
+    "dumbbell squat"
+   ]
+  },
+  {
+   "id": "hack-squat",
+   "name": "Hack squat (machine)",
+   "primaryMuscle": "quads",
+   "secondaryMuscles": [
+    "glutes"
+   ],
+   "equipment": "machine",
+   "movement": "squat",
+   "aliases": [
+    "hack squat"
+   ]
+  },
+  {
+   "id": "belt-squat",
+   "name": "Belt squat (machine)",
+   "primaryMuscle": "quads",
+   "secondaryMuscles": [
+    "glutes"
+   ],
+   "equipment": "machine",
+   "movement": "squat",
+   "aliases": [
+    "belt squat"
+   ]
+  },
+  {
+   "id": "leg-press",
+   "name": "Presse à cuisses (machine)",
+   "primaryMuscle": "quads",
+   "secondaryMuscles": [
+    "glutes",
+    "hamstrings"
+   ],
+   "equipment": "machine",
+   "movement": "squat",
+   "aliases": [
+    "leg press",
+    "presse"
+   ],
+   "instructions": "Bas du dos plaqué au dossier, descendre sans décoller le bassin, ne pas verrouiller les genoux."
+  },
+  {
+   "id": "single-leg-press",
+   "name": "Presse à cuisses unilatérale (machine)",
+   "primaryMuscle": "quads",
+   "secondaryMuscles": [
+    "glutes"
+   ],
+   "equipment": "machine",
+   "movement": "squat",
+   "isUnilateral": true,
+   "aliases": [
+    "single leg press"
+   ]
+  },
+  {
+   "id": "leg-extension",
+   "name": "Leg extension (machine)",
+   "primaryMuscle": "quads",
+   "secondaryMuscles": [],
+   "equipment": "machine",
+   "movement": "isolation",
+   "aliases": [
+    "leg extension",
+    "extension des jambes"
+   ]
+  },
+  {
+   "id": "bodyweight-squat",
+   "name": "Squat au poids du corps",
+   "primaryMuscle": "quads",
+   "secondaryMuscles": [
+    "glutes"
+   ],
+   "equipment": "bodyweight",
+   "movement": "squat",
+   "aliases": [
+    "air squat",
+    "bodyweight squat"
+   ]
+  },
+  {
+   "id": "jump-squat",
+   "name": "Squat sauté",
+   "primaryMuscle": "quads",
+   "secondaryMuscles": [
+    "glutes",
+    "calves"
+   ],
+   "equipment": "bodyweight",
+   "movement": "squat",
+   "aliases": [
+    "jump squat"
+   ]
+  },
+  {
+   "id": "box-jump",
+   "name": "Sauts sur box",
+   "primaryMuscle": "quads",
+   "secondaryMuscles": [
+    "glutes",
+    "calves"
+   ],
+   "equipment": "bodyweight",
+   "movement": "squat",
+   "tracking": "reps",
+   "aliases": [
+    "box jump",
+    "pliométrie"
+   ]
+  },
+  {
+   "id": "pistol-squat",
+   "name": "Pistol squat",
+   "primaryMuscle": "quads",
+   "secondaryMuscles": [
+    "glutes"
+   ],
+   "equipment": "bodyweight",
+   "movement": "squat",
+   "isUnilateral": true,
+   "aliases": [
+    "pistol squat",
+    "squat une jambe"
+   ]
+  },
+  {
+   "id": "sissy-squat",
+   "name": "Sissy squat",
+   "primaryMuscle": "quads",
+   "secondaryMuscles": [],
+   "equipment": "bodyweight",
+   "movement": "isolation",
+   "aliases": [
+    "sissy squat"
+   ]
+  },
+  {
+   "id": "wall-sit",
+   "name": "Chaise contre le mur",
+   "primaryMuscle": "quads",
+   "secondaryMuscles": [
+    "glutes"
+   ],
+   "equipment": "bodyweight",
+   "movement": "isolation",
+   "tracking": "duration",
+   "restSeconds": 60,
+   "aliases": [
+    "wall sit",
+    "la chaise"
+   ]
+  },
+  {
+   "id": "suspension-squat",
+   "name": "Squat (TRX)",
+   "primaryMuscle": "quads",
+   "secondaryMuscles": [
+    "glutes"
+   ],
+   "equipment": "suspension",
+   "movement": "squat",
+   "aliases": [
+    "trx squat"
+   ]
+  },
+  {
+   "id": "dumbbell-bulgarian-split-squat",
+   "name": "Squat bulgare (haltères)",
+   "primaryMuscle": "quads",
+   "secondaryMuscles": [
+    "glutes",
+    "adductors"
+   ],
+   "equipment": "dumbbell",
+   "movement": "lunge",
+   "isUnilateral": true,
+   "aliases": [
+    "bulgarian split squat",
+    "fente bulgare"
+   ],
+   "instructions": "Pied arrière posé sur un banc, descendre à la verticale, genou avant dans l'axe du pied."
+  },
+  {
+   "id": "smith-bulgarian-split-squat",
+   "name": "Squat bulgare (Smith machine)",
+   "primaryMuscle": "quads",
+   "secondaryMuscles": [
+    "glutes"
+   ],
+   "equipment": "smithMachine",
+   "movement": "lunge",
+   "isUnilateral": true,
+   "aliases": [
+    "smith bulgarian split squat"
+   ]
+  },
+  {
+   "id": "bodyweight-bulgarian-split-squat",
+   "name": "Squat bulgare (poids du corps)",
+   "primaryMuscle": "quads",
+   "secondaryMuscles": [
+    "glutes"
+   ],
+   "equipment": "bodyweight",
+   "movement": "lunge",
+   "isUnilateral": true,
+   "aliases": [
+    "bodyweight bulgarian split squat"
+   ]
+  },
+  {
+   "id": "dumbbell-forward-lunge",
+   "name": "Fentes avant (haltères)",
+   "primaryMuscle": "quads",
+   "secondaryMuscles": [
+    "glutes",
+    "adductors"
+   ],
+   "equipment": "dumbbell",
+   "movement": "lunge",
+   "isUnilateral": true,
+   "aliases": [
+    "dumbbell lunge",
+    "forward lunge"
+   ]
+  },
+  {
+   "id": "dumbbell-reverse-lunge",
+   "name": "Fentes arrière (haltères)",
+   "primaryMuscle": "quads",
+   "secondaryMuscles": [
+    "glutes"
+   ],
+   "equipment": "dumbbell",
+   "movement": "lunge",
+   "isUnilateral": true,
+   "aliases": [
+    "reverse lunge"
+   ]
+  },
+  {
+   "id": "dumbbell-walking-lunge",
+   "name": "Fentes marchées (haltères)",
+   "primaryMuscle": "quads",
+   "secondaryMuscles": [
+    "glutes"
+   ],
+   "equipment": "dumbbell",
+   "movement": "lunge",
+   "isUnilateral": true,
+   "aliases": [
+    "walking lunge"
+   ]
+  },
+  {
+   "id": "barbell-lunge",
+   "name": "Fentes (barre)",
+   "primaryMuscle": "quads",
+   "secondaryMuscles": [
+    "glutes"
+   ],
+   "equipment": "barbell",
+   "movement": "lunge",
+   "isUnilateral": true,
+   "aliases": [
+    "barbell lunge"
+   ]
+  },
+  {
+   "id": "smith-lunge",
+   "name": "Fentes (Smith machine)",
+   "primaryMuscle": "quads",
+   "secondaryMuscles": [
+    "glutes"
+   ],
+   "equipment": "smithMachine",
+   "movement": "lunge",
+   "isUnilateral": true,
+   "aliases": [
+    "smith lunge",
+    "smith split squat"
+   ]
+  },
+  {
+   "id": "bodyweight-lunge",
+   "name": "Fentes au poids du corps",
+   "primaryMuscle": "quads",
+   "secondaryMuscles": [
+    "glutes"
+   ],
+   "equipment": "bodyweight",
+   "movement": "lunge",
+   "isUnilateral": true,
+   "aliases": [
+    "bodyweight lunge"
+   ]
+  },
+  {
+   "id": "dumbbell-step-up",
+   "name": "Step-up (haltères)",
+   "primaryMuscle": "quads",
+   "secondaryMuscles": [
+    "glutes"
+   ],
+   "equipment": "dumbbell",
+   "movement": "lunge",
+   "isUnilateral": true,
+   "aliases": [
+    "step up",
+    "montée sur banc"
+   ]
+  },
+  {
+   "id": "bodyweight-step-up",
+   "name": "Step-up (banc)",
+   "primaryMuscle": "quads",
+   "secondaryMuscles": [
+    "glutes"
+   ],
+   "equipment": "bench",
+   "movement": "lunge",
+   "isUnilateral": true,
+   "aliases": [
+    "bodyweight step up"
+   ]
+  },
+  {
+   "id": "barbell-romanian-deadlift",
+   "name": "Soulevé de terre roumain (barre)",
+   "primaryMuscle": "hamstrings",
+   "secondaryMuscles": [
+    "glutes",
+    "lowerBack"
+   ],
+   "equipment": "barbell",
+   "movement": "hinge",
+   "aliases": [
+    "romanian deadlift",
+    "RDL"
+   ],
+   "instructions": "Genoux légèrement fléchis, pousser les hanches vers l'arrière, barre au contact des cuisses, dos neutre."
+  },
+  {
+   "id": "dumbbell-romanian-deadlift",
+   "name": "Soulevé de terre roumain (haltères)",
+   "primaryMuscle": "hamstrings",
+   "secondaryMuscles": [
+    "glutes",
+    "lowerBack"
+   ],
+   "equipment": "dumbbell",
+   "movement": "hinge",
+   "aliases": [
+    "dumbbell RDL"
+   ]
+  },
+  {
+   "id": "single-leg-romanian-deadlift",
+   "name": "Soulevé de terre roumain unilatéral (haltère)",
+   "primaryMuscle": "hamstrings",
+   "secondaryMuscles": [
+    "glutes"
+   ],
+   "equipment": "dumbbell",
+   "movement": "hinge",
+   "isUnilateral": true,
+   "aliases": [
+    "single leg RDL"
+   ]
+  },
+  {
+   "id": "kettlebell-romanian-deadlift",
+   "name": "Soulevé de terre roumain (kettlebell)",
+   "primaryMuscle": "hamstrings",
+   "secondaryMuscles": [
+    "glutes",
+    "lowerBack"
+   ],
+   "equipment": "kettlebell",
+   "movement": "hinge",
+   "aliases": [
+    "kettlebell RDL"
+   ]
+  },
+  {
+   "id": "stiff-leg-deadlift",
+   "name": "Soulevé de terre jambes tendues (barre)",
+   "primaryMuscle": "hamstrings",
+   "secondaryMuscles": [
+    "glutes",
+    "lowerBack"
+   ],
+   "equipment": "barbell",
+   "movement": "hinge",
+   "aliases": [
+    "stiff leg deadlift",
+    "SLDL"
+   ]
+  },
+  {
+   "id": "barbell-good-morning",
+   "name": "Good morning (barre)",
+   "primaryMuscle": "hamstrings",
+   "secondaryMuscles": [
+    "lowerBack",
+    "glutes"
+   ],
+   "equipment": "barbell",
+   "movement": "hinge",
+   "aliases": [
+    "good morning"
+   ]
+  },
+  {
+   "id": "lying-leg-curl",
+   "name": "Leg curl allongé (machine)",
+   "primaryMuscle": "hamstrings",
+   "secondaryMuscles": [
+    "calves"
+   ],
+   "equipment": "machine",
+   "movement": "isolation",
+   "aliases": [
+    "lying leg curl",
+    "leg curl"
+   ]
+  },
+  {
+   "id": "seated-leg-curl",
+   "name": "Leg curl assis (machine)",
+   "primaryMuscle": "hamstrings",
+   "secondaryMuscles": [],
+   "equipment": "machine",
+   "movement": "isolation",
+   "aliases": [
+    "seated leg curl"
+   ]
+  },
+  {
+   "id": "standing-leg-curl",
+   "name": "Leg curl debout unilatéral (machine)",
+   "primaryMuscle": "hamstrings",
+   "secondaryMuscles": [],
+   "equipment": "machine",
+   "movement": "isolation",
+   "isUnilateral": true,
+   "aliases": [
+    "standing leg curl"
+   ]
+  },
+  {
+   "id": "nordic-curl",
+   "name": "Nordic curl",
+   "primaryMuscle": "hamstrings",
+   "secondaryMuscles": [],
+   "equipment": "bodyweight",
+   "movement": "isolation",
+   "aliases": [
+    "nordic hamstring curl"
+   ]
+  },
+  {
+   "id": "glute-ham-raise",
+   "name": "Glute ham raise",
+   "primaryMuscle": "hamstrings",
+   "secondaryMuscles": [
+    "glutes",
+    "lowerBack"
+   ],
+   "equipment": "bench",
+   "movement": "isolation",
+   "aliases": [
+    "GHR"
+   ]
+  },
+  {
+   "id": "suspension-leg-curl",
+   "name": "Leg curl (TRX)",
+   "primaryMuscle": "hamstrings",
+   "secondaryMuscles": [
+    "glutes"
+   ],
+   "equipment": "suspension",
+   "movement": "isolation",
+   "aliases": [
+    "trx hamstring curl"
+   ]
+  },
+  {
+   "id": "barbell-hip-thrust",
+   "name": "Hip thrust (barre)",
+   "primaryMuscle": "glutes",
+   "secondaryMuscles": [
+    "hamstrings"
+   ],
+   "equipment": "barbell",
+   "movement": "hinge",
+   "aliases": [
+    "hip thrust"
+   ],
+   "instructions": "Haut du dos sur le banc, pousser les hanches jusqu'à l'alignement épaules-genoux, serrer les fessiers en haut."
+  },
+  {
+   "id": "smith-hip-thrust",
+   "name": "Hip thrust (Smith machine)",
+   "primaryMuscle": "glutes",
+   "secondaryMuscles": [
+    "hamstrings"
+   ],
+   "equipment": "smithMachine",
+   "movement": "hinge",
+   "aliases": [
+    "smith hip thrust"
+   ]
+  },
+  {
+   "id": "machine-hip-thrust",
+   "name": "Hip thrust (machine)",
+   "primaryMuscle": "glutes",
+   "secondaryMuscles": [
+    "hamstrings"
+   ],
+   "equipment": "machine",
+   "movement": "hinge",
+   "aliases": [
+    "hip thrust machine"
+   ]
+  },
+  {
+   "id": "dumbbell-hip-thrust",
+   "name": "Hip thrust (haltère)",
+   "primaryMuscle": "glutes",
+   "secondaryMuscles": [
+    "hamstrings"
+   ],
+   "equipment": "dumbbell",
+   "movement": "hinge",
+   "aliases": [
+    "dumbbell hip thrust"
+   ]
+  },
+  {
+   "id": "single-leg-hip-thrust",
+   "name": "Hip thrust unilatéral",
+   "primaryMuscle": "glutes",
+   "secondaryMuscles": [
+    "hamstrings"
+   ],
+   "equipment": "bodyweight",
+   "movement": "hinge",
+   "isUnilateral": true,
+   "aliases": [
+    "single leg hip thrust"
+   ]
+  },
+  {
+   "id": "glute-bridge",
+   "name": "Pont fessier",
+   "primaryMuscle": "glutes",
+   "secondaryMuscles": [
+    "hamstrings"
+   ],
+   "equipment": "bodyweight",
+   "movement": "hinge",
+   "aliases": [
+    "glute bridge"
+   ]
+  },
+  {
+   "id": "barbell-glute-bridge",
+   "name": "Pont fessier (barre)",
+   "primaryMuscle": "glutes",
+   "secondaryMuscles": [
+    "hamstrings"
+   ],
+   "equipment": "barbell",
+   "movement": "hinge",
+   "aliases": [
+    "barbell glute bridge"
+   ]
+  },
+  {
+   "id": "barbell-sumo-deadlift",
+   "name": "Soulevé de terre sumo (barre)",
+   "primaryMuscle": "glutes",
+   "secondaryMuscles": [
+    "adductors",
+    "quads",
+    "hamstrings",
+    "lowerBack"
+   ],
+   "equipment": "barbell",
+   "movement": "hinge",
+   "restSeconds": 180,
+   "aliases": [
+    "sumo deadlift"
+   ]
+  },
+  {
+   "id": "trap-bar-deadlift",
+   "name": "Soulevé de terre (trap bar)",
+   "primaryMuscle": "glutes",
+   "secondaryMuscles": [
+    "quads",
+    "hamstrings",
+    "lowerBack",
+    "traps"
+   ],
+   "equipment": "barbell",
+   "movement": "hinge",
+   "restSeconds": 180,
+   "aliases": [
+    "trap bar deadlift",
+    "hex bar"
+   ]
+  },
+  {
+   "id": "kettlebell-swing",
+   "name": "Swing (kettlebell)",
+   "primaryMuscle": "glutes",
+   "secondaryMuscles": [
+    "hamstrings",
+    "lowerBack",
+    "shoulders"
+   ],
+   "equipment": "kettlebell",
+   "movement": "hinge",
+   "restSeconds": 90,
+   "aliases": [
+    "kettlebell swing",
+    "kb swing"
+   ],
+   "instructions": "Mouvement de hanches, pas de squat : projeter les hanches vers l'avant, bras relâchés."
+  },
+  {
+   "id": "cable-pull-through",
+   "name": "Pull-through (poulie)",
+   "primaryMuscle": "glutes",
+   "secondaryMuscles": [
+    "hamstrings"
+   ],
+   "equipment": "cable",
+   "movement": "hinge",
+   "aliases": [
+    "cable pull through"
+   ]
+  },
+  {
+   "id": "cable-glute-kickback",
+   "name": "Kickback fessier (poulie)",
+   "primaryMuscle": "glutes",
+   "secondaryMuscles": [
+    "hamstrings"
+   ],
+   "equipment": "cable",
+   "movement": "isolation",
+   "isUnilateral": true,
+   "aliases": [
+    "cable kickback",
+    "glute kickback"
+   ]
+  },
+  {
+   "id": "machine-glute-kickback",
+   "name": "Kickback fessier (machine)",
+   "primaryMuscle": "glutes",
+   "secondaryMuscles": [
+    "hamstrings"
+   ],
+   "equipment": "machine",
+   "movement": "isolation",
+   "isUnilateral": true,
+   "aliases": [
+    "glute kickback machine"
+   ]
+  },
+  {
+   "id": "donkey-kick",
+   "name": "Donkey kick",
+   "primaryMuscle": "glutes",
+   "secondaryMuscles": [],
+   "equipment": "bodyweight",
+   "movement": "isolation",
+   "tracking": "reps",
+   "isUnilateral": true,
+   "aliases": [
+    "donkey kick",
+    "extension de hanche à quatre pattes"
+   ]
+  },
+  {
+   "id": "hip-adduction-machine",
+   "name": "Adducteurs (machine)",
+   "primaryMuscle": "adductors",
+   "secondaryMuscles": [],
+   "equipment": "machine",
+   "movement": "isolation",
+   "aliases": [
+    "hip adduction",
+    "adductor machine"
+   ]
+  },
+  {
+   "id": "cable-hip-adduction",
+   "name": "Adduction de hanche (poulie)",
+   "primaryMuscle": "adductors",
+   "secondaryMuscles": [],
+   "equipment": "cable",
+   "movement": "isolation",
+   "isUnilateral": true,
+   "aliases": [
+    "cable adduction"
+   ]
+  },
+  {
+   "id": "copenhagen-plank",
+   "name": "Gainage Copenhague",
+   "primaryMuscle": "adductors",
+   "secondaryMuscles": [
+    "obliques"
+   ],
+   "equipment": "bench",
+   "movement": "core",
+   "tracking": "duration",
+   "isUnilateral": true,
+   "aliases": [
+    "copenhagen plank"
+   ]
+  },
+  {
+   "id": "dumbbell-sumo-squat",
+   "name": "Squat sumo (haltère)",
+   "primaryMuscle": "adductors",
+   "secondaryMuscles": [
+    "glutes",
+    "quads"
+   ],
+   "equipment": "dumbbell",
+   "movement": "squat",
+   "aliases": [
+    "sumo squat",
+    "plié squat"
+   ]
+  },
+  {
+   "id": "side-lunge",
+   "name": "Fentes latérales",
+   "primaryMuscle": "adductors",
+   "secondaryMuscles": [
+    "quads",
+    "glutes"
+   ],
+   "equipment": "bodyweight",
+   "movement": "lunge",
+   "isUnilateral": true,
+   "aliases": [
+    "side lunge",
+    "lateral lunge"
+   ]
+  },
+  {
+   "id": "dumbbell-side-lunge",
+   "name": "Fentes latérales (haltère)",
+   "primaryMuscle": "adductors",
+   "secondaryMuscles": [
+    "quads",
+    "glutes"
+   ],
+   "equipment": "dumbbell",
+   "movement": "lunge",
+   "isUnilateral": true,
+   "aliases": [
+    "dumbbell lateral lunge"
+   ]
+  },
+  {
+   "id": "hip-abduction-machine",
+   "name": "Abducteurs (machine)",
+   "primaryMuscle": "abductors",
+   "secondaryMuscles": [
+    "glutes"
+   ],
+   "equipment": "machine",
+   "movement": "isolation",
+   "aliases": [
+    "hip abduction",
+    "abductor machine"
+   ]
+  },
+  {
+   "id": "cable-hip-abduction",
+   "name": "Abduction de hanche (poulie)",
+   "primaryMuscle": "abductors",
+   "secondaryMuscles": [
+    "glutes"
+   ],
+   "equipment": "cable",
+   "movement": "isolation",
+   "isUnilateral": true,
+   "aliases": [
+    "cable abduction"
+   ]
+  },
+  {
+   "id": "band-lateral-walk",
+   "name": "Marche latérale (élastique)",
+   "primaryMuscle": "abductors",
+   "secondaryMuscles": [
+    "glutes"
+   ],
+   "equipment": "band",
+   "movement": "locomotion",
+   "aliases": [
+    "lateral band walk",
+    "monster walk"
+   ]
+  },
+  {
+   "id": "band-clamshell",
+   "name": "Clamshell (élastique)",
+   "primaryMuscle": "abductors",
+   "secondaryMuscles": [
+    "glutes"
+   ],
+   "equipment": "band",
+   "movement": "isolation",
+   "isUnilateral": true,
+   "aliases": [
+    "clamshell"
+   ]
+  },
+  {
+   "id": "side-lying-leg-raise",
+   "name": "Abduction de hanche (allongé sur le côté)",
+   "primaryMuscle": "abductors",
+   "secondaryMuscles": [
+    "glutes"
+   ],
+   "equipment": "bodyweight",
+   "movement": "isolation",
+   "tracking": "reps",
+   "isUnilateral": true,
+   "aliases": [
+    "side lying leg raise"
+   ]
+  },
+  {
+   "id": "fire-hydrant",
+   "name": "Fire hydrant",
+   "primaryMuscle": "abductors",
+   "secondaryMuscles": [
+    "glutes"
+   ],
+   "equipment": "bodyweight",
+   "movement": "isolation",
+   "tracking": "reps",
+   "isUnilateral": true,
+   "aliases": [
+    "fire hydrant"
+   ]
+  },
+  {
+   "id": "standing-calf-raise-machine",
+   "name": "Mollets debout (machine)",
+   "primaryMuscle": "calves",
+   "secondaryMuscles": [],
+   "equipment": "machine",
+   "movement": "isolation",
+   "aliases": [
+    "standing calf raise",
+    "extension des mollets"
+   ],
+   "instructions": "Amplitude complète : talons bas en étirement, puis monter sur la pointe et marquer une pause."
+  },
+  {
+   "id": "seated-calf-raise",
+   "name": "Mollets assis (machine)",
+   "primaryMuscle": "calves",
+   "secondaryMuscles": [],
+   "equipment": "machine",
+   "movement": "isolation",
+   "aliases": [
+    "seated calf raise"
+   ]
+  },
+  {
+   "id": "leg-press-calf-raise",
+   "name": "Mollets à la presse (machine)",
+   "primaryMuscle": "calves",
+   "secondaryMuscles": [],
+   "equipment": "machine",
+   "movement": "isolation",
+   "aliases": [
+    "leg press calf raise"
+   ]
+  },
+  {
+   "id": "smith-calf-raise",
+   "name": "Mollets debout (Smith machine)",
+   "primaryMuscle": "calves",
+   "secondaryMuscles": [],
+   "equipment": "smithMachine",
+   "movement": "isolation",
+   "aliases": [
+    "smith calf raise"
+   ]
+  },
+  {
+   "id": "single-leg-calf-raise",
+   "name": "Mollets debout unilatéral (haltère)",
+   "primaryMuscle": "calves",
+   "secondaryMuscles": [],
+   "equipment": "dumbbell",
+   "movement": "isolation",
+   "isUnilateral": true,
+   "aliases": [
+    "single leg calf raise"
+   ]
+  },
+  {
+   "id": "bodyweight-calf-raise",
+   "name": "Mollets au poids du corps",
+   "primaryMuscle": "calves",
+   "secondaryMuscles": [],
+   "equipment": "bodyweight",
+   "movement": "isolation",
+   "aliases": [
+    "bodyweight calf raise"
+   ]
+  },
+  {
+   "id": "crunch",
+   "name": "Crunch",
+   "primaryMuscle": "abs",
+   "secondaryMuscles": [],
+   "equipment": "bodyweight",
+   "movement": "core",
+   "aliases": [
+    "crunch"
+   ]
+  },
+  {
+   "id": "cable-crunch",
+   "name": "Crunch à la poulie haute (à genoux)",
+   "primaryMuscle": "abs",
+   "secondaryMuscles": [],
+   "equipment": "cable",
+   "movement": "core",
+   "aliases": [
+    "cable crunch"
+   ]
+  },
+  {
+   "id": "machine-crunch",
+   "name": "Crunch (machine)",
+   "primaryMuscle": "abs",
+   "secondaryMuscles": [],
+   "equipment": "machine",
+   "movement": "core",
+   "aliases": [
+    "ab machine"
+   ]
+  },
+  {
+   "id": "decline-crunch",
+   "name": "Crunch décliné (banc)",
+   "primaryMuscle": "abs",
+   "secondaryMuscles": [],
+   "equipment": "bench",
+   "movement": "core",
+   "aliases": [
+    "decline crunch"
+   ]
+  },
+  {
+   "id": "sit-up",
+   "name": "Sit-up",
+   "primaryMuscle": "abs",
+   "secondaryMuscles": [],
+   "equipment": "bodyweight",
+   "movement": "core",
+   "aliases": [
+    "sit up",
+    "relevé de buste"
+   ]
+  },
+  {
+   "id": "reverse-crunch",
+   "name": "Crunch inversé",
+   "primaryMuscle": "abs",
+   "secondaryMuscles": [],
+   "equipment": "bodyweight",
+   "movement": "core",
+   "tracking": "reps",
+   "aliases": [
+    "reverse crunch"
+   ]
+  },
+  {
+   "id": "v-up",
+   "name": "V-ups",
+   "primaryMuscle": "abs",
+   "secondaryMuscles": [],
+   "equipment": "bodyweight",
+   "movement": "core",
+   "tracking": "reps",
+   "aliases": [
+    "v-up",
+    "jackknife"
+   ]
+  },
+  {
+   "id": "hanging-leg-raise",
+   "name": "Relevé de jambes suspendu",
+   "primaryMuscle": "abs",
+   "secondaryMuscles": [
+    "forearms"
+   ],
+   "equipment": "pullUpBar",
+   "movement": "core",
+   "aliases": [
+    "hanging leg raise"
+   ],
+   "instructions": "Sans balancer, enrouler le bassin en montant les jambes."
+  },
+  {
+   "id": "hanging-knee-raise",
+   "name": "Relevé de genoux suspendu",
+   "primaryMuscle": "abs",
+   "secondaryMuscles": [
+    "forearms"
+   ],
+   "equipment": "pullUpBar",
+   "movement": "core",
+   "aliases": [
+    "hanging knee raise"
+   ]
+  },
+  {
+   "id": "toes-to-bar",
+   "name": "Toes to bar",
+   "primaryMuscle": "abs",
+   "secondaryMuscles": [
+    "forearms",
+    "back"
+   ],
+   "equipment": "pullUpBar",
+   "movement": "core",
+   "tracking": "reps",
+   "aliases": [
+    "toes to bar",
+    "T2B"
+   ]
+  },
+  {
+   "id": "captains-chair-leg-raise",
+   "name": "Relevé de jambes (chaise romaine)",
+   "primaryMuscle": "abs",
+   "secondaryMuscles": [],
+   "equipment": "machine",
+   "movement": "core",
+   "tracking": "bodyweightReps",
+   "weightIncrement": 2.5,
+   "aliases": [
+    "captain's chair",
+    "vertical knee raise"
+   ]
+  },
+  {
+   "id": "lying-leg-raise",
+   "name": "Relevé de jambes allongé",
+   "primaryMuscle": "abs",
+   "secondaryMuscles": [],
+   "equipment": "bodyweight",
+   "movement": "core",
+   "tracking": "reps",
+   "aliases": [
+    "lying leg raise"
+   ]
+  },
+  {
+   "id": "plank",
+   "name": "Gainage planche",
+   "primaryMuscle": "abs",
+   "secondaryMuscles": [
+    "shoulders",
+    "lowerBack"
+   ],
+   "equipment": "bodyweight",
+   "movement": "core",
+   "tracking": "duration",
+   "aliases": [
+    "plank",
+    "gainage ventral"
+   ],
+   "instructions": "Coudes sous les épaules, corps aligné, fessiers et abdos contractés."
+  },
+  {
+   "id": "hollow-hold",
+   "name": "Hollow hold",
+   "primaryMuscle": "abs",
+   "secondaryMuscles": [],
+   "equipment": "bodyweight",
+   "movement": "core",
+   "tracking": "duration",
+   "aliases": [
+    "hollow body hold"
+   ]
+  },
+  {
+   "id": "l-sit",
+   "name": "L-sit",
+   "primaryMuscle": "abs",
+   "secondaryMuscles": [
+    "triceps",
+    "quads"
+   ],
+   "equipment": "bodyweight",
+   "movement": "core",
+   "tracking": "duration",
+   "aliases": [
+    "l sit"
+   ]
+  },
+  {
+   "id": "dead-bug",
+   "name": "Dead bug",
+   "primaryMuscle": "abs",
+   "secondaryMuscles": [],
+   "equipment": "bodyweight",
+   "movement": "core",
+   "tracking": "reps",
+   "aliases": [
+    "dead bug"
+   ]
+  },
+  {
+   "id": "ab-wheel-rollout",
+   "name": "Roue abdominale",
+   "primaryMuscle": "abs",
+   "secondaryMuscles": [
+    "shoulders",
+    "lowerBack"
+   ],
+   "equipment": "other",
+   "movement": "core",
+   "tracking": "reps",
+   "aliases": [
+    "ab wheel",
+    "ab roller",
+    "rollout"
+   ]
+  },
+  {
+   "id": "suspension-pike",
+   "name": "Pike (TRX)",
+   "primaryMuscle": "abs",
+   "secondaryMuscles": [
+    "shoulders"
+   ],
+   "equipment": "suspension",
+   "movement": "core",
+   "aliases": [
+    "trx pike"
+   ]
+  },
+  {
+   "id": "suspension-knee-tuck",
+   "name": "Tirage de genoux (TRX)",
+   "primaryMuscle": "abs",
+   "secondaryMuscles": [],
+   "equipment": "suspension",
+   "movement": "core",
+   "aliases": [
+    "trx knee tuck"
+   ]
+  },
+  {
+   "id": "side-plank",
+   "name": "Gainage latéral",
+   "primaryMuscle": "obliques",
+   "secondaryMuscles": [
+    "abs",
+    "abductors"
+   ],
+   "equipment": "bodyweight",
+   "movement": "core",
+   "tracking": "duration",
+   "isUnilateral": true,
+   "aliases": [
+    "side plank"
+   ]
+  },
+  {
+   "id": "bicycle-crunch",
+   "name": "Crunch vélo",
+   "primaryMuscle": "obliques",
+   "secondaryMuscles": [
+    "abs"
+   ],
+   "equipment": "bodyweight",
+   "movement": "core",
+   "tracking": "reps",
+   "aliases": [
+    "bicycle crunch"
+   ]
+  },
+  {
+   "id": "russian-twist",
+   "name": "Russian twist",
+   "primaryMuscle": "obliques",
+   "secondaryMuscles": [
+    "abs"
+   ],
+   "equipment": "bodyweight",
+   "movement": "core",
+   "aliases": [
+    "russian twist"
+   ]
+  },
+  {
+   "id": "medicine-ball-russian-twist",
+   "name": "Russian twist (medicine ball)",
+   "primaryMuscle": "obliques",
+   "secondaryMuscles": [
+    "abs"
+   ],
+   "equipment": "medicineBall",
+   "movement": "core",
+   "aliases": [
+    "medicine ball twist"
+   ]
+  },
+  {
+   "id": "cable-woodchop",
+   "name": "Bûcheron (poulie)",
+   "primaryMuscle": "obliques",
+   "secondaryMuscles": [
+    "abs",
+    "shoulders"
+   ],
+   "equipment": "cable",
+   "movement": "core",
+   "isUnilateral": true,
+   "aliases": [
+    "woodchop",
+    "wood chopper"
+   ]
+  },
+  {
+   "id": "pallof-press",
+   "name": "Pallof press (poulie)",
+   "primaryMuscle": "obliques",
+   "secondaryMuscles": [
+    "abs"
+   ],
+   "equipment": "cable",
+   "movement": "core",
+   "isUnilateral": true,
+   "aliases": [
+    "pallof press",
+    "anti-rotation"
+   ]
+  },
+  {
+   "id": "dumbbell-side-bend",
+   "name": "Flexion latérale (haltère)",
+   "primaryMuscle": "obliques",
+   "secondaryMuscles": [],
+   "equipment": "dumbbell",
+   "movement": "core",
+   "isUnilateral": true,
+   "aliases": [
+    "side bend"
+   ]
+  },
+  {
+   "id": "medicine-ball-rotational-throw",
+   "name": "Lancer rotatif (medicine ball)",
+   "primaryMuscle": "obliques",
+   "secondaryMuscles": [
+    "abs",
+    "shoulders"
+   ],
+   "equipment": "medicineBall",
+   "movement": "core",
+   "isUnilateral": true,
+   "aliases": [
+    "rotational throw",
+    "side toss"
+   ]
+  },
+  {
+   "id": "dumbbell-suitcase-carry",
+   "name": "Suitcase carry (haltère)",
+   "primaryMuscle": "obliques",
+   "secondaryMuscles": [
+    "forearms",
+    "traps"
+   ],
+   "equipment": "dumbbell",
+   "movement": "locomotion",
+   "tracking": "weightDuration",
+   "isUnilateral": true,
+   "aliases": [
+    "suitcase carry"
+   ]
+  },
+  {
+   "id": "barbell-deadlift",
+   "name": "Soulevé de terre (barre)",
+   "primaryMuscle": "lowerBack",
+   "secondaryMuscles": [
+    "glutes",
+    "hamstrings",
+    "back",
+    "traps",
+    "forearms"
+   ],
+   "equipment": "barbell",
+   "movement": "hinge",
+   "restSeconds": 180,
+   "aliases": [
+    "deadlift",
+    "SDT"
+   ],
+   "instructions": "Barre au-dessus du milieu du pied, dos neutre, pousser le sol avec les jambes puis verrouiller les hanches."
+  },
+  {
+   "id": "back-extension",
+   "name": "Extension lombaire (banc à 45°)",
+   "primaryMuscle": "lowerBack",
+   "secondaryMuscles": [
+    "glutes",
+    "hamstrings"
+   ],
+   "equipment": "bench",
+   "movement": "hinge",
+   "aliases": [
+    "back extension",
+    "hyperextension"
+   ]
+  },
+  {
+   "id": "machine-back-extension",
+   "name": "Extension lombaire (machine)",
+   "primaryMuscle": "lowerBack",
+   "secondaryMuscles": [
+    "glutes"
+   ],
+   "equipment": "machine",
+   "movement": "hinge",
+   "aliases": [
+    "back extension machine"
+   ]
+  },
+  {
+   "id": "reverse-hyperextension",
+   "name": "Reverse hyper (machine)",
+   "primaryMuscle": "lowerBack",
+   "secondaryMuscles": [
+    "glutes",
+    "hamstrings"
+   ],
+   "equipment": "machine",
+   "movement": "hinge",
+   "aliases": [
+    "reverse hyper"
+   ]
+  },
+  {
+   "id": "superman",
+   "name": "Superman",
+   "primaryMuscle": "lowerBack",
+   "secondaryMuscles": [
+    "glutes"
+   ],
+   "equipment": "bodyweight",
+   "movement": "core",
+   "tracking": "reps",
+   "aliases": [
+    "superman"
+   ]
+  },
+  {
+   "id": "bird-dog",
+   "name": "Bird dog",
+   "primaryMuscle": "lowerBack",
+   "secondaryMuscles": [
+    "abs",
+    "glutes"
+   ],
+   "equipment": "bodyweight",
+   "movement": "core",
+   "tracking": "reps",
+   "isUnilateral": true,
+   "aliases": [
+    "bird dog"
+   ]
+  },
+  {
+   "id": "barbell-power-clean",
+   "name": "Power clean (barre)",
+   "primaryMuscle": "fullBody",
+   "secondaryMuscles": [
+    "glutes",
+    "quads",
+    "traps",
+    "shoulders"
+   ],
+   "equipment": "barbell",
+   "movement": "hinge",
+   "restSeconds": 180,
+   "aliases": [
+    "power clean",
+    "épaulé"
+   ]
+  },
+  {
+   "id": "barbell-clean-and-jerk",
+   "name": "Épaulé-jeté (barre)",
+   "primaryMuscle": "fullBody",
+   "secondaryMuscles": [
+    "quads",
+    "glutes",
+    "shoulders",
+    "triceps"
+   ],
+   "equipment": "barbell",
+   "movement": "hinge",
+   "restSeconds": 180,
+   "aliases": [
+    "clean and jerk"
+   ]
+  },
+  {
+   "id": "barbell-snatch",
+   "name": "Arraché (barre)",
+   "primaryMuscle": "fullBody",
+   "secondaryMuscles": [
+    "quads",
+    "glutes",
+    "shoulders",
+    "traps"
+   ],
+   "equipment": "barbell",
+   "movement": "hinge",
+   "restSeconds": 180,
+   "aliases": [
+    "snatch"
+   ]
+  },
+  {
+   "id": "barbell-thruster",
+   "name": "Thruster (barre)",
+   "primaryMuscle": "fullBody",
+   "secondaryMuscles": [
+    "quads",
+    "shoulders",
+    "triceps"
+   ],
+   "equipment": "barbell",
+   "movement": "squat",
+   "aliases": [
+    "thruster"
+   ]
+  },
+  {
+   "id": "dumbbell-thruster",
+   "name": "Thruster (haltères)",
+   "primaryMuscle": "fullBody",
+   "secondaryMuscles": [
+    "quads",
+    "shoulders"
+   ],
+   "equipment": "dumbbell",
+   "movement": "squat",
+   "aliases": [
+    "dumbbell thruster"
+   ]
+  },
+  {
+   "id": "dumbbell-snatch",
+   "name": "Arraché unilatéral (haltère)",
+   "primaryMuscle": "fullBody",
+   "secondaryMuscles": [
+    "glutes",
+    "shoulders"
+   ],
+   "equipment": "dumbbell",
+   "movement": "hinge",
+   "isUnilateral": true,
+   "aliases": [
+    "dumbbell snatch"
+   ]
+  },
+  {
+   "id": "kettlebell-clean",
+   "name": "Épaulé (kettlebell)",
+   "primaryMuscle": "fullBody",
+   "secondaryMuscles": [
+    "glutes",
+    "shoulders"
+   ],
+   "equipment": "kettlebell",
+   "movement": "hinge",
+   "isUnilateral": true,
+   "aliases": [
+    "kettlebell clean"
+   ]
+  },
+  {
+   "id": "kettlebell-snatch",
+   "name": "Arraché (kettlebell)",
+   "primaryMuscle": "fullBody",
+   "secondaryMuscles": [
+    "glutes",
+    "shoulders"
+   ],
+   "equipment": "kettlebell",
+   "movement": "hinge",
+   "isUnilateral": true,
+   "aliases": [
+    "kettlebell snatch"
+   ]
+  },
+  {
+   "id": "turkish-get-up",
+   "name": "Turkish get-up (kettlebell)",
+   "primaryMuscle": "fullBody",
+   "secondaryMuscles": [
+    "shoulders",
+    "abs",
+    "glutes"
+   ],
+   "equipment": "kettlebell",
+   "movement": "core",
+   "isUnilateral": true,
+   "restSeconds": 90,
+   "aliases": [
+    "turkish get up",
+    "TGU"
+   ]
+  },
+  {
+   "id": "burpee",
+   "name": "Burpees",
+   "primaryMuscle": "fullBody",
+   "secondaryMuscles": [
+    "chest",
+    "quads"
+   ],
+   "equipment": "bodyweight",
+   "movement": "cardio",
+   "tracking": "reps",
+   "restSeconds": 60,
+   "aliases": [
+    "burpee"
+   ]
+  },
+  {
+   "id": "muscle-up",
+   "name": "Muscle-up",
+   "primaryMuscle": "fullBody",
+   "secondaryMuscles": [
+    "back",
+    "triceps",
+    "chest"
+   ],
+   "equipment": "pullUpBar",
+   "movement": "verticalPull",
+   "aliases": [
+    "muscle up"
+   ]
+  },
+  {
+   "id": "medicine-ball-slam",
+   "name": "Slam ball (medicine ball)",
+   "primaryMuscle": "fullBody",
+   "secondaryMuscles": [
+    "abs",
+    "shoulders",
+    "back"
+   ],
+   "equipment": "medicineBall",
+   "movement": "hinge",
+   "restSeconds": 60,
+   "aliases": [
+    "ball slam",
+    "medicine ball slam"
+   ]
+  },
+  {
+   "id": "wall-ball",
+   "name": "Wall ball (medicine ball)",
+   "primaryMuscle": "fullBody",
+   "secondaryMuscles": [
+    "quads",
+    "shoulders"
+   ],
+   "equipment": "medicineBall",
+   "movement": "squat",
+   "restSeconds": 60,
+   "aliases": [
+    "wall ball"
+   ]
+  },
+  {
+   "id": "sled-push",
+   "name": "Poussée de traîneau",
+   "primaryMuscle": "fullBody",
+   "secondaryMuscles": [
+    "quads",
+    "glutes",
+    "calves"
+   ],
+   "equipment": "other",
+   "movement": "locomotion",
+   "tracking": "weightDuration",
+   "weightIncrement": 5.0,
+   "aliases": [
+    "sled push",
+    "prowler"
+   ]
+  },
+  {
+   "id": "bear-crawl",
+   "name": "Marche de l'ours",
+   "primaryMuscle": "fullBody",
+   "secondaryMuscles": [
+    "shoulders",
+    "abs"
+   ],
+   "equipment": "bodyweight",
+   "movement": "locomotion",
+   "tracking": "duration",
+   "restSeconds": 60,
+   "aliases": [
+    "bear crawl"
+   ]
+  },
+  {
+   "id": "treadmill-run",
+   "name": "Course (tapis)",
+   "primaryMuscle": "cardio",
+   "secondaryMuscles": [
+    "quads",
+    "calves"
+   ],
+   "equipment": "cardioMachine",
+   "movement": "cardio",
+   "aliases": [
+    "treadmill",
+    "running",
+    "tapis de course"
+   ]
+  },
+  {
+   "id": "treadmill-incline-walk",
+   "name": "Marche inclinée (tapis)",
+   "primaryMuscle": "cardio",
+   "secondaryMuscles": [
+    "glutes",
+    "calves"
+   ],
+   "equipment": "cardioMachine",
+   "movement": "cardio",
+   "aliases": [
+    "incline walk",
+    "marche en pente"
+   ]
+  },
+  {
+   "id": "stationary-bike",
+   "name": "Vélo d'appartement",
+   "primaryMuscle": "cardio",
+   "secondaryMuscles": [
+    "quads"
+   ],
+   "equipment": "cardioMachine",
+   "movement": "cardio",
+   "aliases": [
+    "bike",
+    "vélo stationnaire",
+    "spinning"
+   ]
+  },
+  {
+   "id": "elliptical",
+   "name": "Vélo elliptique",
+   "primaryMuscle": "cardio",
+   "secondaryMuscles": [
+    "quads",
+    "glutes"
+   ],
+   "equipment": "cardioMachine",
+   "movement": "cardio",
+   "aliases": [
+    "elliptical",
+    "cross trainer"
+   ]
+  },
+  {
+   "id": "rowing-machine",
+   "name": "Rameur",
+   "primaryMuscle": "cardio",
+   "secondaryMuscles": [
+    "back",
+    "quads"
+   ],
+   "equipment": "cardioMachine",
+   "movement": "cardio",
+   "aliases": [
+    "rower",
+    "rowing machine",
+    "concept2"
+   ]
+  },
+  {
+   "id": "stair-climber",
+   "name": "Simulateur d'escalier",
+   "primaryMuscle": "cardio",
+   "secondaryMuscles": [
+    "glutes",
+    "quads"
+   ],
+   "equipment": "cardioMachine",
+   "movement": "cardio",
+   "aliases": [
+    "stair climber",
+    "stairmaster",
+    "stepper"
+   ]
+  },
+  {
+   "id": "air-bike",
+   "name": "Air bike",
+   "primaryMuscle": "cardio",
+   "secondaryMuscles": [
+    "quads",
+    "shoulders"
+   ],
+   "equipment": "cardioMachine",
+   "movement": "cardio",
+   "aliases": [
+    "assault bike",
+    "air bike",
+    "echo bike"
+   ]
+  },
+  {
+   "id": "ski-erg",
+   "name": "SkiErg",
+   "primaryMuscle": "cardio",
+   "secondaryMuscles": [
+    "back",
+    "triceps"
+   ],
+   "equipment": "cardioMachine",
+   "movement": "cardio",
+   "aliases": [
+    "ski erg"
+   ]
+  },
+  {
+   "id": "jump-rope",
+   "name": "Corde à sauter",
+   "primaryMuscle": "cardio",
+   "secondaryMuscles": [
+    "calves"
+   ],
+   "equipment": "other",
+   "movement": "cardio",
+   "aliases": [
+    "jump rope",
+    "skipping"
+   ]
+  },
+  {
+   "id": "battle-ropes",
+   "name": "Battle ropes",
+   "primaryMuscle": "cardio",
+   "secondaryMuscles": [
+    "shoulders",
+    "abs"
+   ],
+   "equipment": "other",
+   "movement": "cardio",
+   "aliases": [
+    "battle rope",
+    "cordes ondulatoires"
+   ]
+  },
+  {
+   "id": "mountain-climbers",
+   "name": "Mountain climbers",
+   "primaryMuscle": "cardio",
+   "secondaryMuscles": [
+    "abs",
+    "shoulders"
+   ],
+   "equipment": "bodyweight",
+   "movement": "cardio",
+   "aliases": [
+    "mountain climber"
+   ]
+  },
+  {
+   "id": "jumping-jacks",
+   "name": "Jumping jacks",
+   "primaryMuscle": "cardio",
+   "secondaryMuscles": [
+    "calves",
+    "shoulders"
+   ],
+   "equipment": "bodyweight",
+   "movement": "cardio",
+   "aliases": [
+    "jumping jack"
+   ]
+  },
+  {
+   "id": "high-knees",
+   "name": "Montées de genoux",
+   "primaryMuscle": "cardio",
+   "secondaryMuscles": [
+    "quads"
+   ],
+   "equipment": "bodyweight",
+   "movement": "cardio",
+   "aliases": [
+    "high knees"
+   ]
+  },
+  {
+   "id": "band-shoulder-dislocate",
+   "name": "Passage d'épaules (élastique)",
+   "primaryMuscle": "shoulders",
+   "secondaryMuscles": [
+    "chest"
+   ],
+   "equipment": "band",
+   "movement": "mobility",
+   "tracking": "reps",
+   "aliases": [
+    "shoulder dislocates",
+    "band pass through"
+   ]
+  },
+  {
+   "id": "arm-circles",
+   "name": "Cercles de bras",
+   "primaryMuscle": "shoulders",
+   "secondaryMuscles": [],
+   "equipment": "bodyweight",
+   "movement": "mobility",
+   "tracking": "reps",
+   "aliases": [
+    "arm circles",
+    "moulinets"
+   ]
+  },
+  {
+   "id": "kettlebell-halo",
+   "name": "Halo (kettlebell)",
+   "primaryMuscle": "shoulders",
+   "secondaryMuscles": [
+    "abs"
+   ],
+   "equipment": "kettlebell",
+   "movement": "mobility",
+   "tracking": "weightReps",
+   "aliases": [
+    "kettlebell halo"
+   ]
+  },
+  {
+   "id": "thoracic-rotation",
+   "name": "Rotation thoracique (quadrupédie)",
+   "primaryMuscle": "back",
+   "secondaryMuscles": [
+    "shoulders"
+   ],
+   "equipment": "bodyweight",
+   "movement": "mobility",
+   "tracking": "reps",
+   "isUnilateral": true,
+   "aliases": [
+    "thoracic rotation",
+    "thread the needle"
+   ]
+  },
+  {
+   "id": "cat-cow",
+   "name": "Chat-vache",
+   "primaryMuscle": "lowerBack",
+   "secondaryMuscles": [
+    "back"
+   ],
+   "equipment": "bodyweight",
+   "movement": "mobility",
+   "tracking": "reps",
+   "aliases": [
+    "cat cow"
+   ]
+  },
+  {
+   "id": "worlds-greatest-stretch",
+   "name": "World's greatest stretch",
+   "primaryMuscle": "fullBody",
+   "secondaryMuscles": [
+    "glutes",
+    "hamstrings",
+    "back"
+   ],
+   "equipment": "bodyweight",
+   "movement": "mobility",
+   "tracking": "reps",
+   "isUnilateral": true,
+   "aliases": [
+    "worlds greatest stretch",
+    "fente avec rotation"
+   ]
+  },
+  {
+   "id": "inchworm",
+   "name": "Chenille (inchworm)",
+   "primaryMuscle": "fullBody",
+   "secondaryMuscles": [
+    "hamstrings",
+    "shoulders"
+   ],
+   "equipment": "bodyweight",
+   "movement": "mobility",
+   "tracking": "reps",
+   "aliases": [
+    "inchworm",
+    "walkout"
+   ]
+  },
+  {
+   "id": "hip-90-90",
+   "name": "Mobilité de hanche 90/90",
+   "primaryMuscle": "glutes",
+   "secondaryMuscles": [
+    "adductors"
+   ],
+   "equipment": "bodyweight",
+   "movement": "mobility",
+   "tracking": "reps",
+   "aliases": [
+    "90/90",
+    "hip 90 90"
+   ]
+  },
+  {
+   "id": "hip-flexor-stretch",
+   "name": "Étirement des fléchisseurs de hanche",
+   "primaryMuscle": "quads",
+   "secondaryMuscles": [],
+   "equipment": "bodyweight",
+   "movement": "mobility",
+   "isUnilateral": true,
+   "aliases": [
+    "hip flexor stretch",
+    "couch stretch",
+    "psoas"
+   ]
+  },
+  {
+   "id": "cossack-squat",
+   "name": "Squat cosaque",
+   "primaryMuscle": "adductors",
+   "secondaryMuscles": [
+    "quads",
+    "glutes"
+   ],
+   "equipment": "bodyweight",
+   "movement": "mobility",
+   "tracking": "reps",
+   "isUnilateral": true,
+   "aliases": [
+    "cossack squat"
+   ]
+  },
+  {
+   "id": "deep-squat-hold",
+   "name": "Squat profond tenu",
+   "primaryMuscle": "quads",
+   "secondaryMuscles": [
+    "adductors",
+    "calves"
+   ],
+   "equipment": "bodyweight",
+   "movement": "mobility",
+   "aliases": [
+    "deep squat hold",
+    "goblet squat hold"
+   ]
+  },
+  {
+   "id": "leg-swings",
+   "name": "Balancements de jambes",
+   "primaryMuscle": "hamstrings",
+   "secondaryMuscles": [
+    "adductors",
+    "glutes"
+   ],
+   "equipment": "bodyweight",
+   "movement": "mobility",
+   "tracking": "reps",
+   "isUnilateral": true,
+   "aliases": [
+    "leg swings"
+   ]
+  },
+  {
+   "id": "ankle-mobility",
+   "name": "Mobilité de cheville (genou au mur)",
+   "primaryMuscle": "calves",
+   "secondaryMuscles": [],
+   "equipment": "bodyweight",
+   "movement": "mobility",
+   "tracking": "reps",
+   "isUnilateral": true,
+   "aliases": [
+    "ankle mobility",
+    "knee to wall"
+   ]
+  },
+  {
+   "id": "hamstring-stretch",
+   "name": "Étirement des ischio-jambiers",
+   "primaryMuscle": "hamstrings",
+   "secondaryMuscles": [],
+   "equipment": "bodyweight",
+   "movement": "mobility",
+   "aliases": [
+    "hamstring stretch"
+   ]
+  },
+  {
+   "id": "quad-stretch",
+   "name": "Étirement des quadriceps debout",
+   "primaryMuscle": "quads",
+   "secondaryMuscles": [],
+   "equipment": "bodyweight",
+   "movement": "mobility",
+   "isUnilateral": true,
+   "aliases": [
+    "quad stretch"
+   ]
+  },
+  {
+   "id": "calf-stretch",
+   "name": "Étirement des mollets",
+   "primaryMuscle": "calves",
+   "secondaryMuscles": [],
+   "equipment": "bodyweight",
+   "movement": "mobility",
+   "isUnilateral": true,
+   "aliases": [
+    "calf stretch"
+   ]
+  },
+  {
+   "id": "doorway-chest-stretch",
+   "name": "Étirement des pectoraux (encadrement de porte)",
+   "primaryMuscle": "chest",
+   "secondaryMuscles": [
+    "shoulders"
+   ],
+   "equipment": "bodyweight",
+   "movement": "mobility",
+   "aliases": [
+    "doorway stretch",
+    "pec stretch"
+   ]
+  },
+  {
+   "id": "childs-pose",
+   "name": "Posture de l'enfant",
+   "primaryMuscle": "back",
+   "secondaryMuscles": [
+    "lowerBack"
+   ],
+   "equipment": "bodyweight",
+   "movement": "mobility",
+   "aliases": [
+    "child's pose",
+    "étirement du dos"
+   ]
+  },
+  {
+   "id": "foam-rolling",
+   "name": "Automassage au rouleau",
+   "primaryMuscle": "fullBody",
+   "secondaryMuscles": [],
+   "equipment": "other",
+   "movement": "mobility",
+   "aliases": [
+    "foam roller",
+    "foam rolling"
+   ]
+  }
+ ]
+}
