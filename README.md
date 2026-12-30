@@ -21,6 +21,31 @@ Parcours de séance (référence UX) : [`docs/UX_SEANCE.md`](docs/UX_SEANCE.md).
    Appui long sur le bandeau ou tap sur « Repos 3 min » dans l'en-tête : durée enregistrée sur l'exercice.
 5. L'écran reste allumé pendant la séance (désactivable dans Réglages, roue dentée de l'onglet Séance).
 
+## Mettre à jour l'iPhone sans ouvrir Xcode
+
+Avec un compte Apple gratuit, l'app installée est valable 7 jours. Deux scripts évitent l'interface d'Xcode
+et ses caches : ils utilisent directement les outils d'Apple (`xcodebuild`, `devicectl`).
+
+**Une fois :**
+1. Xcode : *Settings > Accounts*, identifiant Apple connecté (déjà fait si tu as lancé l'app sur l'iPhone).
+2. iPhone branché en USB : *Window > Devices and Simulators*, sélectionner l'iPhone, cocher **Connect via network**.
+3. `brew install xcodegen` (déjà fait si `./scripts/bootstrap.sh` fonctionne).
+
+**Mettre à jour (nouvelle version + 7 jours de plus), iPhone déverrouillé sur le même Wi-Fi :**
+```bash
+./scripts/iphone.sh
+```
+Compilation propre à chaque fois (dossier `build/iphone` effacé), signature avec ton compte gratuit,
+installation par Wi-Fi. Les séances sont conservées.
+
+**Renouvellement automatique (plus besoin d'y penser) :**
+```bash
+./scripts/auto-refresh.sh on       # tous les jours à 13 h et 21 h, si le Mac est allumé
+./scripts/auto-refresh.sh status   # état et dernier journal
+./scripts/auto-refresh.sh off
+```
+Un passage réussi par semaine suffit ; s'il échoue (iPhone absent ou verrouillé), le suivant réessaie.
+
 ## Première compilation dans Xcode
 
 Prérequis : un Mac avec **Xcode 16 ou plus récent** (Swift 6, SDK iOS 18) et
